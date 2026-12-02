@@ -3,44 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sherlock · Find everything. Leak nothing. · Orange Whiskey</title>
+<title>Sherlock · Every trace, every case · Orange Whiskey</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0b0e16; --text:#f4f1ec; --muted:#9ba4b8; --line:rgba(255,255,255,.10);
-  --card:rgba(255,255,255,.045); --accent:#ff8a2a; --accent2:#ffc15e; --gold:#ffb347;
-  --grad:linear-gradient(100deg,#ff6a1a 0%,#ff9a3c 45%,#ffd27a 100%);
-  --warn:#ff6b5b; --ok:#3ddc97; --paper2:rgba(255,255,255,.07); --accent-soft:rgba(255,138,42,.14); --accent-dark:#ffc15e;
+  --ink:#15171c; --text:#15171c; --muted:#4f5563; --line:rgba(21,23,28,.12);
+  --card:#ffffff; --accent:#e8590c; --accent2:#c2410c; --gold:#d9480f;
+  --grad:linear-gradient(100deg,#c2410c 0%,#ea580c 50%,#e8890c 100%);
+  --warn:#c0262d; --ok:#0f7a4f; --paper2:#efe9e1; --accent-soft:#ffeadb; --accent-dark:#9a3412;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#05070b;overflow:hidden}
+html,body{height:100%;background:#e9e4dc;overflow:hidden}
 body{font-family:Inter,system-ui,sans-serif;color:var(--text)}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
-.slide{position:absolute;inset:0;padding:104px 120px 150px;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .4s ease;color:var(--text);overflow:hidden;
-  background:radial-gradient(1100px 700px at 95% -10%,rgba(255,122,24,.20),transparent 60%),radial-gradient(900px 700px at -10% 110%,rgba(70,90,180,.22),transparent 60%),linear-gradient(160deg,#0d111b 0%,#0a0d15 100%)}
-.slide:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
+.slide{position:absolute;inset:0;padding:104px 120px 160px;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .4s ease;color:var(--text);overflow:hidden;
+  background:radial-gradient(1000px 650px at 100% -10%,rgba(255,140,60,.22),transparent 62%),radial-gradient(900px 600px at -10% 115%,rgba(255,190,120,.25),transparent 60%),linear-gradient(160deg,#fcfaf6 0%,#f6f1ea 100%)}
+.slide:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(21,23,28,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(21,23,28,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000 25%,transparent 80%)}
 .slide>*{position:relative;z-index:1}
 .slide>.foot,.slide>.crit{position:absolute}
 .slide.on{opacity:1;pointer-events:auto}
-.slide.dark{background:radial-gradient(1200px 800px at 50% 120%,rgba(255,106,26,.28),transparent 60%),linear-gradient(180deg,#07090f 0%,#0c0f18 100%)}
-.slide.violet{background:radial-gradient(900px 700px at 85% 15%,rgba(255,193,94,.45),transparent 60%),radial-gradient(1200px 900px at 10% 100%,rgba(255,90,20,.55),transparent 60%),linear-gradient(135deg,#1a0f0a 0%,#2a140a 50%,#120c10 100%)}
+.slide.dark{background:radial-gradient(1300px 700px at 50% 125%,rgba(255,120,40,.30),transparent 62%),linear-gradient(180deg,#fbf8f3 0%,#f4eee6 100%)}
+.slide.violet{background:radial-gradient(900px 700px at 88% 10%,rgba(255,170,90,.55),transparent 62%),radial-gradient(1100px 800px at 0% 100%,rgba(255,120,50,.35),transparent 62%),linear-gradient(135deg,#fff7ef 0%,#ffeede 100%)}
 h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.025em}
-.kicker{font:700 28px/1 Inter;letter-spacing:.16em;text-transform:uppercase;margin-bottom:30px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;align-self:flex-start}
+.kicker{font:700 30px/1 Inter;letter-spacing:.14em;text-transform:uppercase;margin-bottom:30px;color:var(--accent2);display:inline-block;align-self:flex-start}
 h2{font-size:84px;line-height:1.06;font-weight:700;max-width:1680px}
 h2 em,.g{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 p,li,td,th{font-size:34px;line-height:1.4}
 b{font-weight:700}
 .muted{color:var(--muted)}
-.foot{left:120px;right:120px;bottom:52px;display:flex;justify-content:space-between;align-items:center;font-size:24px;color:var(--muted)}
-.foot .brand{display:flex;gap:12px;align-items:center;font-weight:700;color:var(--text)}
-.foot .brand:before{content:"";width:14px;height:14px;border-radius:4px;background:var(--grad)}
+.foot{left:120px;right:120px;bottom:48px;display:flex;justify-content:space-between;align-items:center;font-size:30px;font-weight:600;color:#2e323b}
+.foot .brand{display:flex;gap:14px;align-items:center;font-weight:700;color:var(--text)}
+.foot .brand:before{content:"";width:18px;height:18px;border-radius:5px;background:var(--grad)}
 .grow{flex:1}
 .row{display:flex;gap:36px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:44px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:44px;box-shadow:0 24px 50px -28px rgba(120,60,20,.35)}
 .num{font-size:128px;line-height:1;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding-bottom:6px}
-.lbl{font-size:32px;line-height:1.35;margin-top:18px;color:#d9dde6}
-.src{font-size:25px;color:var(--muted);margin-top:30px;line-height:1.45}
+.lbl{font-size:32px;line-height:1.35;margin-top:18px;color:#2e323b}
+.src{font-size:27px;color:var(--muted);margin-top:30px;line-height:1.45}
 /* arrival motion */
 .slide.on .in{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
 .slide.on .in:nth-child(2){animation-delay:.08s}.slide.on .in:nth-child(3){animation-delay:.16s}
@@ -52,9 +52,9 @@ b{font-weight:700}
 @keyframes grow{from{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.slide.on .in,.slide.on .bar i{animation:none}}
 /* table */
-table{border-collapse:separate;border-spacing:0;width:100%}
+table{border-collapse:separate;border-spacing:0;width:100%;background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 18px 14px}
 th{font-size:24px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;padding:0 22px 18px}
-td{padding:24px 22px;border-top:1px solid var(--line);font-size:34px}
+td{padding:18px 22px;border-top:1px solid var(--line);font-size:34px}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 tr.us td{background:var(--accent-soft);font-weight:700;border-top-color:transparent}
 tr.us td:first-child{border-radius:18px 0 0 18px;box-shadow:inset 6px 0 0 var(--accent)}tr.us td:last-child{border-radius:0 18px 18px 0}
@@ -63,30 +63,30 @@ tr.us td:first-child{border-radius:18px 0 0 18px;box-shadow:inset 6px 0 0 var(--
 /* bars */
 .bars{display:flex;flex-direction:column;gap:16px}
 .bar{display:grid;grid-template-columns:470px 1fr 200px;align-items:center;gap:26px;font-size:32px}
-.bar span:first-child{font-weight:500;color:#d9dde6}
+.bar span:first-child{font-weight:500;color:#2e323b}
 .bar b{font-variant-numeric:tabular-nums;text-align:right}
 .track{height:48px;background:var(--paper2);border-radius:12px;overflow:hidden}
-.bar i{display:block;height:100%;background:#5a6278;border-radius:12px;transform-origin:left;min-width:10px}
-.bar.us i{background:var(--grad);box-shadow:0 0 24px rgba(255,138,42,.6)}
+.bar i{display:block;height:100%;background:#9aa1ad;border-radius:12px;transform-origin:left;min-width:10px}
+.bar.us i{background:var(--grad);box-shadow:0 6px 18px -4px rgba(232,89,12,.55)}
 .bar.us span:first-child,.bar.us b{color:var(--accent2);font-weight:700}
 /* flow */
 .flow{display:flex;align-items:stretch;gap:14px}
-.step{flex:1;background:var(--card);border:1px solid var(--line);padding:34px 28px;border-radius:24px}
+.step{flex:1;background:var(--card);border:1px solid var(--line);padding:34px 28px;border-radius:24px;box-shadow:0 18px 40px -26px rgba(120,60,20,.35)}
 .step .k{font:700 24px "Space Grotesk";color:var(--accent2);margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase}
 .step h3{font-size:40px;line-height:1.1;margin-bottom:14px}
-.step p{font-size:26px;line-height:1.4;color:#c3c9d6}
-.step.h{background:linear-gradient(160deg,rgba(255,138,42,.30),rgba(255,106,26,.10));border-color:rgba(255,160,80,.55)}
-.step.h .k{color:#ffd27a}.step.h p{color:#f1e4d6}
-.pill{display:inline-block;padding:12px 24px;border-radius:999px;background:var(--accent-soft);color:var(--accent2);font-weight:700;font-size:26px;border:1px solid rgba(255,160,80,.35)}
+.step p{font-size:26px;line-height:1.4;color:#3a3f4a}
+.step.h{background:linear-gradient(160deg,#ffe3cc,#fff4ea);border-color:rgba(232,89,12,.45)}
+.step.h .k{color:var(--accent-dark)}.step.h p{color:#3a3f4a}
+.pill{display:inline-block;padding:12px 24px;border-radius:999px;background:var(--accent-soft);color:var(--accent-dark);font-weight:700;font-size:26px;border:1px solid rgba(232,89,12,.30)}
 ul.ticks{list-style:none;display:flex;flex-direction:column;gap:26px}
-ul.ticks li{padding-left:50px;position:relative;font-size:33px;color:#d9dde6}
+ul.ticks li{padding-left:50px;position:relative;font-size:33px;color:#2e323b}
 ul.ticks li b{color:var(--text)}
 ul.ticks li:before{content:"";position:absolute;left:0;top:14px;width:22px;height:22px;border-radius:7px;background:var(--grad)}
-.crit{top:48px;right:120px;font-size:21px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600;padding:8px 16px;border:1px solid var(--line);border-radius:999px}
+.crit{top:44px;right:120px;font-size:24px;color:#2e323b;letter-spacing:.05em;text-transform:uppercase;font-weight:700;padding:10px 20px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.7)}
 /* nav ui */
-#ui{position:fixed;right:18px;bottom:14px;display:flex;gap:8px;z-index:9;opacity:.2;transition:opacity .2s}
+#ui{position:fixed;right:18px;bottom:14px;display:flex;gap:8px;z-index:9;opacity:.25;transition:opacity .2s}
 #ui:hover{opacity:1}
-#ui button{font:600 15px Inter;background:#1b2030;color:#eee;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+#ui button{font:600 15px Inter;background:#2e323b;color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
 #prog{position:fixed;left:0;top:0;height:5px;background:var(--grad);z-index:9;transition:width .3s}
 a{color:inherit}
 </style>
@@ -114,11 +114,11 @@ a{color:inherit}
     </svg>
     <div>
       <h1 style="font-size:190px;line-height:.9;font-weight:700">Sherlock</h1>
-      <p style="font-size:40px;margin-top:22px;color:#e9dccd;letter-spacing:.02em">The GDPR access-request autopilot</p>
+      <p style="font-size:40px;margin-top:22px;color:#3a3f4a;letter-spacing:.02em">The GDPR access-request autopilot</p>
     </div>
   </div>
-  <h2 class="in" style="font-size:140px;line-height:1;margin-top:90px">Find everything.<br><em>Leak nothing.</em></h2>
-  <p class="in" style="font-size:38px;margin-top:40px;color:#e9dccd;max-width:1500px">Every data access request answered completely, in minutes, on open models.</p>
+  <h2 class="in" style="font-size:140px;line-height:1;margin-top:90px">Every trace,<br><em>every case.</em></h2>
+  <p class="in" style="font-size:38px;margin-top:40px;color:#3a3f4a;max-width:1500px">Every data access request answered completely, in minutes, on open models.</p>
   <div class="grow"></div>
   <div class="foot"><span>Team <b style="color:var(--text)">Orange Whiskey</b> · Accel AI Innovate Hackathon · 2 Dec 2026</span><span>sherlock-gdpr.vercel.app</span></div>
 </section>
@@ -189,17 +189,18 @@ a{color:inherit}
 <section class="slide violet" data-title="Live demo">
   <span class="crit">Demo clarity</span>
   <div class="kicker in">Live demo</div>
-  <h2 class="in" style="font-size:96px">Anna asks: "What do you have on me?"</h2>
-  <p class="in" style="font-size:36px;margin-top:30px;color:#e9dccd">Inbox → verify identity → watch the agent search → evidence and redactions → approve the letter</p>
-  <div class="grow"></div>
-  <div class="row" style="gap:120px">
-    <div class="in"><div class="num">15 / 15</div><div class="lbl" style="color:#e9dccd">records found</div></div>
-    <div class="in"><div class="num">0</div><div class="lbl" style="color:#e9dccd">wrong-person records</div></div>
-    <div class="in"><div class="num">69</div><div class="lbl" style="color:#e9dccd">redactions</div></div>
-    <div class="in"><div class="num">0</div><div class="lbl" style="color:#e9dccd">leaks · QA passed</div></div>
+  <div class="row" style="gap:90px;align-items:center;flex:1">
+    <div style="flex:1">
+      <h2 class="in" style="font-size:104px">Anna asks: <em>"What do you have on me?"</em></h2>
+      <p class="in" style="font-size:38px;margin-top:40px;color:#3a3f4a;line-height:1.5">Inbox → verify identity → watch the agent search → evidence and redactions → approve the letter</p>
+    </div>
+    <div class="card in" style="padding:36px;text-align:center;flex:none">
+<svg viewBox="0 0 37 37" width="360" height="360" role="img" aria-label="QR code for https://sherlock-gdpr.vercel.app/" shape-rendering="crispEdges"><rect width="37" height="37" fill="#ffffff"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM18 4h1v1h-1zM23 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM19 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM22 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM15 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM15 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM28 12h1v1h-1zM31 12h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM32 13h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM32 14h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM31 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM6 17h1v1h-1zM8 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM29 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM17 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM29 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM5 19h1v1h-1zM11 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM10 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM21 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM24 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM12 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM31 26h1v1h-1zM32 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM32 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM20 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM15 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM21 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM31 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM18 32h1v1h-1zM20 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1z" fill="#14161c"/></svg>
+      <p style="font-size:34px;font-weight:700;margin-top:20px">Try it yourself</p>
+      <p style="font-size:28px;color:#4f5563">sherlock-gdpr.vercel.app</p>
+    </div>
   </div>
-  <p class="in" style="font-size:34px;margin-top:56px"><a href="https://sherlock-gdpr.vercel.app" target="_blank" style="font-weight:700">sherlock-gdpr.vercel.app</a> <span style="color:#cdbfae">· no login · backup: Settings → Data source → Replay</span></p>
-  <div class="foot"><span>Synthetic data only: reserved domains and documentation IP ranges</span><span>5</span></div>
+  <div class="foot"><span class="brand">Sherlock</span><span>5</span></div>
 </section>
 
 <!-- 6 MODELS -->
@@ -209,7 +210,7 @@ a{color:inherit}
   <h2 class="in">The <em>smallest open model</em> for each job.</h2>
   <div class="grow"></div>
   <div class="row" style="gap:28px">
-    <div class="card in" style="flex:1.4;background:linear-gradient(160deg,rgba(255,138,42,.28),rgba(255,106,26,.08));border-color:rgba(255,160,80,.55)"><span class="pill" style="background:rgba(0,0,0,.35);color:#ffd27a">Agent brain</span><h3 style="font-size:40px;margin:22px 0 14px">Nemotron 3.5 Lightning</h3><p style="font-size:29px;color:#c3c9d6">Intake, identity adjudication, bounded tool-using search (max 8 calls), per-record classification, redaction proposals. 60 to 90 calls per request, JSON schemas, tool calling.</p></div>
+    <div class="card in" style="flex:1.4;background:linear-gradient(160deg,#ffe3cc,#fff4ea);border-color:rgba(232,89,12,.45)"><span class="pill" style="background:#fff;color:#9a3412">Agent brain</span><h3 style="font-size:40px;margin:22px 0 14px">Nemotron 3.5 Lightning</h3><p style="font-size:29px;color:#3a3f4a">Intake, identity adjudication, bounded tool-using search (max 8 calls), per-record classification, redaction proposals. 60 to 90 calls per request, JSON schemas, tool calling.</p></div>
     <div class="card in" style="flex:1"><span class="pill">Images</span><h3 style="font-size:40px;margin:22px 0 14px">Nemotron 3.5 Super VL</h3><p style="font-size:29px" class="muted">Reads scans and screenshots, places redaction boxes, re-reads to verify.</p></div>
     <div class="card in" style="flex:1"><span class="pill">Independent judge</span><h3 style="font-size:40px;margin:22px 0 14px">gpt-oss-120b</h3><p style="font-size:29px" class="muted">A different, larger model QA-checks the package. No model grades itself.</p></div>
     <div class="card in" style="flex:1"><span class="pill">Retrieval</span><h3 style="font-size:40px;margin:22px 0 14px">Qwen3-Embedding-8B</h3><p style="font-size:29px" class="muted">Multilingual vectors, German and English, in Postgres + pgvector.</p></div>
@@ -328,15 +329,10 @@ a{color:inherit}
 <!-- 13 CLOSE -->
 <section class="slide violet" data-title="Close">
   <div class="grow"></div>
-  <h2 class="in" style="font-size:110px;max-width:1700px">Find everything.<br><em>Leak nothing.</em></h2>
-  <p class="in" style="font-size:40px;margin-top:36px;color:#e9dccd">Complete answers, zero leaks, four tenths of a cent per request.</p>
-  <p class="in" style="font-size:44px;margin-top:24px;font-weight:700">Thank you. Questions?</p>
+  <h2 class="in" style="font-size:150px;line-height:1;max-width:1700px">Every trace,<br><em>every case.</em></h2>
+  <p class="in" style="font-size:42px;margin-top:44px;color:#3a3f4a">Complete answers, zero leaks, four tenths of a cent per request.</p>
+  <p class="in" style="font-size:52px;margin-top:30px;font-weight:700">Thank you. Questions?</p>
   <div class="grow"></div>
-  <div class="row in" style="gap:60px;font-size:28px">
-    <span><b>Product</b><br><span style="color:#e9dccd">sherlock-gdpr.vercel.app</span></span>
-    <span><b>Code</b><br><span style="color:#e9dccd">github.com/NishankKS/NishankKS-Auskunft</span></span>
-    <span><b>Models</b><br><span style="color:#e9dccd">Nemotron 3.5 · gpt-oss-120b · Qwen3 on Nebius Token Factory</span></span>
-  </div>
   <div class="foot"><span>Team <b style="color:var(--text)">Orange Whiskey</b> · Accel AI Innovate Hackathon</span><span>13</span></div>
 </section>
 
