@@ -1,7 +1,7 @@
 # 🔎 Sherlock walkthrough
 
 A tour of one access request from inbox to approved answer, then a letter sent by
-post. Clips are sped up from the [demo video](docs/media/sherlock-demo.mp4). All data is synthetic.
+post. Clips are taken from the [demo video](docs/media/sherlock-demo.mp4). All data is synthetic.
 
 [← Back to the README](README.md)
 
