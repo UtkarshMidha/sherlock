@@ -6,7 +6,7 @@ import { CircleCheck, CircleMinus, CircleX, Download, FileJson, Stamp, TriangleA
 import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { qk, usePackage } from "@/lib/hooks/queries";
-import type { CaseDetail, QAReport, QAStatus } from "@/lib/types";
+import type { CaseDetail, Package, QAReport, QAStatus } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
@@ -67,7 +67,7 @@ export function PackageTab({ c }: { c: CaseDetail }) {
           <Button variant="outline" onClick={() => window.open(`/print/${c.id}?auto=1&lang=${lang}`, "_blank")}><Download /> PDF</Button>
           <Button variant="outline" onClick={() => api.downloadPackageJson(c.id).catch((e: Error) => toast.error(e.message))}><FileJson /> JSON</Button>
         </div>
-        <ApproveDialog c={c} qa={pkg.qa} open={approveOpen} onOpenChange={setApproveOpen} />
+        <ApproveDialog c={c} pkg={pkg} qa={pkg.qa} open={approveOpen} onOpenChange={setApproveOpen} />
       </div>
     </div>
   );
@@ -107,7 +107,7 @@ export function QAChecklist({ qa }: { qa: QAReport }) {
   );
 }
 
-function ApproveDialog({ c, qa, open, onOpenChange }: { c: CaseDetail; qa: QAReport; open: boolean; onOpenChange: (o: boolean) => void }) {
+function ApproveDialog({ c, pkg, qa, open, onOpenChange }: { c: CaseDetail; pkg: Package; qa: QAReport; open: boolean; onOpenChange: (o: boolean) => void }) {
   const qc = useQueryClient();
   const [reviewer, setReviewer] = useState("Julia (DPO)");
   const [note, setNote] = useState("");
@@ -134,8 +134,9 @@ function ApproveDialog({ c, qa, open, onOpenChange }: { c: CaseDetail; qa: QARep
           <DialogDescription>A human decision is recorded in the audit log. On approval the n8n send workflow is triggered.</DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
+          <EvidenceSummary c={c} pkg={pkg} />
           <div className="space-y-1.5">
-            <Label htmlFor="reviewer">Reviewer</Label>
+            <Label htmlFor="reviewer">Decision owner (reviewer)</Label>
             <Input id="reviewer" value={reviewer} onChange={(e) => setReviewer(e.target.value)} />
           </div>
           <div className="space-y-1.5">
@@ -158,5 +159,32 @@ function ApproveDialog({ c, qa, open, onOpenChange }: { c: CaseDetail; qa: QARep
         </DialogFooter>
       </DialogContent>
     </Dialog>
+  );
+}
+
+/** What the reviewer is about to approve: shown before the decision, not after. */
+function EvidenceSummary({ c, pkg }: { c: CaseDetail; pkg: Package }) {
+  const records = pkg.data_copy.reduce((n, s) => n + s.entries.length, 0);
+  const byKind = new Map<string, number>();
+  for (const r of pkg.redaction_log) byKind.set(r.kind, (byKind.get(r.kind) ?? 0) + 1);
+  const people = (byKind.get("third_party_person") ?? 0) + (byKind.get("employee") ?? 0);
+  const rows: [string, string][] = [
+    ["Recipient", `${c.requester_name} <${c.requester_email}>`],
+    ["Data copy", `${records} records in ${pkg.data_copy.length} categories`],
+    ["Blacked out", `${pkg.redaction_log.length} values (${people} people, ${pkg.redaction_log.length - people} identifiers)`],
+    ["QA", pkg.qa.checks.map((q) => `${q.label}: ${q.status}`).join(" · ")],
+  ];
+  return (
+    <div className="rounded-lg border bg-surface p-3">
+      <p className="mb-2 text-xs font-medium text-muted-foreground">You are approving</p>
+      <dl className="grid grid-cols-[96px_1fr] gap-x-3 gap-y-1.5 text-sm">
+        {rows.map(([k, v]) => (
+          <div key={k} className="contents">
+            <dt className="text-muted-foreground">{k}</dt>
+            <dd className="break-words">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   );
 }

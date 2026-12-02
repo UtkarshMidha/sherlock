@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Image as ImageIcon, Search, Sparkles } from "lucide-react";
+import { Image as ImageIcon, Search, Sparkles, TriangleAlert } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { qk, useFindings } from "@/lib/hooks/queries";
@@ -55,6 +56,7 @@ export function FindingsTab({ c }: { c: CaseDetail }) {
   if (isLoading) return <Skeleton className="h-64 w-full" />;
   if (isError || !data) return <Empty>Could not load findings. <button className="text-primary underline" onClick={() => refetch()}>Retry</button></Empty>;
 
+  const reviewCount = data.filter((f) => f.included && f.needs_review).length;
   const needle = q.trim().toLowerCase();
   const rows = data
     .filter(FILTERS.find((f) => f.id === filter)!.test)
@@ -63,6 +65,12 @@ export function FindingsTab({ c }: { c: CaseDetail }) {
 
   return (
     <div className="space-y-4">
+      {reviewCount > 0 && filter !== "review" && (
+        <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-warning/40 bg-warning-soft px-4 py-3">
+          <p className="flex items-center gap-2 text-sm font-medium text-warning-strong"><TriangleAlert className="size-4" /> {reviewCount} {reviewCount === 1 ? "record needs" : "records need"} your review before approval</p>
+          <Button size="sm" variant="outline" onClick={() => setFilter("review")}>Review now</Button>
+        </div>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-1.5">
           {FILTERS.map((f) => (

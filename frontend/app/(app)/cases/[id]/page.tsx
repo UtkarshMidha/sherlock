@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { ApiRequestError } from "@/lib/api";
 import { useCase, useFindings } from "@/lib/hooks/queries";
 import { CaseHeader } from "@/components/case/CaseHeader";
+import { CaseProgress } from "@/components/case/CaseProgress";
 import { OverviewTab } from "@/components/case/OverviewTab";
 import { RunTab } from "@/components/run/RunTab";
 import { FindingsTab } from "@/components/findings/FindingsTab";
@@ -62,6 +63,7 @@ function CaseView() {
   return (
     <div className="space-y-6">
       <CaseHeader c={c} tab={tab} setTab={setTab} />
+      <CaseProgress c={c} />
       <div role="tablist" aria-label="Case sections" className="flex gap-1 border-b">
         {TABS.map((t) => (
           <button

@@ -86,7 +86,7 @@ function CompletionBanner({ s, caseId, onReview }: { s: RunStreamState; caseId: 
         <CircleCheck className="size-5 text-success" />
         <p className="text-sm">
           <span className="font-semibold">Draft ready in {m.duration_s?.toFixed(0)}s for {fmtUsd(m.cost_usd)}</span>
-          <span className="text-muted-foreground">: {m.items_included} records · {m.redactions} redactions · <span className={cn("font-medium", leak?.status === "pass" ? "text-success" : "text-danger")}>{leakText}</span></span>
+          <span className="text-muted-foreground">: {m.items_included} records · {m.redactions} redactions · <span className={cn("font-medium", leak?.status === "pass" ? "text-success" : "text-danger")}>{leakText}</span>{m.needs_review ? <span className="font-medium text-warning-strong"> · {m.needs_review} to review</span> : null}</span>
         </p>
       </div>
       <Button onClick={onReview}>Review findings <ArrowRight /></Button>
