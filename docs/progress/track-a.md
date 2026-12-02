@@ -1,5 +1,5 @@
 # Track A progress
-Last updated: 11:35
+Last updated: 11:50
 
 ## Tasks
 - [x] A0 Bootstrap & Nebius check (09:20) - how to run: `cd backend && uv sync && uv run python -m scripts.smoke_nebius`; `uv run uvicorn app.main:app --port 8000` then `curl :8000/api/health`
@@ -56,8 +56,15 @@ Key facts for the submission:
 - Eval harness forces `LLM_CACHE=off` so latency is honest; a subject that fails twice (e.g. venue Wi-Fi DNS drop) scores as all-miss and is excluded from latency/cost.
 - `closed_model` is skipped: no BASELINE_API_KEY in .env (cut-list item 6). keyword_presidio uses real Presidio + spaCy de_core_news_md (dev dependency group only; not in the Docker image).
 - Agent-only finds need a verbatim anchor (the requester's district) and must not name another customer; otherwise the code excludes them (Lightning sometimes hallucinates the anchor in its rationale). The agent prompt forbids names/ids in queries and gets one nudge if it stops before 4 calls.
+- Agent queries are sanitised in code: the requester's name, email and ids are stripped before the search runs (the sweep already covers them); an identifier-only query returns an error telling the agent to describe the person.
 - Hosting: Render web service, Docker (`backend/Dockerfile`), root dir `backend`, region Frankfurt (same region as Supabase).
 - Local dev DB: `docker run pgvector/pgvector:pg16` (container `auskunft-pg`) until the Supabase Session pooler string is in `backend/.env`.
+
+## Contract check (11:50)
+- Every interface in `frontend/lib/types.ts` diffed against the backend OpenAPI schemas: all fields match (33 types). Event payloads match the §10.2 RunEvent union.
+- CORS preflight (PATCH + JSON POST) passes for https://auskunft.vercel.app, any https://*.vercel.app preview and localhost.
+- Live click-through of Track B's production build (live mode) against the real backend with headless Chrome: inbox -> simulate -> verify -> run (17-35 s) -> findings -> H7 drawer -> package (QA green) -> approve -> audit -> benchmark: 0 console errors, 0 failed API calls. Script: `backend/scripts/e2e_ui.py <frontend_url>` (needs a reset inbox).
+- GET /findings before the first run now returns [] instead of 404 (valid `Finding[]`, no contract change).
 
 ## Contract additions (additive only; field/endpoint + reason)
 - `GET /` returns a tiny service descriptor (for host health checks). No §10 changes.
@@ -72,6 +79,10 @@ Key facts for the submission:
 - Benchmark: `GET /api/benchmark` serves measured results; same table in `docs/eval/results.md`.
 
 ## Requests to the other track
+- (11:50, from a live click-through of Track B's UI against the real backend) The Run tab completion banner says "leak check pending" although QA passed: the package query probably ran (404, retry 0) before the run finished. Please invalidate/refetch `getPackage` (and findings/case) on `run_completed`.
+- Benchmark page: the "Quality by system" bar chart renders with no bars in headless Chrome 1440x900 with live data (axes and legend show). Please check it with `latest.json` (values are 0-1 fractions).
+- Item recall is 0.985: the KPI tile shows 99% and the table 0.98. Both are rounding; for slides quote 0.985 (98.5%).
+- FYI: on the demo laptop port 3000 is taken by another local app (ntopng); run the frontend with `-p 3001` locally if needed.
 
 ## Blockers
 - None. Supabase Frankfurt (eu-central-1) is connected and seeded.

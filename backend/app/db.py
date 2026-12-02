@@ -7,7 +7,8 @@ from sqlmodel import Session, SQLModel, create_engine
 from app import models  # noqa: F401  (register tables)
 from app.config import settings
 
-engine = create_engine(settings.db_url, pool_pre_ping=True, pool_size=10, max_overflow=20)
+# Supabase session pooler caps clients at 15 per project: 7 per process leaves room for a second process (eval, seed).
+engine = create_engine(settings.db_url, pool_pre_ping=True, pool_size=4, max_overflow=3, pool_timeout=60)
 
 
 def now_iso() -> str:

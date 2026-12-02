@@ -90,6 +90,15 @@ async def semantic_search(query: str, sources: list[str] | None, limit: int) -> 
              "snippet": snippet(d.items[r[0]]["text"]), "score": round(float(r[1]), 3)} for r in rows if r[0] in d.items]
 
 
+def strip_identifiers(q: str, sp: SubjectProfile) -> str:
+    """The sweep already covers names and ids; keep agent queries descriptive (the code disposes)."""
+    vals = sorted({i.value for i in sp.identifiers if i.kind != "address"}, key=len, reverse=True)
+    vals += [w for i in sp.identifiers if i.kind == "name" and " " in i.value for w in i.value.split()]
+    for v in vals:
+        q = re.sub(rf"(?<!\w){re.escape(v)}(?!\w)", " ", q, flags=re.IGNORECASE)
+    return " ".join(q.split())
+
+
 def subject_facts(sp: SubjectProfile) -> dict:
     d = directory()
     custs = [d.cust[c] for c in sp.crm_ids if c in d.cust]
@@ -144,8 +153,11 @@ async def search_agent(ctx: Ctx, sp: SubjectProfile, found: dict[str, set[str]],
             elif name == "search_items":
                 limit = min(int(args.get("limit") or 8), 10)
                 srcs = [x for x in (args.get("sources") or []) if x in {"email", "crm", "order", "ticket", "chat", "call", "newsletter"}]
-                q = str(args.get("query", ""))[:200]
-                if args.get("mode") == "keyword":
+                q = strip_identifiers(str(args.get("query", ""))[:200], sp)
+                if not q:
+                    res = keep = []
+                    result_override = {"error": "the sweep already searched names and ids; describe the person instead"}
+                elif args.get("mode") == "keyword":
                     res = keyword_search(q, srcs, limit)
                     keep = res
                 else:
@@ -155,7 +167,7 @@ async def search_agent(ctx: Ctx, sp: SubjectProfile, found: dict[str, set[str]],
                     found.setdefault(r["item_id"], set()).add("agent_search")
                     if r["score"] > agent_hits.get(r["item_id"], ("", 0.0))[1]:
                         agent_hits[r["item_id"]] = (q, r["score"])
-                result, count = res, len(res)
+                result, count = (result_override if not q else res), len(res)
                 args = {"query": q, "mode": args.get("mode", "semantic"), **({"sources": srcs} if srcs else {})}
             elif name == "get_item":
                 iid = str(args.get("item_id", ""))

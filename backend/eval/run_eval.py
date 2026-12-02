@@ -109,8 +109,8 @@ def write_md(res: dict) -> str:
     rows = ["| System | Item recall | Item precision | Different-person items | Redaction recall | Redaction F1 | Leaks | Over-redactions | Median s/request | $ / request |",
             "|---|---|---|---|---|---|---|---|---|---|"]
     for s in res["systems"]:
-        rows.append(f"| {s['label']} | {s['item_recall']:.2f} | {s['item_precision']:.2f} | {s['wrong_person_items']} | "
-                    f"{s['redaction_recall']:.2f} | {s['redaction_f1']:.2f} | {s['leaks']} | {s['over_redactions']} | "
+        rows.append(f"| {s['label']} | {s['item_recall']:.3f} | {s['item_precision']:.3f} | {s['wrong_person_items']} | "
+                    f"{s['redaction_recall']:.3f} | {s['redaction_f1']:.3f} | {s['leaks']} | {s['over_redactions']} | "
                     f"{s['latency_p50_s']:.1f} | {s['cost_per_request_usd']:.4f} |")
     ds = res["dataset"]
     return (f"# Auskunft benchmark (measured {res['generated_at']})\n\n"
