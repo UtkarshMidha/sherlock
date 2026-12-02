@@ -3,95 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sherlock · Pitch</title>
+<title>Sherlock · Find everything. Leak nothing. · Orange Whiskey</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#1c1917; --muted:#6b645c; --paper:#f6f2ea; --paper2:#ece6da; --card:#fffdf8;
-  --accent:#5b3cc4; --accent-dark:#3f2a99; --accent-soft:#e6defc; --warn:#c2410c; --ok:#0f766e; --gold:#e8a33d;
-  --line:#ddd5c6;
+  --ink:#0b0e16; --text:#f4f1ec; --muted:#9ba4b8; --line:rgba(255,255,255,.10);
+  --card:rgba(255,255,255,.045); --accent:#ff8a2a; --accent2:#ffc15e; --gold:#ffb347;
+  --grad:linear-gradient(100deg,#ff6a1a 0%,#ff9a3c 45%,#ffd27a 100%);
+  --warn:#ff6b5b; --ok:#3ddc97; --paper2:rgba(255,255,255,.07); --accent-soft:rgba(255,138,42,.14); --accent-dark:#ffc15e;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#111;overflow:hidden}
-body{font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+html,body{height:100%;background:#05070b;overflow:hidden}
+body{font-family:Inter,system-ui,sans-serif;color:var(--text)}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
-.slide{position:absolute;inset:0;padding:110px 128px 150px;background:var(--paper);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.slide{position:absolute;inset:0;padding:104px 120px 150px;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .4s ease;color:var(--text);overflow:hidden;
+  background:radial-gradient(1100px 700px at 95% -10%,rgba(255,122,24,.20),transparent 60%),radial-gradient(900px 700px at -10% 110%,rgba(70,90,180,.22),transparent 60%),linear-gradient(160deg,#0d111b 0%,#0a0d15 100%)}
+.slide:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
+.slide>*{position:relative;z-index:1}
+.slide>.foot,.slide>.crit{position:absolute}
 .slide.on{opacity:1;pointer-events:auto}
-.slide.dark{background:var(--ink);color:#f6f2ea}
-.slide.violet{background:var(--accent);color:#fff}
-h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
-.kicker{font:600 26px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:28px}
-.dark .kicker,.violet .kicker{color:var(--gold)}
-h2{font-size:76px;line-height:1.05;font-weight:600;max-width:1600px}
-h2 em{font-style:normal;color:var(--accent)}
-.dark h2 em{color:var(--gold)}
-p,li,td,th{font-size:30px;line-height:1.4}
+.slide.dark{background:radial-gradient(1200px 800px at 50% 120%,rgba(255,106,26,.28),transparent 60%),linear-gradient(180deg,#07090f 0%,#0c0f18 100%)}
+.slide.violet{background:radial-gradient(900px 700px at 85% 15%,rgba(255,193,94,.45),transparent 60%),radial-gradient(1200px 900px at 10% 100%,rgba(255,90,20,.55),transparent 60%),linear-gradient(135deg,#1a0f0a 0%,#2a140a 50%,#120c10 100%)}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.025em}
+.kicker{font:700 28px/1 Inter;letter-spacing:.16em;text-transform:uppercase;margin-bottom:30px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;align-self:flex-start}
+h2{font-size:84px;line-height:1.06;font-weight:700;max-width:1680px}
+h2 em,.g{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+p,li,td,th{font-size:34px;line-height:1.4}
+b{font-weight:700}
 .muted{color:var(--muted)}
-.dark .muted{color:#b5ada1}
-.foot{position:absolute;left:128px;right:128px;bottom:56px;display:flex;justify-content:space-between;align-items:center;font-size:22px;color:var(--muted)}
-.dark .foot,.violet .foot{color:#a8a095}
-.violet .foot{color:#d9cffb}
-.foot .brand{display:flex;gap:12px;align-items:center;font-weight:600}
+.foot{left:120px;right:120px;bottom:52px;display:flex;justify-content:space-between;align-items:center;font-size:24px;color:var(--muted)}
+.foot .brand{display:flex;gap:12px;align-items:center;font-weight:700;color:var(--text)}
+.foot .brand:before{content:"";width:14px;height:14px;border-radius:4px;background:var(--grad)}
 .grow{flex:1}
-.row{display:flex;gap:40px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:44px}
-.dark .card{background:#26221f;border-color:#3a342f}
-.num{font-size:120px;line-height:1;font-weight:700;color:var(--accent)}
-.dark .num{color:var(--gold)}
-.lbl{font-size:28px;line-height:1.35;margin-top:18px}
-.src{font-size:22px;color:var(--muted);margin-top:28px}
+.row{display:flex;gap:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:44px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+.num{font-size:128px;line-height:1;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding-bottom:6px}
+.lbl{font-size:32px;line-height:1.35;margin-top:18px;color:#d9dde6}
+.src{font-size:25px;color:var(--muted);margin-top:30px;line-height:1.45}
 /* arrival motion */
-.slide.on .in{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+.slide.on .in{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
 .slide.on .in:nth-child(2){animation-delay:.08s}.slide.on .in:nth-child(3){animation-delay:.16s}
 .slide.on .in:nth-child(4){animation-delay:.24s}.slide.on .in:nth-child(5){animation-delay:.32s}
 .slide.on .in:nth-child(6){animation-delay:.4s}.slide.on .in:nth-child(7){animation-delay:.48s}
-@keyframes up{from{opacity:0;transform:translateY(24px)}}
-.slide.on .bar i{animation:grow 1s .3s cubic-bezier(.2,.7,.2,1) both}
+.slide.on .row>.in:nth-child(2){animation-delay:.3s}.slide.on .row>.in:nth-child(3){animation-delay:.42s}.slide.on .row>.in:nth-child(4){animation-delay:.54s}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+.slide.on .bar i{animation:grow 1.1s .35s cubic-bezier(.2,.7,.2,1) both}
 @keyframes grow{from{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.slide.on .in,.slide.on .bar i{animation:none}}
 /* table */
-table{border-collapse:collapse;width:100%}
-th{font-size:22px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;padding:0 20px 18px}
-td{padding:22px 20px;border-top:1px solid var(--line);font-size:30px}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th{font-size:24px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;padding:0 22px 18px}
+td{padding:24px 22px;border-top:1px solid var(--line);font-size:34px}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-tr.us td{background:var(--accent-soft);font-weight:600}
-tr.us td:first-child{border-radius:16px 0 0 16px}tr.us td:last-child{border-radius:0 16px 16px 0}
-.bad{color:var(--warn);font-weight:600}
-.good{color:var(--ok);font-weight:600}
+tr.us td{background:var(--accent-soft);font-weight:700;border-top-color:transparent}
+tr.us td:first-child{border-radius:18px 0 0 18px;box-shadow:inset 6px 0 0 var(--accent)}tr.us td:last-child{border-radius:0 18px 18px 0}
+.bad{color:var(--warn);font-weight:700}
+.good{color:var(--ok);font-weight:700}
 /* bars */
-.bars{display:flex;flex-direction:column;gap:22px}
-.bar{display:grid;grid-template-columns:420px 1fr 190px;align-items:center;gap:24px;font-size:28px}
-.bar span:first-child{font-weight:500}
+.bars{display:flex;flex-direction:column;gap:16px}
+.bar{display:grid;grid-template-columns:470px 1fr 200px;align-items:center;gap:26px;font-size:32px}
+.bar span:first-child{font-weight:500;color:#d9dde6}
 .bar b{font-variant-numeric:tabular-nums;text-align:right}
-.track{height:44px;background:var(--paper2);border-radius:10px;overflow:hidden}
-.bar i{display:block;height:100%;background:#a79fd6;border-radius:10px;transform-origin:left}
-.bar.us i{background:var(--accent)}
-.bar.us span:first-child{color:var(--accent);font-weight:700}
+.track{height:48px;background:var(--paper2);border-radius:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:#5a6278;border-radius:12px;transform-origin:left;min-width:10px}
+.bar.us i{background:var(--grad);box-shadow:0 0 24px rgba(255,138,42,.6)}
+.bar.us span:first-child,.bar.us b{color:var(--accent2);font-weight:700}
 /* flow */
-.flow{display:flex;align-items:stretch;gap:0}
-.step{flex:1;background:var(--card);border:1px solid var(--line);padding:34px 28px;position:relative}
-.step+.step{border-left:none}
-.step:first-child{border-radius:24px 0 0 24px}.step:last-child{border-radius:0 24px 24px 0}
-.step .k{font:700 24px "Space Grotesk";color:var(--accent);margin-bottom:14px}
-.step h3{font-size:34px;line-height:1.1;margin-bottom:12px}
-.step p{font-size:23px;line-height:1.4;color:var(--muted)}
-.step.h{background:var(--accent);color:#fff;border-color:var(--accent)}
-.step.h .k{color:var(--gold)}.step.h p{color:#e6defc}
-.pill{display:inline-block;padding:10px 22px;border-radius:999px;background:var(--accent-soft);color:var(--accent-dark);font-weight:600;font-size:24px}
-.dark .pill{background:#3a342f;color:var(--gold)}
-ul.ticks{list-style:none;display:flex;flex-direction:column;gap:18px}
-ul.ticks li{padding-left:44px;position:relative;font-size:29px}
-ul.ticks li:before{content:"";position:absolute;left:0;top:14px;width:20px;height:20px;border-radius:6px;background:var(--accent)}
-.dark ul.ticks li:before{background:var(--gold)}
-.crit{position:absolute;top:56px;right:128px;font-size:20px;color:var(--muted);letter-spacing:.04em}
-.dark .crit,.violet .crit{color:#a8a095}
-.violet .crit{color:#d9cffb}
+.flow{display:flex;align-items:stretch;gap:14px}
+.step{flex:1;background:var(--card);border:1px solid var(--line);padding:34px 28px;border-radius:24px}
+.step .k{font:700 24px "Space Grotesk";color:var(--accent2);margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase}
+.step h3{font-size:40px;line-height:1.1;margin-bottom:14px}
+.step p{font-size:26px;line-height:1.4;color:#c3c9d6}
+.step.h{background:linear-gradient(160deg,rgba(255,138,42,.30),rgba(255,106,26,.10));border-color:rgba(255,160,80,.55)}
+.step.h .k{color:#ffd27a}.step.h p{color:#f1e4d6}
+.pill{display:inline-block;padding:12px 24px;border-radius:999px;background:var(--accent-soft);color:var(--accent2);font-weight:700;font-size:26px;border:1px solid rgba(255,160,80,.35)}
+ul.ticks{list-style:none;display:flex;flex-direction:column;gap:26px}
+ul.ticks li{padding-left:50px;position:relative;font-size:33px;color:#d9dde6}
+ul.ticks li b{color:var(--text)}
+ul.ticks li:before{content:"";position:absolute;left:0;top:14px;width:22px;height:22px;border-radius:7px;background:var(--grad)}
+.crit{top:48px;right:120px;font-size:21px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600;padding:8px 16px;border:1px solid var(--line);border-radius:999px}
 /* nav ui */
-#ui{position:fixed;right:18px;bottom:14px;display:flex;gap:8px;z-index:9;opacity:.25;transition:opacity .2s}
+#ui{position:fixed;right:18px;bottom:14px;display:flex;gap:8px;z-index:9;opacity:.2;transition:opacity .2s}
 #ui:hover{opacity:1}
-#ui button{font:600 15px Inter;background:#2a2622;color:#eee;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
-#prog{position:fixed;left:0;top:0;height:4px;background:var(--accent);z-index:9;transition:width .3s}
+#ui button{font:600 15px Inter;background:#1b2030;color:#eee;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+#prog{position:fixed;left:0;top:0;height:5px;background:var(--grad);z-index:9;transition:width .3s}
 a{color:inherit}
 </style>
 </head>
@@ -113,24 +109,39 @@ a{color:inherit}
       <path d="M29.1 38 H30.9" stroke="#1c1917" stroke-width="2" stroke-linecap="round"/>
       <circle cx="24.5" cy="38.5" r="1.4" fill="#1c1917"/><circle cx="35.5" cy="38.5" r="1.4" fill="#1c1917"/>
       <path d="M26 45.5 Q30 48.5 34 45.5" stroke="#1c1917" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-      <circle cx="50" cy="48" r="7.5" fill="#d9cffb" stroke="#1c1917" stroke-width="3"/>
+      <circle cx="50" cy="48" r="7.5" fill="#ffe2b8" stroke="#1c1917" stroke-width="3"/>
       <path d="M55.5 53.5 L61 59" stroke="#1c1917" stroke-width="4.5" stroke-linecap="round"/>
     </svg>
     <div>
-      <h1 style="font-size:200px;line-height:.9;font-weight:700">Sherlock</h1>
-      <p style="font-size:40px;margin-top:22px;color:#e6defc">The GDPR access-request autopilot</p>
+      <h1 style="font-size:190px;line-height:.9;font-weight:700">Sherlock</h1>
+      <p style="font-size:40px;margin-top:22px;color:#e9dccd;letter-spacing:.02em">The GDPR access-request autopilot</p>
     </div>
   </div>
-  <p class="in" style="font-size:48px;line-height:1.25;margin-top:80px;max-width:1500px;font-family:'Space Grotesk'">Every Art. 15 request answered <b style="color:var(--gold)">completely</b>, in minutes, without leaking <b style="color:var(--gold)">anyone else's</b> data.</p>
+  <h2 class="in" style="font-size:140px;line-height:1;margin-top:90px">Find everything.<br><em>Leak nothing.</em></h2>
+  <p class="in" style="font-size:38px;margin-top:40px;color:#e9dccd;max-width:1500px">Every data access request answered completely, in minutes, on open models.</p>
   <div class="grow"></div>
-  <div class="foot"><span>[Team names] · Nebius Token Factory hackathon · 2 Dec 2026</span><span>sherlock-gdpr.vercel.app</span></div>
+  <div class="foot"><span>Team <b style="color:var(--text)">Orange Whiskey</b> · Accel AI Innovate Hackathon · 2 Dec 2026</span><span>sherlock-gdpr.vercel.app</span></div>
+</section>
+
+<!-- HOOK -->
+<section class="slide dark" data-title="Hook">
+  <div class="grow"></div>
+  <p class="in" style="font-size:40px;color:var(--muted);font-family:'Space Grotesk'">An email lands in your inbox:</p>
+  <h2 class="in" style="font-size:120px;line-height:1.05;margin-top:28px;max-width:1700px">"Send me <em>every piece of data</em> you hold about me."</h2>
+  <div class="row" style="margin-top:80px;gap:28px">
+    <div class="card in" style="flex:1;padding:36px 40px"><div class="num" style="font-size:88px">30 days</div><div class="lbl">to answer, by law</div></div>
+    <div class="card in" style="flex:1;padding:36px 40px"><div class="num" style="font-size:88px">7 systems</div><div class="lbl">to search, by hand</div></div>
+    <div class="card in" style="flex:1;padding:36px 40px"><div class="num" style="font-size:88px">1 slip</div><div class="lbl">someone else's data sent out is a breach</div></div>
+  </div>
+  <div class="grow"></div>
+  <div class="foot"><span class="brand">Sherlock</span><span>2</span></div>
 </section>
 
 <!-- 2 PROBLEM -->
 <section class="slide" data-title="Problem">
   <span class="crit">Problem and company potential</span>
   <div class="kicker in">The problem</div>
-  <h2 class="in">Anyone can ask a company for <em>all the data it holds</em> on them. The company has one month.</h2>
+  <h2 class="in">Anyone can ask for <em>all their data</em>. You have one month.</h2>
   <div class="grow"></div>
   <div class="row">
     <div class="card in" style="flex:1"><div class="num" style="white-space:nowrap;font-size:100px">1 month</div><div class="lbl">to answer, Art. 12(3) GDPR. Recipients by name, purposes, retention and a faithful copy of the data.</div></div>
@@ -152,7 +163,7 @@ a{color:inherit}
     <div class="card in" style="flex:1"><div class="num">12</div><div class="lbl">records of a <b>different person</b> with the same name sent out</div></div>
     <div class="card in" style="flex:1"><div class="num">113</div><div class="lbl">third-party names and identifiers leaked, Art. 15(4) and Art. 33</div></div>
   </div>
-  <p class="src in" style="color:#a8a095">Keyword search + Microsoft Presidio redaction on our benchmark: 12 synthetic requesters, 654 records, 136 gold items. The shortcut, pasting mailboxes into a consumer chatbot, adds a new transfer risk.</p>
+  <p class="src in" style="color:var(--muted)">Keyword search + Microsoft Presidio redaction on our benchmark: 12 synthetic requesters, 654 records, 136 gold items. The shortcut, pasting mailboxes into a consumer chatbot, adds a new transfer risk.</p>
   <div class="foot"><span class="brand">Sherlock</span><span>3</span></div>
 </section>
 
@@ -179,15 +190,15 @@ a{color:inherit}
   <span class="crit">Demo clarity</span>
   <div class="kicker in">Live demo</div>
   <h2 class="in" style="font-size:96px">Anna asks: "What do you have on me?"</h2>
-  <p class="in" style="font-size:36px;margin-top:30px;color:#e6defc">Inbox → verify identity → watch the agent search → evidence and redactions → approve the letter</p>
+  <p class="in" style="font-size:36px;margin-top:30px;color:#e9dccd">Inbox → verify identity → watch the agent search → evidence and redactions → approve the letter</p>
   <div class="grow"></div>
   <div class="row" style="gap:120px">
-    <div class="in"><div class="num" style="color:#fff">15 / 15</div><div class="lbl" style="color:#e6defc">records found</div></div>
-    <div class="in"><div class="num" style="color:#fff">0</div><div class="lbl" style="color:#e6defc">wrong-person records</div></div>
-    <div class="in"><div class="num" style="color:#fff">69</div><div class="lbl" style="color:#e6defc">redactions</div></div>
-    <div class="in"><div class="num" style="color:var(--gold)">0</div><div class="lbl" style="color:#e6defc">leaks · QA passed</div></div>
+    <div class="in"><div class="num">15 / 15</div><div class="lbl" style="color:#e9dccd">records found</div></div>
+    <div class="in"><div class="num">0</div><div class="lbl" style="color:#e9dccd">wrong-person records</div></div>
+    <div class="in"><div class="num">69</div><div class="lbl" style="color:#e9dccd">redactions</div></div>
+    <div class="in"><div class="num">0</div><div class="lbl" style="color:#e9dccd">leaks · QA passed</div></div>
   </div>
-  <p class="in" style="font-size:30px;margin-top:56px"><a href="https://sherlock-gdpr.vercel.app" target="_blank" style="font-weight:700">sherlock-gdpr.vercel.app</a> <span style="color:#d9cffb">· no login · backup: Settings → Data source → Replay</span></p>
+  <p class="in" style="font-size:34px;margin-top:56px"><a href="https://sherlock-gdpr.vercel.app" target="_blank" style="font-weight:700">sherlock-gdpr.vercel.app</a> <span style="color:#cdbfae">· no login · backup: Settings → Data source → Replay</span></p>
   <div class="foot"><span>Synthetic data only: reserved domains and documentation IP ranges</span><span>5</span></div>
 </section>
 
@@ -195,15 +206,15 @@ a{color:inherit}
 <section class="slide" data-title="Token Factory">
   <span class="crit">Technical execution and Token Factory use</span>
   <div class="kicker in">Open models on Nebius Token Factory</div>
-  <h2 class="in">Each job gets the <em>smallest model that does it well</em>.</h2>
+  <h2 class="in">The <em>smallest open model</em> for each job.</h2>
   <div class="grow"></div>
   <div class="row" style="gap:28px">
-    <div class="card in" style="flex:1.4;background:var(--ink);color:#f6f2ea;border-color:var(--ink)"><span class="pill" style="background:#3a342f;color:var(--gold)">Agent brain</span><h3 style="font-size:40px;margin:22px 0 14px">Nemotron 3.5 Lightning</h3><p style="font-size:25px;color:#cfc8bd">Intake, identity adjudication, bounded tool-using search (max 8 calls), per-record classification, redaction proposals. 60 to 90 calls per request, JSON schemas, tool calling.</p></div>
-    <div class="card in" style="flex:1"><span class="pill">Images</span><h3 style="font-size:36px;margin:22px 0 14px">Nemotron 3.5 Super VL</h3><p style="font-size:25px" class="muted">Reads scans and screenshots, places redaction boxes, re-reads to verify.</p></div>
-    <div class="card in" style="flex:1"><span class="pill">Independent judge</span><h3 style="font-size:36px;margin:22px 0 14px">gpt-oss-120b</h3><p style="font-size:25px" class="muted">A different, larger model QA-checks the package. No model grades itself.</p></div>
-    <div class="card in" style="flex:1"><span class="pill">Retrieval</span><h3 style="font-size:36px;margin:22px 0 14px">Qwen3-Embedding-8B</h3><p style="font-size:25px" class="muted">Multilingual vectors, German and English, in Postgres + pgvector.</p></div>
+    <div class="card in" style="flex:1.4;background:linear-gradient(160deg,rgba(255,138,42,.28),rgba(255,106,26,.08));border-color:rgba(255,160,80,.55)"><span class="pill" style="background:rgba(0,0,0,.35);color:#ffd27a">Agent brain</span><h3 style="font-size:40px;margin:22px 0 14px">Nemotron 3.5 Lightning</h3><p style="font-size:29px;color:#c3c9d6">Intake, identity adjudication, bounded tool-using search (max 8 calls), per-record classification, redaction proposals. 60 to 90 calls per request, JSON schemas, tool calling.</p></div>
+    <div class="card in" style="flex:1"><span class="pill">Images</span><h3 style="font-size:40px;margin:22px 0 14px">Nemotron 3.5 Super VL</h3><p style="font-size:29px" class="muted">Reads scans and screenshots, places redaction boxes, re-reads to verify.</p></div>
+    <div class="card in" style="flex:1"><span class="pill">Independent judge</span><h3 style="font-size:40px;margin:22px 0 14px">gpt-oss-120b</h3><p style="font-size:29px" class="muted">A different, larger model QA-checks the package. No model grades itself.</p></div>
+    <div class="card in" style="flex:1"><span class="pill">Retrieval</span><h3 style="font-size:40px;margin:22px 0 14px">Qwen3-Embedding-8B</h3><p style="font-size:29px" class="muted">Multilingual vectors, German and English, in Postgres + pgvector.</p></div>
   </div>
-  <p class="src in">FastAPI + SSE live run stream, Next.js UI, Supabase Postgres (Frankfurt), full audit log of every tool call, model call, token and cent. Zero data retention enabled on Token Factory.</p>
+  <p class="src in">FastAPI + live SSE stream · Next.js · Postgres + pgvector · zero data retention on Token Factory</p>
   <div class="foot"><span class="brand">Sherlock</span><span>6</span></div>
 </section>
 
@@ -241,11 +252,11 @@ a{color:inherit}
     <div class="bar"><span>gpt-5.4-mini</span><div class="track"><i style="width:15.6%"></i></div><b>$0.0487</b></div>
     <div class="bar"><span>Claude Sonnet 5.5</span><div class="track"><i style="width:100%"></i></div><b>$0.3126</b></div>
   </div>
-  <div class="row in" style="margin-top:48px;gap:28px">
+  <div class="row in" style="margin-top:36px;gap:28px">
     <div class="card" style="flex:1;padding:32px 40px"><p><b>Every row:</b> recall ≥ 0.99, precision 1.000, 0 wrong-person records, 0 leaks. On text they tie.</p></div>
     <div class="card" style="flex:1;padding:32px 40px"><p><b>Nemotron 3 Super</b> matches Sonnet 5.5 on every quality column, <b style="color:var(--accent)">16x cheaper</b> and faster (31 s vs 46 s).</p></div>
   </div>
-  <p class="src in">Cost per access request, official list prices. Images: Nemotron VL fully hides 14/18 third-party names vs gpt-5.4-mini 3/18 and Haiku 1/18. Small synthetic benchmark: a sanity check, not a leaderboard.</p>
+  <p class="src in">$ per access request, official list prices. Images: Nemotron VL hides 14/18 names vs gpt-5.4-mini 3/18, Haiku 1/18.</p>
   <div class="foot"><span class="brand">Sherlock</span><span>8</span></div>
 </section>
 
@@ -292,7 +303,7 @@ a{color:inherit}
   <div class="grow"></div>
   <div class="row">
     <div class="card in" style="flex:1"><span class="pill">Starter</span><div class="num" style="font-size:96px;margin-top:24px">€149</div><div class="lbl">a month · 10 requests · one privacy lead</div></div>
-    <div class="card in" style="flex:1;border:3px solid var(--accent)"><span class="pill">Business</span><div class="num" style="font-size:96px;margin-top:24px">€499</div><div class="lbl">a month · 50 requests · API and n8n</div></div>
+    <div class="card in" style="flex:1;border:2px solid var(--accent);box-shadow:0 0 60px -10px rgba(255,138,42,.5)"><span class="pill">Business</span><div class="num" style="font-size:96px;margin-top:24px">€499</div><div class="lbl">a month · 50 requests · API and n8n</div></div>
     <div class="card in" style="flex:1"><span class="pill">DPO Partner</span><div class="num" style="font-size:96px;margin-top:24px">€12</div><div class="lbl">per request · white-label · unlimited client workspaces</div></div>
   </div>
   <p class="src in">Pricing is a hypothesis to validate; Stripe test-mode checkout is live in the product. [Willingness-to-pay signal from DPO conversations] · [Market size]</p>
@@ -317,15 +328,16 @@ a{color:inherit}
 <!-- 13 CLOSE -->
 <section class="slide violet" data-title="Close">
   <div class="grow"></div>
-  <h2 class="in" style="font-size:110px;max-width:1700px">Complete answers. <span style="color:var(--gold)">Zero leaks.</span> Four tenths of a cent.</h2>
-  <p class="in" style="font-size:40px;margin-top:48px;color:#e6defc">Thank you. Questions?</p>
+  <h2 class="in" style="font-size:110px;max-width:1700px">Find everything.<br><em>Leak nothing.</em></h2>
+  <p class="in" style="font-size:40px;margin-top:36px;color:#e9dccd">Complete answers, zero leaks, four tenths of a cent per request.</p>
+  <p class="in" style="font-size:44px;margin-top:24px;font-weight:700">Thank you. Questions?</p>
   <div class="grow"></div>
   <div class="row in" style="gap:60px;font-size:28px">
-    <span><b>Product</b><br><span style="color:#e6defc">sherlock-gdpr.vercel.app</span></span>
-    <span><b>Code</b><br><span style="color:#e6defc">github.com/NishankKS/NishankKS-Auskunft</span></span>
-    <span><b>Models</b><br><span style="color:#e6defc">Nemotron 3.5 · gpt-oss-120b · Qwen3 on Nebius Token Factory</span></span>
+    <span><b>Product</b><br><span style="color:#e9dccd">sherlock-gdpr.vercel.app</span></span>
+    <span><b>Code</b><br><span style="color:#e9dccd">github.com/NishankKS/NishankKS-Auskunft</span></span>
+    <span><b>Models</b><br><span style="color:#e9dccd">Nemotron 3.5 · gpt-oss-120b · Qwen3 on Nebius Token Factory</span></span>
   </div>
-  <div class="foot"><span>[Team names]</span><span>13</span></div>
+  <div class="foot"><span>Team <b style="color:var(--text)">Orange Whiskey</b> · Accel AI Innovate Hackathon</span><span>13</span></div>
 </section>
 
 </div>
@@ -343,6 +355,7 @@ addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes
 function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
 document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);document.getElementById('fs').onclick=toggleFs;
 st.addEventListener('click',e=>{if(e.target.closest('a'))return;go(e.clientX>innerWidth/2?i+1:i-1)});
+S.forEach((s,j)=>{const f=s.querySelector(".foot span:last-child");if(f&&/^\d+$/.test(f.textContent))f.textContent=j+1});
 fit();go(i);
 </script>
 </body>
