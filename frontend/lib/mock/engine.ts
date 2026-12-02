@@ -175,6 +175,15 @@ export class MockEngine implements Api {
     return this.getCase(id);
   }
 
+  async simulateLetter() {
+    const c = await this.simulateEmail();
+    const stored = this.cases.get(c.id)!;
+    stored.raw_email = { ...stored.raw_email, from: "Briefpost (gescannt)", to: "Kesselberg Home GmbH, Datenschutz" };
+    stored.identity_hint = null; // no sender address on paper; identity is checked by hand
+    stored.source_image_url = "/mock/letter.svg";
+    return this.getCase(c.id);
+  }
+
   async verify(id: string, req: VerifyRequest) {
     const c = this.getCaseOr404(id);
     c.identity_verified = req.verified;

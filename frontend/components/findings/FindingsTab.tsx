@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Search, Sparkles } from "lucide-react";
+import { Image as ImageIcon, Search, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { qk, useFindings } from "@/lib/hooks/queries";
@@ -114,6 +114,7 @@ export function FindingsTab({ c }: { c: CaseDetail }) {
                   <div className="flex items-center gap-2">
                     <SourceIcon source={f.source} />
                     <span className="truncate font-medium text-foreground">{f.title}</span>
+                    {f.has_image && <ImageIcon className="size-3.5 shrink-0 text-primary" aria-label="Has an image" />}
                     {f.needs_review && f.included && <span className="shrink-0 rounded-md bg-warning-soft px-1.5 py-0.5 text-[11px] font-medium text-warning-strong">Review</span>}
                     {f.reviewer_override && <span className="shrink-0 text-[11px] text-muted-foreground">edited</span>}
                   </div>

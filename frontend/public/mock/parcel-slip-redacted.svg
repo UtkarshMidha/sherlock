@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" font-family="Arial, Helvetica, sans-serif">
+  <!-- ILLUSTRATIVE MOCK: the same photo as sent to the requester; third-party name and address blacked out. -->
+  <rect width="600" height="380" fill="#e7e2d8"/>
+  <g transform="rotate(-2 300 190)">
+    <rect x="40" y="30" width="520" height="320" rx="6" fill="#fffdf6" stroke="#c9c2b3"/>
+    <rect x="40" y="30" width="520" height="54" rx="6" fill="#f2c94c"/>
+    <text x="62" y="65" font-size="22" font-weight="bold" fill="#3a2f12">Paketdienst · Benachrichtigung</text>
+    <text x="62" y="118" font-size="16" fill="#333">Sendung zu Auftrag A-80114</text>
+    <text x="62" y="146" font-size="16" fill="#333">Empfängerin: Anna Schmidt, Beispielweg 12, 22767 Hamburg</text>
+    <text x="62" y="186" font-size="16" fill="#333">Ihre Sendung wurde abgegeben bei:</text>
+    <rect x="56" y="200" width="170" height="30" fill="#18181b"/>
+    <text x="70" y="221" font-size="14" fill="#fff" font-weight="bold">[Person 1]</text>
+    <rect x="56" y="236" width="330" height="28" fill="#18181b"/>
+    <text x="70" y="256" font-size="14" fill="#fff" font-weight="bold">[Adresse]</text>
+    <text x="62" y="306" font-size="13" fill="#777">Zugestellt am 08.10.2026, 14:12 · tracking@paketdienst.example</text>
+  </g>
+</svg>

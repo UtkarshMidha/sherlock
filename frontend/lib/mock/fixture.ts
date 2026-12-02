@@ -61,6 +61,8 @@ interface RawItem {
   text: string;
   metadata: Record<string, string>;
   spans: SpanSpec[];
+  image_url?: string;
+  redacted_image_url?: string;
 }
 
 function buildSpans(item: RawItem): Span[] {
@@ -181,6 +183,13 @@ const rawItems: RawItem[] = [
     spans: [["A-80114", "subject_data"], ["A-80114", "subject_data", 1], ["Klaus Becker", "third_party_person"], ["Beispielweg 14, 22767 Hamburg", "address"]],
   },
   {
+    item_id: "email_E0108", source: "email", title: "Foto: Paketschein A-80114", timestamp: "2026-10-08T15:02:00Z",
+    metadata: { thread_id: "TH-0091", mailbox: "logistik", attachment: "paketschein.jpg" },
+    image_url: "/mock/parcel-slip.svg", redacted_image_url: "/mock/parcel-slip-redacted.svg",
+    text: "Paketdienst · Benachrichtigung\nSendung zu Auftrag A-80114\nEmpfängerin: Anna Schmidt, Beispielweg 12, 22767 Hamburg\nIhre Sendung wurde abgegeben bei:\nKlaus Becker\nBeispielweg 14, 22767 Hamburg\nZugestellt am 08.10.2026, 14:12 · tracking@paketdienst.example",
+    spans: [["A-80114", "subject_data"], ["Anna Schmidt", "subject_data"], ["Beispielweg 12, 22767 Hamburg", "subject_data"], ["Klaus Becker", "third_party_person"], ["Beispielweg 14, 22767 Hamburg", "address"]],
+  },
+  {
     item_id: "email_E0101", source: "email", title: "Wo bleibt mein Ersatzgerät?", timestamp: "2026-10-09T19:30:00Z",
     metadata: { thread_id: "TH-0088", mailbox: "kundenservice" },
     text: "From: Anna Schmidt <anna.schmidt@example.org>\nTo: kundenservice@kesselberg-home.example\nDate: 2026-10-09 19:30\nSubject: Wo bleibt mein Ersatzgerät?\n\nWo bleibt mein Ersatzgerät? Bestellung A-77812.",
@@ -265,6 +274,7 @@ const findingSpecs: FindingSpec[] = [
   ["ticket_T-5531", "subject", 0.97, ["support_case", "communication"], "PA-03", ["identifier"], "Support ticket about the requester's defective blender.", "Der Mixer macht seit gestern ein lautes Geräusch"],
   ["chat_M0042", "mentions_subject", 0.86, ["internal_note", "support_case"], "PA-07", ["agent_search"], "Internal remark about the Altona customer with the defective BlendPro blender (order A-77812).", "nach der Blender-Dame aus Altona schauen"],
   ["email_E0107", "subject", 0.95, ["order_history", "address"], "PA-02", ["identifier"], "Delivery notice for the requester's order A-80114.", "Sendung zu Auftrag A-80114"],
+  ["email_E0108", "subject", 0.93, ["order_history", "address"], "PA-02", ["identifier"], "Photo of the delivery slip for the requester's order A-80114, read from the image.", "Sendung zu Auftrag A-80114"],
   ["email_E0101", "subject", 0.98, ["communication", "support_case"], "PA-03", ["identifier"], "The requester asks about her replacement device.", "Wo bleibt mein Ersatzgerät? Bestellung A-77812."],
   ["email_E0102", "mentions_subject", 0.74, ["communication", "address"], "PA-02", ["thread"], "Logistics reply in the requester's thread about her corrected address.", "Adresse im Shop korrigiert", true],
   ["call_K0007", "subject", 0.94, ["voice_call", "support_case"], "PA-03", ["identifier"], "Call from customer C-10482 about the spare seal.", "Kundin C-10482 fragt nach der Ersatzdichtung"],
@@ -314,6 +324,7 @@ const findings: Finding[] = findingSpecs.map(([item_id, relation, confidence, ca
     evidence_verified: it.raw.text.toLowerCase().includes(evidence.toLowerCase()),
     found_by,
     redaction_count: included ? it.spans.filter((s) => s.action === "redact").length : 0,
+    ...(it.raw.image_url ? { has_image: true } : {}),
   };
 });
 
@@ -329,6 +340,7 @@ const items: ItemDetail[] = itemsUnnumbered.map(({ raw, spans }) => {
     metadata: raw.metadata,
     spans: effective,
     redacted_text: applyRedactions(raw.text, effective),
+    ...(raw.image_url ? { image_url: raw.image_url, redacted_image_url: raw.redacted_image_url } : {}),
     finding,
   };
 });
@@ -372,6 +384,7 @@ at(3500, { type: "tool_call", step: "search", tool: "thread_expansion", args: { 
 at(3600, { type: "metrics", metrics: { items_scanned: 652, candidates: 41, tool_calls: 2 } });
 at(5100, { type: "tool_call", step: "search", tool: "search_items", args: { query: "Blender Altona Mixer kaputt", mode: "semantic" }, result_count: 3, duration_ms: 410 });
 at(6300, { type: "tool_call", step: "search", tool: "get_item", args: { item_id: "chat_M0042" }, result_count: 1, duration_ms: 35 });
+at(6900, { type: "tool_call", step: "search", tool: "read_image", args: { item_id: "email_E0108" }, result_count: 2, duration_ms: 1840 });
 at(7600, { type: "tool_call", step: "search", tool: "search_items", args: { query: "Kundin Altona BlendPro Ersatzgerät", mode: "keyword" }, result_count: 2, duration_ms: 60 });
 at(9000, { type: "tool_call", step: "search", tool: "search_items", args: { query: "customer Hamburg blender complaint", mode: "semantic", sources: ["chat", "call", "ticket"] }, result_count: 4, duration_ms: 380 });
 at(11800, { type: "tool_call", step: "search", tool: "finish", args: { reason: "Indirect references checked; no further leads." }, result_count: 0, duration_ms: 5 });

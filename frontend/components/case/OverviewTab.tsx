@@ -1,6 +1,7 @@
 "use client";
 
-import { AlertTriangle, Sparkles } from "lucide-react";
+import { AlertTriangle, ScanEye, Sparkles } from "lucide-react";
+import { assetUrl } from "@/lib/api";
 import type { CaseDetail, Confusable, Identifier, RequestProfile, SubjectProfile } from "@/lib/types";
 import { fmtDateTime, REQUEST_TYPE_LABEL } from "@/lib/format";
 import { Card } from "@/components/ui/card";
@@ -9,7 +10,15 @@ import { Chip } from "@/components/shell/badges";
 export function OverviewTab({ c }: { c: CaseDetail }) {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <RequestEmailCard c={c} />
+      <div className="space-y-6">
+        {c.source_image_url && (
+          <Section title="Scanned letter" aside={<span className="inline-flex items-center gap-1 text-[11px] text-primary"><ScanEye className="size-3" /> Read by Nemotron 3.5 Super VL</span>}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- dynamic backend image */}
+            <img src={assetUrl(c.source_image_url)} alt="Scanned letter received by post" className="mx-auto max-w-full rounded-lg border" />
+          </Section>
+        )}
+        <RequestEmailCard c={c} />
+      </div>
       <div className="space-y-6">
         <RequestProfileCard p={c.request_profile} />
         {c.subject_profile && (

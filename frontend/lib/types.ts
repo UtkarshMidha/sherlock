@@ -83,6 +83,7 @@ export interface CaseDetail extends CaseSummary {
   identity_hint: string | null;
   request_profile: RequestProfile | null;
   subject_profile: SubjectProfile | null;
+  source_image_url?: string;        // ADDITIVE (Track A, image records): scanned letter for "Briefpost" cases
 }
 
 export interface RunMetrics {
@@ -128,6 +129,7 @@ export interface Finding {
   evidence_verified: boolean;
   found_by: FoundBy[];
   redaction_count: number;
+  has_image?: boolean;              // ADDITIVE (Track B proposal): item has an image_url
 }
 
 export interface Span {
@@ -152,6 +154,8 @@ export interface ItemDetail {
   spans: Span[];                    // sorted by start, non-overlapping
   redacted_text: string;
   finding: Finding | null;          // null if the item was not a candidate
+  image_url?: string;               // ADDITIVE (Track A): relative to the API base, e.g. "/api/cases/{case_id}/items/{item_id}/image"
+  redacted_image_url?: string;      // ADDITIVE (Track A): same + "?redacted=1", third parties blacked out
 }
 
 export interface LetterContent { subject: string; salutation: string; body_markdown: string; closing: string }
@@ -219,6 +223,8 @@ export interface BenchmarkSystem {
   latency_p50_s: number;
   cost_per_request_usd: number;
   notes: string | null;
+  image_items_found?: number;       // ADDITIVE (Track A)
+  image_items_total?: number;       // ADDITIVE (Track A)
 }
 
 export interface BenchmarkResult {

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
-import { Mail, RotateCcw } from "lucide-react";
+import { Mail, RotateCcw, ScanEye } from "lucide-react";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { qk, useCases } from "@/lib/hooks/queries";
@@ -26,12 +26,12 @@ export default function InboxPage() {
 
 
   const simulate = useMutation({
-    mutationFn: () => api.simulateEmail("S01"),
-    onSuccess: (c) => {
+    mutationFn: (kind: "email" | "letter") => (kind === "letter" ? api.simulateLetter() : api.simulateEmail("S01")),
+    onSuccess: (c, kind) => {
       setHighlight(c.id);
       setTimeout(() => setHighlight(null), 2000);
       qc.invalidateQueries({ queryKey: qk.cases });
-      toast.success(`New request from ${c.requester_name}`);
+      toast.success(kind === "letter" ? `Scanned letter from ${c.requester_name}` : `New request from ${c.requester_name}`);
     },
     onError: (e: Error) => toast.error(`Could not simulate: ${e.message}`),
   });
@@ -65,7 +65,10 @@ export default function InboxPage() {
           <Button variant="ghost" size="sm" onClick={() => reset.mutate()} disabled={reset.isPending} title="Reset demo data">
             <RotateCcw /> Reset
           </Button>
-          <Button onClick={() => simulate.mutate()} disabled={simulate.isPending}>
+          <Button variant="outline" onClick={() => simulate.mutate("letter")} disabled={simulate.isPending}>
+            <ScanEye /> Simulate letter by post
+          </Button>
+          <Button onClick={() => simulate.mutate("email")} disabled={simulate.isPending}>
             <Mail /> Simulate incoming request
           </Button>
         </div>
@@ -100,7 +103,7 @@ export default function InboxPage() {
                 <td colSpan={6} className="px-4 py-12 text-center text-muted-foreground">
                   <SherlockMark size={160} title="" className="mx-auto mb-4 block" />
                   No requests yet.{" "}
-                  <button className="text-primary underline underline-offset-2" onClick={() => simulate.mutate()}>Simulate an incoming request</button>
+                  <button className="text-primary underline underline-offset-2" onClick={() => simulate.mutate("email")}>Simulate an incoming request</button>
                 </td>
               </tr>
             )}

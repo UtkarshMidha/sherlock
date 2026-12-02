@@ -36,6 +36,7 @@ export interface Api {
   listAudit(caseId: string): Promise<AuditEvent[]>;
   benchmark(): Promise<BenchmarkResult>;
   simulateEmail(subjectId?: string): Promise<CaseDetail>;
+  simulateLetter(): Promise<CaseDetail>;
   reset(): Promise<{ ok: true }>;
   getSettings(): Promise<Settings>;
   putSettings(s: Settings): Promise<Settings>;

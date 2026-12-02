@@ -78,6 +78,7 @@ const live: Api = {
   listAudit: (id) => req(`/api/cases/${enc(id)}/audit`),
   benchmark: () => req("/api/benchmark"),
   simulateEmail: (subject_id) => req("/api/demo/simulate-email", json(subject_id ? { subject_id } : {})),
+  simulateLetter: () => req("/api/demo/simulate-letter", { method: "POST" }),
   reset: () => req("/api/demo/reset", { method: "POST" }),
   getSettings: () => req("/api/settings"),
   putSettings: (s) => req("/api/settings", json(s, "PUT")),
@@ -111,3 +112,10 @@ export const api = new Proxy({} as Promisified, {
   get: (_t, key: keyof Api) => (...args: unknown[]) =>
     getApi().then((a) => (a[key] as (...x: unknown[]) => unknown)(...args)),
 });
+
+/** Image URLs from the API are relative to the backend in live mode; mock/replay assets live on this site. */
+export function assetUrl(u: string | null | undefined): string | undefined {
+  if (!u) return undefined;
+  if (/^https?:\/\//.test(u)) return u;
+  return getApiMode() === "live" ? `${config.apiBaseUrl}${u}` : u;
+}

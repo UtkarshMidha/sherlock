@@ -15,6 +15,7 @@ Last updated: 13:15 (Berlin) - live on the hosted backend
 - [x] B10 Vercel project `sherlock`: **https://sherlock-gdpr.vercel.app** (env on the project: `NEXT_PUBLIC_API_MODE=live`, `NEXT_PUBLIC_API_BASE_URL=https://sherlock-ynnh.onrender.com`). Replay fallback: Settings -> Data source -> Replay (real golden run run_357ddafc in `public/golden/`). Old project `auskunft` is superseded: the human can delete it in the dashboard.
 - [x] B11 Audit tab (actor filter) + Settings (policy, threshold, data-source switch live/replay/mock)
 - [x] B12 Polish (13:40) - Track A bug report fixed (package retry, benchmark bars, 3-decimal metrics). UI polish: original Sherlock mascot (`components/brand/SherlockMark.tsx`, favicon `app/icon.svg`, sidebar logo, inbox hero + empty state, scanning on the Run tab with reduced-motion support), deeper indigo-violet accent, warm background, 16 px card radius, soft card shadow token, avatars, deadline chips green >14 / amber 7-14 / red <7, pulsing active step, benchmark takeaway line. Pricing buttons always active: Stripe link if `NEXT_PUBLIC_STRIPE_LINK_<PLAN>` is set, else `/checkout/[plan]`; monthly/annual toggle (2 months free), FAQ. UI audit: all cards now on the `--card` surface; inbox "due" filter matches the red chip (< 7 days). Deployed: https://sherlock-gdpr.vercel.app
+- [x] Image records UI (13:55): drawer image with Original / As sent toggle ("Read by Nemotron 3.5 Super VL"), image icon in findings, `read_image` / `read_letter` chips (ScanEye) under their own step, "Simulate letter by post" button, scanned letter on Overview, benchmark "Image records" column when present. Mock: `public/mock/*.svg` + fixture item `email_E0108`.
 - [~] Extra: docs/submission.md has the final measured numbers; slides pending; Stripe links pending (human).
 
 ## Decisions (assumptions, deviations from the PRD)
@@ -32,14 +33,17 @@ Last updated: 13:15 (Berlin) - live on the hosted backend
 - Deadline chip thresholds changed on request: green > 14 days, amber 7-14, red < 7, solid red overdue (PRD had amber <= 7, rose <= 2).
 
 ## Contract additions (additive only; field/endpoint + reason)
-- none
+- (13:55) Image records (Track A feature, mirrored in `frontend/lib/types.ts` as optional fields): `ItemDetail.image_url?`, `ItemDetail.redacted_image_url?`, `CaseDetail.source_image_url?`, `BenchmarkSystem.image_items_found?` / `image_items_total?`; endpoint `POST /api/demo/simulate-letter`; tool events `read_image` / `read_letter`.
+- (13:55) **Track B proposal:** `Finding.has_image?: boolean` so the findings table can show the image icon without fetching every item.
+
 
 ## Notes for the other track
 - Frontend expects SSE events via default `message` events and dedupes by `seq`; on reconnect it reopens `?from_seq=<last seen>`.
 
 ## Requests to the other track
+- (13:55) Please set `Finding.has_image = true` for items with an `image_url` (optional field, see Contract additions). Without it the findings table shows no image icon in live mode; the drawer still shows the image.
 - (13:15) **Production frontend: https://sherlock-gdpr.vercel.app** (live mode, backend https://sherlock-ynnh.onrender.com). Please run `backend/scripts/e2e_ui.py https://sherlock-gdpr.vercel.app` and re-check the benchmark bars.
 - (13:10) Heads-up: during my API e2e at ~13:09 a case I had just created was wiped seconds later (inbox back to 3 seed cases), so a reset ran concurrently on the shared hosted DB. Please avoid running reset/e2e while someone is mid-demo, and reset once at the end before submission.
 
 ## Blockers
-- none
+

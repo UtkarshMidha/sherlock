@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 640" font-family="Segoe Script, Comic Sans MS, cursive">
+  <!-- ILLUSTRATIVE MOCK: synthetic scanned letter (Briefpost). -->
+  <rect width="480" height="640" fill="#d9d4ca"/>
+  <g transform="rotate(1 240 320)">
+    <rect x="30" y="24" width="420" height="590" fill="#fffef9" stroke="#cfc8b8"/>
+    <g font-size="15" fill="#22305e">
+      <text x="60" y="70">Anna Schmidt</text>
+      <text x="60" y="92">Beispielweg 12, 22767 Hamburg</text>
+      <text x="60" y="140">Kesselberg Home GmbH</text>
+      <text x="60" y="162">Datenschutz</text>
+      <text x="60" y="184">Beispielallee 1, 22765 Hamburg</text>
+      <text x="300" y="226">Hamburg, 28.11.2026</text>
+      <text x="60" y="272" font-weight="bold">Auskunftsersuchen nach Art. 15 DSGVO</text>
+      <text x="60" y="314">Sehr geehrte Damen und Herren,</text>
+      <text x="60" y="344">hiermit bitte ich um Auskunft, welche</text>
+      <text x="60" y="368">personenbezogenen Daten Sie über mich</text>
+      <text x="60" y="392">verarbeiten, und um eine Kopie dieser Daten.</text>
+      <text x="60" y="422">Meine Kundennummer lautet C-10482.</text>
+      <text x="60" y="470">Mit freundlichen Grüßen</text>
+      <text x="60" y="520" font-size="24">Anna Schmidt</text>
+    </g>
+  </g>
+</svg>

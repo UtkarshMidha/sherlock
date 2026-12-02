@@ -121,6 +121,9 @@ function BenchmarkTable({ systems }: { systems: BenchmarkSystem[] }) {
     ["p50 s", (s) => s.latency_p50_s.toFixed(1)],
     ["$ / request", (s) => s.cost_per_request_usd.toFixed(4)],
   ];
+  if (systems.some((s) => s.image_items_total != null)) {
+    cols.push(["Image records", (s) => (s.image_items_total != null ? `${s.image_items_found ?? 0}/${s.image_items_total}` : "–")]);
+  }
   return (
     <div className="overflow-x-auto rounded-xl border bg-card shadow-sm">
       <table className="w-full text-sm">

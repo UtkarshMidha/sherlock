@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowRight, Check, CircleCheck, FileSearch, FileText, Fingerprint, Loader2, Mail, Play, ScanSearch, ShieldCheck, ShieldOff, UserX,
+  ArrowRight, Check, CircleCheck, FileSearch, FileText, Fingerprint, Loader2, Mail, Play, ScanEye, ScanSearch, ShieldCheck, ShieldOff, UserX,
 } from "lucide-react";
 import { qk, useHealth, usePackage } from "@/lib/hooks/queries";
 import { STEPS, useRunStream, type RunStreamState, type ToolCallEvent } from "@/lib/sse";
@@ -132,10 +132,10 @@ function RunTimeline({ s }: { s: RunStreamState }) {
                   </AnimatePresence>
                 </ul>
               )}
-              {id === "search" && s.toolCalls.length > 0 && (
+              {s.toolCalls.some((t) => t.step === id) && (
                 <div className="mt-2 flex flex-col items-start gap-1.5">
                   <AnimatePresence initial={false}>
-                    {s.toolCalls.map((t) => <ToolCallChip key={t.seq} t={t} />)}
+                    {s.toolCalls.filter((t) => t.step === id).map((t) => <ToolCallChip key={t.seq} t={t} />)}
                   </AnimatePresence>
                 </div>
               )}
@@ -155,6 +155,7 @@ function RunTimeline({ s }: { s: RunStreamState }) {
 
 function ToolCallChip({ t }: { t: ToolCallEvent }) {
   const agent = !["identifier_sweep", "thread_expansion"].includes(t.tool);
+  const vision = t.tool === "read_image" || t.tool === "read_letter";
   const arg = t.args.query ?? t.args.item_id ?? t.args.reason ?? Object.entries(t.args).map(([k, v]) => `${k}: ${v}`).join(", ");
   return (
     <motion.span
@@ -165,7 +166,10 @@ function ToolCallChip({ t }: { t: ToolCallEvent }) {
       )}
       title={JSON.stringify(t.args)}
     >
+      {vision && <ScanEye className="mr-1 inline size-3.5 align-[-2px]" aria-label="Read by Nemotron VL" />}
       {t.tool}({typeof arg === "string" && (t.args.query || t.args.item_id) ? `"${arg}"` : String(arg)}) → {t.result_count}
+      {t.tool === "read_image" && " third-party boxes"}
+      {t.tool === "read_letter" && " lines"}
       <span className="ml-2 text-muted-foreground">{t.duration_ms}ms</span>
     </motion.span>
   );
