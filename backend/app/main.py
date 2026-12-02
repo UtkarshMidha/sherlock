@@ -1,25 +1,50 @@
-from fastapi import FastAPI
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException
 
+from app.api.routes import ApiError, err_response, router
 from app.config import settings
-from app.schemas import Health, HealthModels
+from app.db import init_db
 
-app = FastAPI(title="Auskunft API")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    init_db()
+    yield
+
+
+app = FastAPI(title="Auskunft API", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[o.strip() for o in settings.cors_origins.split(",") if o.strip()],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["Content-Disposition"],
 )
+app.include_router(router)
 
 
-@app.get("/api/health", response_model=Health)
-def health() -> Health:
-    return Health(
-        pipeline_mode="stub" if settings.pipeline_mode == "stub" else "real",
-        provider=settings.provider_label,
-        models=HealthModels(agent=settings.model_agent, embed=settings.model_embed, judge=settings.model_judge),
-        endpoint_label=settings.endpoint_label,
-        data_residency=settings.data_residency_label,
-        zdr_enabled=settings.zdr_enabled,
-    )
+@app.exception_handler(ApiError)
+async def api_error(_: Request, e: ApiError):
+    return err_response(e)
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(_: Request, e: RequestValidationError):
+    return JSONResponse({"error": {"code": "validation_error", "message": str(e.errors())[:500]}}, status_code=422)
+
+
+@app.exception_handler(HTTPException)
+async def http_error(_: Request, e: HTTPException):
+    code = "not_found" if e.status_code == 404 else "validation_error"
+    return JSONResponse({"error": {"code": code, "message": str(e.detail)}}, status_code=e.status_code)
+
+
+@app.get("/")
+def root():
+    return {"service": "auskunft", "docs": "/docs", "health": "/api/health"}

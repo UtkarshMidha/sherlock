@@ -1,0 +1,175 @@
+"""Span-level redaction (PRD §9.5): the LLM proposes, the code disposes."""
+
+import re
+
+from pydantic import BaseModel
+from rapidfuzz import fuzz
+
+from app import models as m
+from app.db import session
+from app.llm.client import LLMError, chat_json
+from app.schemas import SpanKind
+from app.sources.directory import directory
+
+PROMPT = """List all personal data in the record that belongs to anyone OTHER than the requester.
+Requester identifiers (never list these): {protected}
+Company staff directory (name -> department): {staff}
+Kinds: third_party_person (a person's name, also first names only), employee, email, phone, iban, address, customer_id, other_identifier.
+Do not list company or department mailboxes, product names, cities alone or dates.
+Copy each value exactly as written in the record. Return {{"spans": [{{"text": "...", "kind": "..."}}]}} (empty list if none)."""
+
+COMPANY_DOMAINS = ("kesselberg-home.example", "paketdienst.example")
+RE_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+RE_PHONE = re.compile(r"\+49[\d ]{8,16}\d")
+RE_IBAN = re.compile(r"\bDE\d{2}(?: ?\d{4}){4} ?\d{2}\b")
+RE_ADDRESS = re.compile(r"\b[A-ZÄÖÜ][\wäöüß.-]*(?: [A-ZÄÖÜa-zäöüß][\wäöüß.-]*){0,3} \d{1,4}[a-z]?, \d{5} [A-ZÄÖÜ][\wäöüß]+(?: am Main)?")
+
+
+class Proposal(BaseModel):
+    text: str
+    kind: SpanKind
+
+
+class Proposals(BaseModel):
+    spans: list[Proposal]
+
+
+def iban_ok(s: str) -> bool:
+    s = s.replace(" ", "")
+    num = "".join(str(int(c, 36)) for c in s[4:] + s[:4])
+    return int(num) % 97 == 1
+
+
+def _occurrences(text: str, value: str, ci: bool = True):
+    if not value:
+        return
+    flags = re.IGNORECASE if ci else 0
+    for mt in re.finditer(rf"(?<!\w){re.escape(value)}(?!\w)", text, flags):
+        yield mt.start(), mt.end()
+
+
+def align(text: str, value: str) -> list[tuple[int, int]]:
+    """exact -> case-insensitive -> fuzzy window (partial_ratio >= 92)."""
+    hits = [(i.start(), i.end()) for i in re.finditer(re.escape(value), text)]
+    if hits:
+        return hits
+    hits = [(i.start(), i.end()) for i in re.finditer(re.escape(value), text, re.IGNORECASE)]
+    if hits:
+        return hits
+    if len(value) < 5:
+        return []
+    r = fuzz.partial_ratio_alignment(value, text)
+    if r and r.score >= 92:
+        return [(r.dest_start, r.dest_end)]
+    return []
+
+
+def protected_values(case: m.Case) -> list[str]:
+    sp = case.subject_profile or {}
+    vals = [i["value"] for i in sp.get("identifiers") or []]
+    d = directory()
+    for cid in sp.get("crm_ids") or []:
+        c = d.cust.get(cid)
+        if c:
+            vals += [f"{c['street']}, {c['zip']} {c['city']} ({c['district']})"]
+    rp = case.request_profile or {}
+    vals += [v for v in [rp.get("requester_name"), rp.get("postal_address")] if v]
+    vals += rp.get("emails") or []
+    return sorted({v for v in vals if v and len(v) >= 3}, key=len, reverse=True)
+
+
+def deterministic(case: m.Case, text: str) -> tuple[list[dict], list[dict]]:
+    """Returns (subject spans, redact candidates) without the LLM."""
+    d = directory()
+    own_ids = set((case.subject_profile or {}).get("crm_ids") or [])
+    subject = []
+    for v in protected_values(case):
+        for s, e in _occurrences(text, v):
+            subject.append({"start": s, "end": e, "kind": "subject_data", "origin": "subject"})
+    cands = []
+    for mt in RE_EMAIL.finditer(text):
+        if not mt.group().lower().endswith(COMPANY_DOMAINS):
+            cands.append({"start": mt.start(), "end": mt.end(), "kind": "email", "origin": "regex"})
+    for mt in RE_PHONE.finditer(text):
+        cands.append({"start": mt.start(), "end": mt.end(), "kind": "phone", "origin": "regex"})
+    for mt in RE_IBAN.finditer(text):
+        if iban_ok(mt.group()):
+            cands.append({"start": mt.start(), "end": mt.end(), "kind": "iban", "origin": "regex"})
+    for mt in RE_ADDRESS.finditer(text):
+        cands.append({"start": mt.start(), "end": mt.end(), "kind": "address", "origin": "regex"})
+    own_orders = {o["id"] for o in d.orders if o["customer_id"] in own_ids}
+    for c in d.customers:
+        if c["id"] in own_ids:
+            continue
+        for v, k in [(d.full_name(c), "third_party_person"), (c["email"], "email"), (c["phone"], "phone"), (c["id"], "customer_id")]:
+            for s, e in _occurrences(text, v, ci=k != "third_party_person"):
+                cands.append({"start": s, "end": e, "kind": k, "origin": "directory"})
+    for o in d.orders:
+        if o["customer_id"] not in own_ids and o["id"] not in own_orders:
+            for s, e in _occurrences(text, o["id"], ci=False):
+                cands.append({"start": s, "end": e, "kind": "other_identifier", "origin": "directory"})
+    for emp in d.employees:
+        for v in (emp["name"], emp["email"]):
+            for s, e in _occurrences(text, v, ci=False):
+                cands.append({"start": s, "end": e, "kind": "employee" if v == emp["name"] else "email", "origin": "directory"})
+    return subject, cands
+
+
+def finalize(item_id: str, text: str, subject: list[dict], cands: list[dict]) -> list[dict]:
+    """Drop candidates overlapping the protected set, merge overlaps (longer wins), employee names -> employee."""
+    emp = directory().employee_by_name
+    subject = _merge(subject)
+    prot = [(s["start"], s["end"]) for s in subject]
+    kept = [c for c in cands if not any(c["start"] < pe and ps < c["end"] for ps, pe in prot)]
+    for c in kept:
+        if text[c["start"]:c["end"]] in emp:
+            c["kind"] = "employee"
+    out = [{**s, "action": "keep"} for s in subject] + [{**c, "action": "redact"} for c in _merge(kept)]
+    out.sort(key=lambda x: x["start"])
+    return [{"id": f"{item_id}.s{n}", "item_id": item_id, "start": s["start"], "end": s["end"], "text": text[s["start"]:s["end"]],
+             "kind": s["kind"], "action": s["action"], "replacement": None, "origin": s["origin"]} for n, s in enumerate(out, 1)]
+
+
+def _merge(spans: list[dict]) -> list[dict]:
+    order = {"directory": 0, "regex": 1, "llm": 2, "subject": 0}
+    spans = sorted(spans, key=lambda x: (-(x["end"] - x["start"]), order.get(x["origin"], 3), x["start"]))
+    out: list[dict] = []
+    for s in spans:
+        if not any(s["start"] < o["end"] and o["start"] < s["end"] for o in out):
+            out.append(s)
+    return sorted(out, key=lambda x: x["start"])
+
+
+async def redact_item(case: m.Case, item: dict) -> tuple[list[dict], int]:
+    """Returns (spans, dropped LLM proposals)."""
+    text = item["text"]
+    subject, cands = deterministic(case, text)
+    dropped = 0
+    staff = {e["name"]: e["department"] for e in directory().employees}
+    try:
+        props = await chat_json("spans", [
+            {"role": "system", "content": PROMPT.format(protected=", ".join(protected_values(case)[:30]), staff=staff)},
+            {"role": "user", "content": text[:6000]}], Proposals, max_tokens=600)
+        for p in props.spans:
+            if p.kind == "subject_data":
+                continue
+            locs = align(text, p.text.strip())
+            dropped += not locs
+            for s, e in locs:
+                cands.append({"start": s, "end": e, "kind": p.kind, "origin": "llm"})
+    except LLMError:
+        dropped = -1  # LLM unavailable: deterministic spans only
+    return finalize(item["item_id"], text, subject, cands), dropped
+
+
+def ensure_spans(case: m.Case, run_id: str, item_id: str) -> None:
+    """A reviewer included an item that was never redacted: add deterministic spans so nothing leaks."""
+    with session() as db:
+        have = db.exec(m.Span.__table__.select().where(m.Span.run_id == run_id, m.Span.item_id == item_id)).first()
+        if have:
+            return
+        it = directory().items[item_id]
+        subject, cands = deterministic(case, it["text"])
+        for sp in finalize(item_id, it["text"], subject, cands):
+            db.add(m.Span(run_id=run_id, case_id=case.id, **sp))
+        db.commit()
