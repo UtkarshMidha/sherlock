@@ -84,7 +84,7 @@ export function FindingsTab({ c }: { c: CaseDetail }) {
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border shadow-sm">
+      <div className="overflow-x-auto rounded-xl border bg-card shadow-sm">
         <table className="w-full text-sm">
           <thead className="bg-surface text-left text-xs text-muted-foreground">
             <tr>

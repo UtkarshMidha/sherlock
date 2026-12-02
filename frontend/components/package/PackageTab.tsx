@@ -82,7 +82,7 @@ const QA_ICON: Record<QAStatus, { icon: typeof CircleCheck; cls: string }> = {
 
 export function QAChecklist({ qa }: { qa: QAReport }) {
   return (
-    <div className="rounded-xl border p-4 shadow-sm">
+    <div className="rounded-xl border bg-card p-4 shadow-sm">
       <div className="mb-3 flex items-center justify-between">
         <h3 className="text-sm font-semibold">Quality checks</h3>
         <span className={cn("rounded-md px-1.5 py-0.5 text-xs font-medium", qa.passed ? "bg-success-soft text-success" : "bg-danger-soft text-danger")}>

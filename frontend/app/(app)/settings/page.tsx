@@ -31,7 +31,7 @@ export default function SettingsPage() {
     <div className="max-w-2xl space-y-6">
       <h2 className="text-2xl font-semibold tracking-tight">Settings</h2>
 
-      <section className="rounded-xl border p-5 shadow-sm">
+      <section className="rounded-xl border bg-card p-5 shadow-sm">
         <h3 className="text-sm font-semibold">Redaction policy</h3>
         {isLoading && <Skeleton className="mt-3 h-24 w-full" />}
         {isError && <p className="mt-2 text-sm text-muted-foreground">Settings are not available on this backend.</p>}
@@ -61,7 +61,7 @@ export default function SettingsPage() {
         )}
       </section>
 
-      <section className="rounded-xl border p-5 text-sm shadow-sm">
+      <section className="rounded-xl border bg-card p-5 text-sm shadow-sm">
         <h3 className="mb-3 font-semibold">Models and residency</h3>
         {health ? (
           <dl className="grid grid-cols-[140px_1fr] gap-y-1.5">
@@ -75,7 +75,7 @@ export default function SettingsPage() {
         ) : <Skeleton className="h-24 w-full" />}
       </section>
 
-      <section className="rounded-xl border p-5 text-sm shadow-sm">
+      <section className="rounded-xl border bg-card p-5 text-sm shadow-sm">
         <h3 className="mb-1 font-semibold">Data source</h3>
         <p className="mb-3 text-muted-foreground">Live talks to the backend. Replay plays a recorded real run when the backend is unavailable.</p>
         <div className="flex gap-2">

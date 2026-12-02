@@ -43,7 +43,7 @@ export default function InboxPage() {
   });
 
   const open = (s: string) => !["approved", "sent"].includes(s);
-  const rows = (cases ?? []).filter((c) => filter === "all" || (filter === "open" ? open(c.status) : open(c.status) && c.days_left <= 7));
+  const rows = (cases ?? []).filter((c) => filter === "all" || (filter === "open" ? open(c.status) : open(c.status) && c.days_left < 7));
 
   return (
     <div className="space-y-6">
@@ -61,7 +61,7 @@ export default function InboxPage() {
         </div>
         <div className="flex items-center gap-2">
           <FilterPill active={filter === "open"} onClick={() => setFilter(filter === "open" ? "all" : "open")}>Open</FilterPill>
-          <FilterPill active={filter === "due"} onClick={() => setFilter(filter === "due" ? "all" : "due")}>Due in ≤ 7 days</FilterPill>
+          <FilterPill active={filter === "due"} onClick={() => setFilter(filter === "due" ? "all" : "due")}>Due in &lt; 7 days</FilterPill>
           <Button variant="ghost" size="sm" onClick={() => reset.mutate()} disabled={reset.isPending} title="Reset demo data">
             <RotateCcw /> Reset
           </Button>

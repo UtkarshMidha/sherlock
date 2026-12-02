@@ -64,7 +64,7 @@ export function ItemDrawer({ caseId, itemId, onClose }: { caseId: string; itemId
               <RedactionLegend />
 
               {f && (
-                <div className="space-y-3 rounded-xl border p-4">
+                <div className="space-y-3 rounded-xl border bg-card p-4">
                   <h4 className="text-sm font-semibold">Why</h4>
                   <p className="text-sm">{f.rationale}</p>
                   <blockquote className="flex items-start gap-2 border-l-2 border-primary/40 pl-3 text-sm italic">

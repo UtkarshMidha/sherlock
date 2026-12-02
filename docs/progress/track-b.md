@@ -14,7 +14,7 @@ Last updated: 13:15 (Berlin) - live on the hosted backend
 - [x] B9 Live integration (13:15) - production runs `NEXT_PUBLIC_API_MODE=live` against `https://sherlock-ynnh.onrender.com`. API-level e2e from the Vercel origin passed: simulate -> verify -> run (14 included, 76 redactions, $0.0054) -> package (QA passed, leak_check pass; review_resolved and judge warn) -> approve (override) -> audit -> export.json 200 -> benchmark (measured, `sherlock` ids). Inbox reset to the 3 seed cases afterwards.
 - [x] B10 Vercel project `sherlock`: **https://sherlock-gdpr.vercel.app** (env on the project: `NEXT_PUBLIC_API_MODE=live`, `NEXT_PUBLIC_API_BASE_URL=https://sherlock-ynnh.onrender.com`). Replay fallback: Settings -> Data source -> Replay (real golden run run_357ddafc in `public/golden/`). Old project `auskunft` is superseded: the human can delete it in the dashboard.
 - [x] B11 Audit tab (actor filter) + Settings (policy, threshold, data-source switch live/replay/mock)
-- [~] B12 Polish - Track A bug report fixed: (a) package query retries (4 x 1.5 s) so the completion banner no longer sticks on "leak check pending"; it was already invalidated on run_completed. (b) benchmark bars: animation off and fills use theme colours directly. (c) metrics shown with 3 decimals in the KPI tiles and the table.
+- [x] B12 Polish (13:40) - Track A bug report fixed (package retry, benchmark bars, 3-decimal metrics). UI polish: original Sherlock mascot (`components/brand/SherlockMark.tsx`, favicon `app/icon.svg`, sidebar logo, inbox hero + empty state, scanning on the Run tab with reduced-motion support), deeper indigo-violet accent, warm background, 16 px card radius, soft card shadow token, avatars, deadline chips green >14 / amber 7-14 / red <7, pulsing active step, benchmark takeaway line. Pricing buttons always active: Stripe link if `NEXT_PUBLIC_STRIPE_LINK_<PLAN>` is set, else `/checkout/[plan]`; monthly/annual toggle (2 months free), FAQ. UI audit: all cards now on the `--card` surface; inbox "due" filter matches the red chip (< 7 days). Deployed: https://sherlock-gdpr.vercel.app
 - [~] Extra: docs/submission.md has the final measured numbers; slides pending; Stripe links pending (human).
 
 ## Decisions (assumptions, deviations from the PRD)
@@ -28,6 +28,8 @@ Last updated: 13:15 (Berlin) - live on the hosted backend
 - Model + region label shown in the sidebar footer and top bar, read from `GET /api/health` (hosted backend reports "Global (serverless)", never EU-only).
 - Self-checks: `npx tsx scripts/check-fixture.ts` (span offsets, BMP, reserved domains), `scripts/check-engine.ts` (J1-J5 on the mock engine), `scripts/check-golden.ts` (replays public/golden/golden_run.json).
 - Visual QA: headless Chrome is blocked by the local shell allowlist on this machine, so the live check was done at API level from the Vercel origin; the UI click-through is covered by Track A's `backend/scripts/e2e_ui.py` and a human pass.
+- Dark mode: not added. The app is light-only by design (PRD §12.2); no dark theme exists to check.
+- Deadline chip thresholds changed on request: green > 14 days, amber 7-14, red < 7, solid red overdue (PRD had amber <= 7, rose <= 2).
 
 ## Contract additions (additive only; field/endpoint + reason)
 - none

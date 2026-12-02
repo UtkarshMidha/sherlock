@@ -96,7 +96,7 @@ function CompletionBanner({ s, caseId, onReview }: { s: RunStreamState; caseId: 
 
 function RunTimeline({ s }: { s: RunStreamState }) {
   return (
-    <ol className="rounded-xl border p-5 shadow-sm">
+    <ol className="rounded-xl border bg-card p-5 shadow-sm">
       {STEPS.map(({ id }, i) => {
         const st = s.steps[id];
         const Icon = STEP_ICON[id];
@@ -222,7 +222,7 @@ function LiveCounters({ s }: { s: RunStreamState }) {
     ["Elapsed", elapsed, (n) => `${n.toFixed(1)}s`],
   ];
   return (
-    <div className="rounded-xl border p-5 shadow-sm">
+    <div className="rounded-xl border bg-card p-5 shadow-sm">
       <h3 className="mb-3 text-sm font-semibold">Live counters</h3>
       <dl className="grid grid-cols-2 gap-x-4 gap-y-3">
         {rows.map(([label, v, f, cls]) => (
@@ -242,7 +242,7 @@ function ModelCard() {
   const { data: h } = useHealth();
   if (!h) return null;
   return (
-    <div className="rounded-xl border p-5 text-sm shadow-sm">
+    <div className="rounded-xl border bg-card p-5 text-sm shadow-sm">
       <h3 className="mb-3 font-semibold">Model</h3>
       <dl className="grid grid-cols-[90px_1fr] gap-y-1.5">
         <dt className="text-muted-foreground">Agent</dt><dd className="font-medium">{modelShortName(h.models.agent)}</dd>

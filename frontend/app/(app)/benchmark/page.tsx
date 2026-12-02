@@ -89,7 +89,7 @@ const chartConfig = {
 function BenchmarkChart({ systems }: { systems: BenchmarkSystem[] }) {
   const rows = systems.map((s) => ({ name: s.label, item_recall: s.item_recall, item_precision: s.item_precision, redaction_f1: s.redaction_f1 }));
   return (
-    <div className="rounded-xl border p-5 shadow-sm">
+    <div className="rounded-xl border bg-card p-5 shadow-sm">
       <h3 className="mb-4 text-sm font-semibold">Quality by system</h3>
       <ChartContainer config={chartConfig} className="h-[280px] w-full">
         <BarChart data={rows} barGap={4}>
@@ -122,7 +122,7 @@ function BenchmarkTable({ systems }: { systems: BenchmarkSystem[] }) {
     ["$ / request", (s) => s.cost_per_request_usd.toFixed(4)],
   ];
   return (
-    <div className="overflow-x-auto rounded-xl border shadow-sm">
+    <div className="overflow-x-auto rounded-xl border bg-card shadow-sm">
       <table className="w-full text-sm">
         <thead className="bg-surface text-left text-xs text-muted-foreground">
           <tr>
@@ -149,7 +149,7 @@ function BenchmarkTable({ systems }: { systems: BenchmarkSystem[] }) {
 function Methodology({ data }: { data: BenchmarkResult }) {
   const d = data.dataset;
   return (
-    <Accordion type="single" collapsible className="rounded-xl border px-5 shadow-sm">
+    <Accordion type="single" collapsible className="rounded-xl border bg-card px-5 shadow-sm">
       <AccordionItem value="m" className="border-none">
         <AccordionTrigger><span className="flex items-center gap-2"><FlaskConical className="size-4" /> Methodology</span></AccordionTrigger>
         <AccordionContent className="space-y-2 text-sm text-muted-foreground">
