@@ -1,5 +1,5 @@
 # Track A progress
-Last updated: 10:55
+Last updated: 11:30
 
 ## Tasks
 - [x] A0 Bootstrap & Nebius check (09:20) - how to run: `cd backend && uv sync && uv run python -m scripts.smoke_nebius`; `uv run uvicorn app.main:app --port 8000` then `curl :8000/api/health`
@@ -12,8 +12,8 @@ Last updated: 10:55
 - [x] A7 Classify (10:40) - reason-first JSON schema; München Anna + Andreas excluded (other_person); evidence verification
 - [x] A8 Redact (10:40) - protected set, LLM proposals + alignment + plausibility filter, regex, directory sweep, policy labels
 - [x] A9 Compose, verify, approve; PIPELINE_MODE=real (10:45) - S01 real run: 15/15 gold items, 1 extra (flagged needs_review), 0 wrong-person, 0 leaks, QA passed, 57.5 s, $0.0047 (local laptop -> Supabase; 3-run p50 comes from the eval)
-- [~] A10 Eval harness - `uv run python -m eval.run_eval --systems auskunft,auskunft_no_agent,keyword_presidio` (forces LLM_CACHE=off). Running.
-- [x] A11 Golden export - `GET /api/runs/{id}/export`; `uv run python -m scripts.export_golden --case <id>` -> `backend/eval/results/golden_run.json` (exported after the final demo run)
+- [x] A10 Eval harness (11:25) - `uv run python -m eval.run_eval --systems auskunft,auskunft_no_agent,keyword_presidio --concurrency 2` (forces LLM_CACHE=off). Results: `backend/eval/results/latest.json|md`, `docs/eval/results.md`, served by `GET /api/benchmark` (measured: true)
+- [x] A11 Golden export - `GET /api/runs/{id}/export`; `uv run python -m scripts.export_golden --case <id>` -> `backend/eval/results/golden_run.json` (11:30: `backend/eval/results/golden_run.json`, Anna S01 real run, stopped before approval; 141 events)
 - [ ] A12 Hardening
 - [~] A13 Extras - settings GET/PUT done, judge (gpt-oss-120b, reasoning_effort=low, 25 s cap) done; open_large pending
 
@@ -25,6 +25,24 @@ thinking toggle: `chat_template_kwargs.enable_thinking=false` accepted; with thi
 embed dims: 4096
 latency (thinking off): chat ~0.3-0.5 s, embeddings ~0.6 s, gpt-oss ~0.5 s
 
+## Measured results (quote these exactly; source: backend/eval/results/latest.json, 2026-12-02T10:25:11Z)
+Dataset: 12 synthetic requesters, 650 records, 133 gold items, 191 labelled third-party spans (seed 42). Metrics: PRD §13.2, micro-averaged.
+
+| System | Item recall | Item precision | Different-person items | Redaction recall | Redaction F1 | Leaks | Over-redactions | Median s/request | $ / request |
+|---|---|---|---|---|---|---|---|---|---|
+| Auskunft (Nemotron 3.5 Lightning) | 0.98 | 1.00 | 0 | 1.00 | 0.90 | 0 | 0 | 49.6 | 0.0038 |
+| Auskunft without search agent | 0.91 | 1.00 | 0 | 1.00 | 0.93 | 0 | 0 | 11.9 | 0.0016 |
+| Keyword search + Presidio | 0.78 | 0.90 | 12 | 0.35 | 0.31 | 113 | 123 | 0.3 | 0.0000 |
+
+Latency is wall time per request with the LLM cache off; cost is the ledger cost (tokens x Nebius list price). Keyword baseline runs locally (no model cost).
+
+Key facts for the submission:
+- Search agent ablation: item recall 0.98 with the agent vs 0.91 without (+7 points): the agent found 10 of the 12 description-only records ("Blender-Dame aus Altona" style) that contain no name or identifier.
+- Auskunft: 0 different-person records and 0 third-party leaks across 12 requesters; keyword+Presidio: 12 different-person records and 113 leaks.
+- Cost: $0.0038 per request (mean ledger cost at Nebius list prices), median 49.6 s per request (laptop on venue Wi-Fi -> Supabase Frankfurt + Nebius, 2 requests in parallel, cache off). Model calls per request ~60-90.
+- Demo run (Anna S01, golden_run.json): 15/15 records, 0 wrong-person, 69 redactions, QA passed, 0 leaks.
+- closed_model not run: no BASELINE_API_KEY. open_large: not run yet.
+
 ## Decisions (assumptions, deviations from the PRD)
 - The repo's main branch is `master` (not `main`); checkpoints merge into `master`.
 - Prompts live as Python string constants next to each step (not prompts/*.md); API routes in one file `app/api/routes.py`.
@@ -35,6 +53,7 @@ latency (thinking off): chat ~0.3-0.5 s, embeddings ~0.6 s, gpt-oss ~0.5 s
 - CORS also allows any `https://*.vercel.app` origin (regex) besides CORS_ORIGINS.
 - Eval harness forces `LLM_CACHE=off` so latency is honest; a subject that fails twice (e.g. venue Wi-Fi DNS drop) scores as all-miss and is excluded from latency/cost.
 - `closed_model` is skipped: no BASELINE_API_KEY in .env (cut-list item 6). keyword_presidio uses real Presidio + spaCy de_core_news_md (dev dependency group only; not in the Docker image).
+- Agent-only finds need a verbatim anchor (the requester's district) and must not name another customer; otherwise the code excludes them (Lightning sometimes hallucinates the anchor in its rationale). The agent prompt forbids names/ids in queries and gets one nudge if it stops before 4 calls.
 - Hosting: Render web service, Docker (`backend/Dockerfile`), root dir `backend`, region Frankfurt (same region as Supabase).
 - Local dev DB: `docker run pgvector/pgvector:pg16` (container `auskunft-pg`) until the Supabase Session pooler string is in `backend/.env`.
 
@@ -46,7 +65,9 @@ latency (thinking off): chat ~0.3-0.5 s, embeddings ~0.6 s, gpt-oss ~0.5 s
 - Reset the demo: `curl -X POST :8000/api/demo/reset` (3 seeded cases S02-S04). Simulate Anna: `curl -X POST :8000/api/demo/simulate-email -H 'content-type: application/json' -d '{"subject_id":"S01"}'`.
 - SSE: default `message` events with `id: <seq>`; `?from_seq=` and `Last-Event-ID` both resume; `: keep-alive` every 15 s.
 - `GET /api/runs/{id}/export` returns a GoldenRun already (A11 endpoint done; the script comes later).
-- Public backend URL: coming (hosting being set up).
+- Public backend URL: pending the human creating the Render service (Docker, root `backend`, branch `track-a`, Frankfurt).
+- Golden run for replay: `backend/eval/results/golden_run.json` (copy to `frontend/public/golden/golden_run.json`).
+- Benchmark: `GET /api/benchmark` serves measured results; same table in `docs/eval/results.md`.
 
 ## Requests to the other track
 
