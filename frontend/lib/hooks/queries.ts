@@ -23,7 +23,13 @@ export const useHealth = () =>
 export const useCases = () =>
   useQuery({ queryKey: qk.cases, queryFn: () => api.listCases(), refetchInterval: getApiMode() === "live" ? 5_000 : 2_000 });
 
-export const useCase = (id: string) => useQuery({ queryKey: qk.case(id), queryFn: () => api.getCase(id) });
+export const useCase = (id: string) =>
+  useQuery({
+    queryKey: qk.case(id),
+    queryFn: () => api.getCase(id),
+    // poll while a run is in progress so status/stats update on any tab
+    refetchInterval: (q) => (q.state.data?.status === "running" ? 3_000 : false),
+  });
 
 export const useFindings = (id: string, enabled = true) =>
   useQuery({ queryKey: qk.findings(id), queryFn: () => api.listFindings(id), enabled });

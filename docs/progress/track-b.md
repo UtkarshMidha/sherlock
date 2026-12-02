@@ -1,21 +1,21 @@
 # Track B progress
-Last updated: 09:55
+Last updated: 10:50 (Berlin)
 
 ## Tasks
 - [x] B0 Scaffold & foundations (09:50) - how to run: `cd frontend && npm install && npm run dev` (http://localhost:3000). Mode via `NEXT_PUBLIC_API_MODE` in `frontend/.env.local` (copy `.env.example`).
 - [x] B1 Inbox (09:55) - simulate button, deadline pills, row navigation, 5 s refetch in live mode
-- [ ] B2 Case page + Overview
-- [ ] B3 Run tab (live trace)
-- [ ] B4 Findings + ItemDrawer
-- [ ] B5 Package, QA, approve, print, JSON
-- [ ] B6 Benchmark page
-- [ ] B7 Pricing + Stripe
-- [ ] B8 n8n workflows
+- [x] B2 Case page + Overview (tabs deep-linkable via ?tab=, identity dialog)
+- [x] B3 Run tab: timeline, tool-call chips, confusables, classify ticker, live counters, model card, completion banner (leak status read from package QA)
+- [x] B4 Findings filters + table + ItemDrawer (RedactedText, span toggle, confirm, include/exclude)
+- [x] B5 Package preview (DE/EN), QA checklist, approve dialog (override for warnings), /print/[id]?auto=1, JSON download
+- [x] B6 Benchmark: KPI tiles, grouped bar chart, table, methodology, Measured badge / ILLUSTRATIVE watermark
+- [x] B7 Pricing (Stripe links from NEXT_PUBLIC_STRIPE_LINK_*; buttons disabled until set)
+- [x] B8 n8n: integrations/n8n/dsar-intake.json, on-approval.json, README (curl test)
 - [ ] B9 Live integration (CP1/CP2)
 - [ ] B10 Replay mode + Vercel
-- [ ] B11 Audit tab / Settings
+- [x] B11 Audit tab (actor filter) + Settings (policy, threshold, data-source switch live/replay/mock)
 - [ ] B12 Polish
-- [ ] Extra: docs/submission.md, pitch slides, Vercel live deploy
+- [~] Extra: docs/submission.md drafted (numbers TODO); slides after CP2; Vercel deploy BLOCKED on login
 
 ## Decisions (assumptions, deviations from the PRD)
 - `create-next-app@latest` installed **Next.js 16.4** (PRD says 15). Kept it; disabled `cacheComponents`/`partialPrefetching` (the whole UI is client-rendered against an external API).
@@ -26,9 +26,11 @@ Last updated: 09:55
 - Repo root `.gitignore` ignores `.env.*`, so `frontend/.env.example` is force-added (`git add -f`). `frontend/.gitignore` has `!.env.example`.
 - Model + region label shown in the sidebar footer, read from `GET /api/health` (never hard-coded).
 - Fixture self-check: `npx tsx scripts/check-fixture.ts` (span offsets, BMP, reserved domains, H7 offsets = PRD §10.5).
+- Engine self-check: `npx tsx scripts/check-engine.ts` runs J1-J5 (simulate, verify, run, from_seq resume, span toggle, approve) against the mock engine.
+- Visual QA: headless Chrome is blocked by the local shell allowlist, so UI was verified by lint, typecheck, build and engine tests only; a human click-through is still needed.
 
 ## Contract additions (additive only; field/endpoint + reason)
-- none
+
 
 ## Notes for the other track
 - Frontend expects SSE events via default `message` events and dedupes by `seq`; on reconnect it reopens `?from_seq=<last seen>`.
@@ -39,4 +41,6 @@ Last updated: 09:55
 - For the stage demo the backend must be publicly reachable (not localhost). Please post the public backend URL here.
 
 ## Blockers
-- none
+- Vercel CLI is not logged in on this machine: human must run `npx vercel login` (or import the GitHub repo in the Vercel dashboard, root dir `frontend`).
+- Live mode waits on Track A A4 (API + stub run), not yet pushed at 10:45.
+
