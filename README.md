@@ -1,4 +1,4 @@
-# 🔎 Sherlock
+# 🕵️ Sherlock
 
 > Every trace, every case. GDPR access requests answered completely, on open models.
 
