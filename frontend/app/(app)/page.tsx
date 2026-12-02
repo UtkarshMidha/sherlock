@@ -11,7 +11,8 @@ import { qk, useCases } from "@/lib/hooks/queries";
 import { fmtRelative, REQUEST_TYPE_LABEL } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Chip, DeadlinePill, StatusBadge } from "@/components/shell/badges";
+import { Avatar, Chip, DeadlinePill, StatusBadge } from "@/components/shell/badges";
+import { SherlockMark } from "@/components/brand/SherlockMark";
 import { cn } from "@/lib/utils";
 
 type Filter = "all" | "open" | "due";
@@ -46,6 +47,13 @@ export default function InboxPage() {
 
   return (
     <div className="space-y-6">
+      <section className="flex items-center gap-5 rounded-xl border bg-info-soft px-6 py-5 shadow-sm">
+        <SherlockMark size={56} title="" />
+        <div>
+          <p className="text-lg font-semibold tracking-tight text-subject-foreground">Every access request, answered in minutes</p>
+          <p className="text-sm text-muted-foreground">Sherlock finds every record about the requester, blacks out everyone else and drafts the Art. 15 response. A human approves before anything is sent.</p>
+        </div>
+      </section>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="text-2xl font-semibold tracking-tight">Requests</h2>
@@ -63,7 +71,7 @@ export default function InboxPage() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-xl border shadow-sm">
+      <div className="overflow-hidden rounded-xl border bg-card shadow-sm">
         <table className="w-full text-sm">
           <thead className="bg-surface text-left text-xs text-muted-foreground">
             <tr>
@@ -90,6 +98,7 @@ export default function InboxPage() {
             {!isLoading && !isError && rows.length === 0 && (
               <tr className="border-t">
                 <td colSpan={6} className="px-4 py-12 text-center text-muted-foreground">
+                  <SherlockMark size={160} title="" className="mx-auto mb-4 block" />
                   No requests yet.{" "}
                   <button className="text-primary underline underline-offset-2" onClick={() => simulate.mutate()}>Simulate an incoming request</button>
                 </td>
@@ -112,8 +121,9 @@ export default function InboxPage() {
                   )}
                 >
                   <td className="px-4 py-3">
+                    <div className="flex items-center gap-3"><Avatar name={c.requester_name} /><div>
                     <div className="font-medium">{c.requester_name}</div>
-                    <div className="text-xs text-muted-foreground">{c.requester_email}</div>
+                    <div className="text-xs text-muted-foreground">{c.requester_email}</div></div></div>
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex gap-1">{c.request_types.map((t) => <Chip key={t}>{REQUEST_TYPE_LABEL[t]}</Chip>)}</div>

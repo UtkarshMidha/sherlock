@@ -34,18 +34,18 @@ export function CaseHeader({ c, tab, setTab }: { c: CaseDetail; tab: Tab; setTab
 
   let primary: React.ReactNode = null;
   if (c.status === "running") {
-    primary = tab !== "run" && <Button onClick={() => setTab("run")}>View live trace <ArrowRight /></Button>;
+    primary = tab !== "run" && <Button size="lg" className="px-4 shadow-sm" onClick={() => setTab("run")}>View live trace <ArrowRight /></Button>;
   } else if (!hasRun || c.status === "failed") {
     primary = (
-      <Button onClick={() => start.mutate()} disabled={!c.identity_verified || start.isPending} title={c.identity_verified ? undefined : "Verify identity first"}>
+      <Button size="lg" className="px-4 shadow-sm" onClick={() => start.mutate()} disabled={!c.identity_verified || start.isPending} title={c.identity_verified ? undefined : "Verify identity first"}>
         <Play /> {c.status === "failed" ? "Re-run" : "Run Sherlock"}
       </Button>
     );
   } else if (c.status === "review") {
     primary =
       tab === "package" ? null
-      : tab === "findings" ? <Button onClick={() => setTab("package")}>Review package <ArrowRight /></Button>
-      : <Button onClick={() => setTab("findings")}>Review findings <ArrowRight /></Button>;
+      : tab === "findings" ? <Button size="lg" className="px-4 shadow-sm" onClick={() => setTab("package")}>Review package <ArrowRight /></Button>
+      : <Button size="lg" className="px-4 shadow-sm" onClick={() => setTab("findings")}>Review findings <ArrowRight /></Button>;
   } else if (c.status === "approved" || c.status === "sent") {
     primary = <Button variant="outline" onClick={() => window.open(`/print/${c.id}?auto=1`, "_blank")}>Download PDF</Button>;
   }

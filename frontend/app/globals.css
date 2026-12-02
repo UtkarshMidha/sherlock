@@ -60,17 +60,18 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --shadow-sm: var(--shadow-card);
 }
 
 :root {
   /* Sherlock theme tokens. All colours and radii live here (PRD 12.2). Light only. */
-  --background: #ffffff;
+  --background: #fcfbf8; /* warm off-white */
   --foreground: #18181b; /* zinc-900 */
   --card: #ffffff;
   --card-foreground: #18181b;
   --popover: #ffffff;
   --popover-foreground: #18181b;
-  --primary: #4f46e5; /* indigo-600 */
+  --primary: #5b3cc4; /* deep indigo-violet */
   --primary-foreground: #ffffff;
   --secondary: #f4f4f5; /* zinc-100 */
   --secondary-foreground: #18181b;
@@ -81,8 +82,8 @@
   --destructive: #e11d48; /* rose-600 */
   --border: #e4e4e7; /* zinc-200 */
   --input: #e4e4e7;
-  --ring: #4f46e5;
-  --surface: #fafafa; /* zinc-50 */
+  --ring: #5b3cc4;
+  --surface: #f6f4ef; /* warm surface */
 
   /* semantic */
   --success: #059669; /* emerald-600 */
@@ -92,32 +93,41 @@
   --warning-soft: #fffbeb;
   --danger: #e11d48; /* rose-600 */
   --danger-soft: #fff1f2;
-  --info-soft: #eef2ff; /* indigo-50 */
+  --info-soft: #f1edfd; /* violet-50 */
 
   /* redaction pill + requester highlight */
   --redact-bg: #18181b;
   --redact-fg: #ffffff;
-  --subject-bg: #eef2ff;
-  --subject-fg: #312e81;
-  --subject-line: #a5b4fc;
+  --subject-bg: #f1edfd;
+  --subject-fg: #3b1f8f;
+  --subject-line: #b9a6f2;
 
-  --chart-1: #4f46e5;
+  --chart-1: #5b3cc4;
   --chart-2: #a1a1aa;
   --chart-3: #f59e0b;
   --chart-4: #059669;
   --chart-5: #e11d48;
 
-  --radius: 0.5rem; /* inputs 8px */
-  --radius-card: 0.75rem; /* cards 12px (rounded-xl) */
+  --radius: 0.625rem; /* inputs 10px */
+  --radius-card: 1rem; /* cards 16px (rounded-xl) */
+  --shadow-card: 0 1px 2px rgb(28 25 23 / 0.04), 0 6px 16px -6px rgb(28 25 23 / 0.08);
 
-  --sidebar: #fafafa;
+  /* mascot */
+  --mascot-hat: #5b3cc4;
+  --mascot-hat-dark: #3f2a99;
+  --mascot-skin: #f6d9c0;
+  --mascot-ink: #1c1917;
+  --mascot-glass: #ffffff;
+  --mascot-lens: #d9cffb;
+
+  --sidebar: #f6f4ef;
   --sidebar-foreground: #18181b;
-  --sidebar-primary: #4f46e5;
+  --sidebar-primary: #5b3cc4;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #f4f4f5;
   --sidebar-accent-foreground: #18181b;
   --sidebar-border: #e4e4e7;
-  --sidebar-ring: #4f46e5;
+  --sidebar-ring: #5b3cc4;
 }
 
 @layer base {
@@ -142,4 +152,19 @@
   .no-print {
     display: none !important;
   }
+}
+
+/* Mascot: magnifying glass sweeps while a run is in progress */
+@keyframes sherlock-scan {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-3px, -2px) rotate(-8deg); }
+  75% { transform: translate(2px, 1px) rotate(6deg); }
+}
+.sherlock-scan {
+  transform-box: fill-box;
+  transform-origin: 30% 30%;
+  animation: sherlock-scan 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sherlock-scan { animation: none; }
 }

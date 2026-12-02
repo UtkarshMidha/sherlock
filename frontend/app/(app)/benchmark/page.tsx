@@ -46,6 +46,12 @@ function BenchmarkBody({ data }: { data: BenchmarkResult }) {
         </div>
       )}
       {ours && <BenchmarkKpis s={ours} />}
+      {ours && (
+        <p className="rounded-xl border border-primary/30 bg-info-soft px-5 py-3 text-sm font-medium text-subject-foreground">
+          {ours.item_recall >= 1 ? "Finds every record" : `Finds ${(ours.item_recall * 100).toFixed(1)}% of records`}, {ours.leaks} leaks,{" "}
+          {ours.wrong_person_items} wrong-person, at ${ours.cost_per_request_usd.toFixed(3)} per request.
+        </p>
+      )}
       <BenchmarkChart systems={data.systems} />
       <BenchmarkTable systems={data.systems} />
       <Methodology data={data} />
@@ -65,8 +71,8 @@ function BenchmarkKpis({ s }: { s: BenchmarkSystem }) {
   return (
     <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
       {tiles.map(([label, value, good]) => (
-        <div key={label} className="rounded-xl border p-4 shadow-sm">
-          <p className="text-xs text-muted-foreground">{label}</p>
+        <div key={label} className="rounded-xl border border-primary/20 bg-card p-4 shadow-sm">
+          <p className="text-xs text-muted-foreground">Sherlock · {label}</p>
           <p className={cn("mt-1 font-mono text-2xl font-semibold tabular", good && "text-success")}>{value}</p>
         </div>
       ))}

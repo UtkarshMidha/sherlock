@@ -16,6 +16,7 @@ import { RelationBadge } from "@/components/shell/badges";
 import { useStartRun } from "@/components/case/CaseHeader";
 import type { Tab } from "@/components/case/tabs";
 import { AnimatedNumber } from "./AnimatedNumber";
+import { SherlockMark } from "@/components/brand/SherlockMark";
 import { cn } from "@/lib/utils";
 
 const STEP_ICON: Record<StepId, typeof Mail> = {
@@ -57,6 +58,15 @@ export function RunTab({ c, setTab }: { c: CaseDetail; setTab: (t: Tab) => void 
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <RunTimeline s={s} />
         <div className="space-y-6">
+          {(s.status === "running" || s.status === "connecting") && (
+            <div className="flex items-center gap-4 rounded-xl border bg-info-soft p-4 shadow-sm">
+              <SherlockMark size={64} scanning title="Sherlock is investigating" />
+              <div>
+                <p className="text-sm font-semibold text-subject-foreground">Sherlock is investigating</p>
+                <p className="text-xs text-muted-foreground">Searching every system for this requester.</p>
+              </div>
+            </div>
+          )}
           <LiveCounters s={s} />
           <ModelCard />
         </div>
@@ -97,7 +107,7 @@ function RunTimeline({ s }: { s: RunStreamState }) {
               className={cn(
                 "flex size-9 shrink-0 items-center justify-center rounded-full border transition-colors",
                 st.state === "done" && "border-primary bg-primary text-primary-foreground",
-                st.state === "running" && "border-primary bg-info-soft text-primary",
+                st.state === "running" && "border-primary bg-info-soft text-primary ring-4 ring-primary/15 animate-pulse motion-reduce:animate-none",
                 st.state === "pending" && "bg-surface text-muted-foreground",
               )}
             >

@@ -8,7 +8,7 @@ import { setApiModeOverride } from "@/lib/config";
 function titleFor(path: string) {
   if (path.startsWith("/cases")) return "Request";
   if (path.startsWith("/benchmark")) return "Benchmark";
-  if (path.startsWith("/pricing")) return "Pricing";
+  if (path.startsWith("/pricing") || path.startsWith("/checkout")) return "Pricing";
   if (path.startsWith("/settings")) return "Settings";
   return "Requests";
 }

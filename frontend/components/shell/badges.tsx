@@ -8,9 +8,9 @@ const pill = "inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 tex
 export function DeadlinePill({ daysLeft }: { daysLeft: number }) {
   const cls =
     daysLeft < 0 ? "bg-danger text-white border-danger"
-    : daysLeft <= 2 ? "bg-danger-soft text-danger border-danger/30"
-    : daysLeft <= 7 ? "bg-warning-soft text-warning-strong border-warning/40"
-    : "bg-surface text-muted-foreground border-border";
+    : daysLeft < 7 ? "bg-danger-soft text-danger border-danger/30"
+    : daysLeft <= 14 ? "bg-warning-soft text-warning-strong border-warning/40"
+    : "bg-success-soft text-success border-success/30";
   const text = daysLeft < 0 ? `${-daysLeft} days overdue` : daysLeft === 1 ? "1 day left" : `${daysLeft} days left`;
   return <span className={cn(pill, "tabular", cls)}>{text}</span>;
 }
@@ -53,6 +53,15 @@ const SOURCE_ICON: Record<SourceType, typeof Mail> = {
 export function SourceIcon({ source, className }: { source: SourceType; className?: string }) {
   const Icon = SOURCE_ICON[source] ?? FileText;
   return <Icon className={cn("size-4 text-muted-foreground", className)} strokeWidth={1.75} aria-label={SOURCE_LABEL[source]} />;
+}
+
+export function Avatar({ name }: { name: string }) {
+  const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+  return (
+    <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-full bg-info-soft text-xs font-semibold text-primary">
+      {initials}
+    </span>
+  );
 }
 
 export function Chip({ children, className }: { children: React.ReactNode; className?: string }) {
