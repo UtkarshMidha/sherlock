@@ -35,7 +35,8 @@ export const useFindings = (id: string, enabled = true) =>
   useQuery({ queryKey: qk.findings(id), queryFn: () => api.listFindings(id), enabled });
 
 export const usePackage = (id: string, enabled = true) =>
-  useQuery({ queryKey: qk.pkg(id), queryFn: () => api.getPackage(id), enabled, retry: 0 });
+  // the package can 404 for a moment around run_completed; retry briefly instead of caching the 404
+  useQuery({ queryKey: qk.pkg(id), queryFn: () => api.getPackage(id), enabled, retry: 4, retryDelay: 1500 });
 
 export const useAudit = (id: string) => useQuery({ queryKey: qk.audit(id), queryFn: () => api.listAudit(id) });
 

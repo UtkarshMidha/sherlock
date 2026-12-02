@@ -4,7 +4,7 @@ import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { FlaskConical } from "lucide-react";
 import { useBenchmark } from "@/lib/hooks/queries";
 import type { BenchmarkResult, BenchmarkSystem } from "@/lib/types";
-import { fmtDateTime, fmtPct } from "@/lib/format";
+import { fmtDateTime } from "@/lib/format";
 import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -55,10 +55,10 @@ function BenchmarkBody({ data }: { data: BenchmarkResult }) {
 
 function BenchmarkKpis({ s }: { s: BenchmarkSystem }) {
   const tiles: [string, string, boolean?][] = [
-    ["Item recall", fmtPct(s.item_recall)],
+    ["Item recall", s.item_recall.toFixed(3)],
     ["Different-person records", String(s.wrong_person_items), s.wrong_person_items === 0],
     ["Third-party leaks", String(s.leaks), s.leaks === 0],
-    ["Redaction F1", s.redaction_f1.toFixed(2)],
+    ["Redaction F1", s.redaction_f1.toFixed(3)],
     ["Cost per request", `$${s.cost_per_request_usd.toFixed(3)}`],
     ["Median time", `${s.latency_p50_s.toFixed(0)} s`],
   ];
@@ -92,9 +92,9 @@ function BenchmarkChart({ systems }: { systems: BenchmarkSystem[] }) {
           <YAxis domain={[0, 1]} tickFormatter={(v) => `${Math.round(v * 100)}%`} tickLine={false} axisLine={false} width={40} fontSize={12} />
           <ChartTooltip content={<ChartTooltipContent />} />
           <ChartLegend content={<ChartLegendContent />} />
-          <Bar dataKey="item_recall" fill="var(--color-item_recall)" radius={4} isAnimationActive={false} />
-          <Bar dataKey="item_precision" fill="var(--color-item_precision)" radius={4} isAnimationActive={false} />
-          <Bar dataKey="redaction_f1" fill="var(--color-redaction_f1)" radius={4} isAnimationActive={false} />
+          <Bar dataKey="item_recall" fill="var(--chart-1)" radius={4} isAnimationActive={false} />
+          <Bar dataKey="item_precision" fill="var(--chart-2)" radius={4} isAnimationActive={false} />
+          <Bar dataKey="redaction_f1" fill="var(--chart-4)" radius={4} isAnimationActive={false} />
         </BarChart>
       </ChartContainer>
     </div>
@@ -103,13 +103,13 @@ function BenchmarkChart({ systems }: { systems: BenchmarkSystem[] }) {
 
 function BenchmarkTable({ systems }: { systems: BenchmarkSystem[] }) {
   const cols: [string, (s: BenchmarkSystem) => string][] = [
-    ["Recall", (s) => s.item_recall.toFixed(2)],
-    ["Precision", (s) => s.item_precision.toFixed(2)],
-    ["F1", (s) => s.item_f1.toFixed(2)],
+    ["Recall", (s) => s.item_recall.toFixed(3)],
+    ["Precision", (s) => s.item_precision.toFixed(3)],
+    ["F1", (s) => s.item_f1.toFixed(3)],
     ["Wrong person", (s) => String(s.wrong_person_items)],
-    ["Red. recall", (s) => s.redaction_recall.toFixed(2)],
-    ["Red. precision", (s) => s.redaction_precision.toFixed(2)],
-    ["Red. F1", (s) => s.redaction_f1.toFixed(2)],
+    ["Red. recall", (s) => s.redaction_recall.toFixed(3)],
+    ["Red. precision", (s) => s.redaction_precision.toFixed(3)],
+    ["Red. F1", (s) => s.redaction_f1.toFixed(3)],
     ["Leaks", (s) => String(s.leaks)],
     ["Over-redactions", (s) => String(s.over_redactions)],
     ["p50 s", (s) => s.latency_p50_s.toFixed(1)],

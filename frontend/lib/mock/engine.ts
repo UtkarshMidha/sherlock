@@ -326,7 +326,7 @@ export class MockEngine implements Api {
     const blob = new Blob([JSON.stringify(pkg, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `sherlock_${caseId}.json`;
+    a.download = `sherlock-${caseId}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
   }
