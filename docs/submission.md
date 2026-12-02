@@ -37,23 +37,29 @@ All product-path models run on **Nebius Token Factory** with zero data retention
 
 **Why several.** Each job gets the smallest model that does it well: a fast agent for volume, a large judge for an independent second opinion, a dedicated embedding model for retrieval. Code wraps the models: deterministic identifier sweeps, regex and directory redaction, an automated leak check. The LLM proposes and the code disposes.
 
-**Closed models.** None. No closed model is used anywhere, not even as a baseline: the closed-model comparison was cut for time. The comparison model is the larger open gpt-oss-120b running the same pipeline.
+**Closed models.** Not in the product. Claude Haiku 5.5, Claude Sonnet 5.5 and GPT-5.4 mini ran only as evaluation baselines on synthetic data (same pipeline, same prompts), to measure what the open-weight models give up. On text: nothing measurable. They tie, and Sherlock costs 1/4 to 1/77 as much per request.
 
 ## 3. Measurable model advantage
 
-Dataset: 12 synthetic requesters, 650 records across 7 systems, 133 gold items, 191 labelled third-party spans. Fully synthetic, seed 42. Metrics micro-averaged (definitions in PRD §13.2). Measured 2 Dec 2026, LLM cache off (Sherlock row re-measured with the final code).
+Dataset: 12 synthetic requesters, 654 records across 7 systems (3 of them image records), 136 gold items, 197 labelled third-party spans. Fully synthetic, seed 42. Metrics micro-averaged (definitions in PRD §13.2). Measured 2 Dec 2026 12:36 UTC, LLM cache off. Closed models ran only here, as baselines on synthetic data.
 
-| System | Item recall | Item precision | Different-person records | Third-party leaks | Redaction F1 | $ per request | Median s |
-|---|---|---|---|---|---|---|---|
-| **Sherlock (Nemotron 3.5 Lightning)** | **1.000** | **1.000** | **0** | **0** | 0.938 | **$0.0039** | **24.3** |
-| Without the search agent (ablation) | 0.910 | 1.000 | 0 | 0 | 0.929 | $0.0016 | 11.9 |
-| Keyword search + Presidio (today's practice) | 0.782 | 0.897 | 12 | 113 | 0.312 | $0 | 0.3 |
-| Same pipeline on gpt-oss-120b (larger open model) | 1.000 | 0.715 | 8 | 0 | 0.997 | $0.0215 | 47.2 |
+| System | Item recall | Item precision | Different-person records | Third-party leaks | Redaction F1 | $ per request | Median s | Image records |
+|---|---|---|---|---|---|---|---|---|
+| **Sherlock (Nemotron 3.5 Lightning)** | 0.993 | **1.000** | **0** | **0** | 0.925 | **$0.0040** | 31.2 | 3/3 |
+| Without the search agent (ablation) | 0.904 | 1.000 | 0 | 0 | 0.879 | $0.0016 | 15.5 | 2/3 |
+| Keyword search + Presidio (today's practice) | 0.765 | 0.897 | 12 | 113 | 0.312 | $0 | 0.2 | 0/3 |
+| Same pipeline on Nemotron 3 Super 120B (open) | 1.000 | 1.000 | 0 | 0 | 1.000 | $0.0197 | 31.2 | 3/3 |
+| Same pipeline on gpt-oss-120b (open) | 1.000 | 0.715 | 8 | 0 | 0.997 | $0.0215 | 47.2 | n/a |
+| Same pipeline on Claude Haiku 5.5 (closed) | 1.000 | 1.000 | 0 | 0 | 0.992 | $0.0145 | 37.0 | 3/3 |
+| Same pipeline on GPT-5.4 mini (closed) | 1.000 | 1.000 | 0 | 0 | 0.970 | $0.0487 | 29.4 | 3/3 |
+| Same pipeline on Claude Sonnet 5.5 (closed) | 1.000 | 1.000 | 0 | 0 | 1.000 | $0.3126 | 45.7 | 3/3 |
 
-- **vs today's practice**: recall 1.000 vs 0.782; 0 vs 12 records of a different person; 0 vs 113 third-party leaks.
-- **What the agent adds**: +9 points of recall (0.910 → 1.000): without the agent about 12 of 133 gold records are missed; with it, none. The agent finds records that mention the requester only by description ("die Blender-Dame aus Altona"), with no name or identifier.
-- **vs a 4x larger model**: gpt-oss-120b as the agent gets recall 1.000 but includes 8 other people's records (precision 0.715), at 5.5x the cost. (Prompts were tuned on Nemotron.)
-- **Cost and latency**: $0.0039 per request at Nebius list prices, about 60–90 model calls per request; median 24.3 s per request.
+- **vs today's practice**: recall 0.993 vs 0.765; 0 vs 12 records of a different person; 0 vs 113 third-party leaks.
+- **What the agent adds**: +8.9 points of recall (0.904 → 0.993). The agent finds records that mention the requester only by description ("die Blender-Dame aus Altona"), with no name or identifier.
+- **vs closed models**: the same precision (1.000), 0 wrong-person records and 0 leaks as Claude and GPT, recall within 0.7 points, at 1/4 (Claude Haiku 5.5) to 1/77 (Claude Sonnet 5.5) of the cost per request. We do not claim to beat them: on text they tie.
+- **Bigger open model**: Nemotron 3 Super 120B scores 1.000 on every metric at $0.0197 (5x Lightning), so the upgrade path stays on open weights. gpt-oss-120b as the agent includes 8 other people's records (precision 0.715). Prompts were tuned on Nemotron.
+- **Reading images** (Nemotron 3.5 Super VL; 5 images x 3 repeats): text 0.998 correct, 14 of 18 third-party names fully hidden, $0.00056 per image. Claude Sonnet 5.5 hides 18/18 at 13x the cost; Claude Haiku 5.5 1/18; GPT-5.4 mini 3/18. A small sanity check, not a leaderboard.
+- **Cost and latency**: $0.0040 per request at Nebius list prices; median 31.2 s per request.
 
 Full table: `docs/eval/results.md` (source `backend/eval/results/latest.json`). Live demo case (Anna, S01): 15 of 15 records found, 0 wrong-person records, 69 redactions, 0 leaks, QA passed.
 
@@ -78,7 +84,7 @@ NVIDIA Nemotron 3.5 Lightning is the agent brain of Sherlock. It:
 
 **Why it matters.** An access request is dozens to hundreds of short, structured decisions. A 3B-active MoE makes per-record triage affordable ($0.0039 per request) and fast (24.3 s median per request), so a DPO can check every decision instead of skimming.
 
-**How we get the most out of it**: strict JSON schemas (thinking off), a bounded tool loop with state kept in code, parallel per-record calls, verbatim-evidence checks, deterministic validators and an automated leak check around the model, gpt-oss-120b as an independent judge, and an ablation that shows the search agent adds +9 points of recall (0.910 to 1.000) by finding the description-only records that keyword and identifier search miss.
+**How we get the most out of it**: strict JSON schemas (thinking off), a bounded tool loop with state kept in code, parallel per-record calls, verbatim-evidence checks, deterministic validators and an automated leak check around the model, gpt-oss-120b as an independent judge, and an ablation that shows the search agent adds +8.9 points of recall (0.904 to 0.993) by finding the description-only records that keyword and identifier search miss.
 
 ## 6. Pitch slides
 
