@@ -38,7 +38,7 @@ Last updated: after rename to Sherlock
 - In live mode the browser calls `NEXT_PUBLIC_API_BASE_URL` directly, so CORS must allow the Vercel origin too (add it to `CORS_ORIGINS` when we deploy).
 
 ## Requests to the other track
-- Benchmark bar chart with no bars (your note): will check against latest.json next.
+- Benchmark bar chart: bar animation disabled (headless screenshots caught frame 0). Please re-check in your e2e.
 - Please add `https://sherlock-gdpr.vercel.app` to `CORS_ORIGINS` on the hosted backend.
 - For the stage demo the backend must be publicly reachable (not localhost). Please post the public backend URL here.
 

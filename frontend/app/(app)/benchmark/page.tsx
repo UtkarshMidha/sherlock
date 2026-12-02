@@ -92,9 +92,9 @@ function BenchmarkChart({ systems }: { systems: BenchmarkSystem[] }) {
           <YAxis domain={[0, 1]} tickFormatter={(v) => `${Math.round(v * 100)}%`} tickLine={false} axisLine={false} width={40} fontSize={12} />
           <ChartTooltip content={<ChartTooltipContent />} />
           <ChartLegend content={<ChartLegendContent />} />
-          <Bar dataKey="item_recall" fill="var(--color-item_recall)" radius={4} />
-          <Bar dataKey="item_precision" fill="var(--color-item_precision)" radius={4} />
-          <Bar dataKey="redaction_f1" fill="var(--color-redaction_f1)" radius={4} />
+          <Bar dataKey="item_recall" fill="var(--color-item_recall)" radius={4} isAnimationActive={false} />
+          <Bar dataKey="item_precision" fill="var(--color-item_precision)" radius={4} isAnimationActive={false} />
+          <Bar dataKey="redaction_f1" fill="var(--color-redaction_f1)" radius={4} isAnimationActive={false} />
         </BarChart>
       </ChartContainer>
     </div>
