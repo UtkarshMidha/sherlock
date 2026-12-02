@@ -14,7 +14,7 @@ export function PageHeader({ title, subtitle, data }: { title: string; subtitle:
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="font-display text-5xl leading-tight tracking-tight">{title}</h1>
+        <h1 className="font-display text-4xl leading-tight tracking-tight sm:text-5xl">{title}</h1>
         <p className="mt-1 max-w-2xl text-muted-foreground">{subtitle}</p>
       </div>
       {data &&
@@ -34,7 +34,7 @@ export function PageHeader({ title, subtitle, data }: { title: string; subtitle:
 export function Kpi({ label, value, format, tone, delay = 0 }: { label: string; value: number; format: (n: number) => string; tone?: "good"; delay?: number }) {
   return (
     <div>
-      <p className={tone === "good" ? "font-display text-5xl leading-none text-success" : "font-display text-5xl leading-none"}>
+      <p className={tone === "good" ? "font-display text-4xl leading-none text-success sm:text-5xl" : "font-display text-4xl leading-none sm:text-5xl"}>
         <CountUp value={value} format={format} delay={delay} />
       </p>
       <p className="mt-2 text-sm text-muted-foreground">{label}</p>

@@ -98,7 +98,7 @@ function CompletionBanner({ s, caseId, onReview }: { s: RunStreamState; caseId: 
 
 function RunTimeline({ s }: { s: RunStreamState }) {
   return (
-    <ol className="rounded-2xl border bg-card p-6 shadow-sm">
+    <ol className="rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
       {STEPS.map(({ id }, i) => {
         const st = s.steps[id];
         const Icon = STEP_ICON[id];

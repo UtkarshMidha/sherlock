@@ -45,12 +45,12 @@ export function PackageDocument({ pkg, lang, collapsible = true }: { pkg: Packag
 
   return (
     <article className="space-y-7 text-[13px] leading-relaxed text-foreground">
-      <header className="flex items-start justify-between gap-4 border-b pb-5">
-        <div className="flex items-center gap-3">
+      <header className="flex flex-col-reverse items-start justify-between gap-3 border-b pb-5 sm:flex-row sm:gap-4">
+        <div className="flex min-w-0 items-center gap-3">
           <CompanyLogo size={40} />
           <div>
             <p className="text-base font-semibold">{WORKSPACE.legalName}</p>
-            <p className="text-xs text-muted-foreground">{WORKSPACE.address} · {WORKSPACE.privacyEmail}</p>
+            <p className="text-xs break-words text-muted-foreground">{WORKSPACE.address} · {WORKSPACE.privacyEmail}</p>
           </div>
         </div>
         <p className="shrink-0 text-xs text-muted-foreground">{date}</p>
@@ -116,7 +116,7 @@ export function PackageDocument({ pkg, lang, collapsible = true }: { pkg: Packag
 
 function Item({ h, children }: { h: Heading; children: React.ReactNode }) {
   return (
-    <div className="grid gap-1 px-4 py-3 sm:grid-cols-[230px_1fr] sm:gap-4">
+    <div className="grid gap-1 px-3 py-3 sm:grid-cols-[230px_1fr] sm:gap-4 sm:px-4">
       <dt className="font-medium">
         {h[0]} <span className="block text-[11px] font-normal text-muted-foreground">{h[1]}</span>
       </dt>

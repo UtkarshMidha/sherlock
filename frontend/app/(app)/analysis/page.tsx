@@ -52,9 +52,9 @@ function Insight({ ours, closed }: { ours: BenchmarkSystem; closed: BenchmarkSys
   const lo = ratios[0];
   const hi = ratios[ratios.length - 1];
   return (
-    <section className="rounded-2xl border bg-linear-to-br from-info-soft via-card to-card p-8 shadow-sm">
-      <p className="max-w-3xl font-display text-[34px] leading-tight tracking-tight">Closed-model accuracy at a fraction of the cost, on open weights.</p>
-      <p className="mt-3 max-w-3xl text-muted-foreground">
+    <section className="rounded-2xl border bg-linear-to-br from-info-soft via-card to-card p-5 shadow-sm sm:p-8">
+      <p className="max-w-3xl font-display text-2xl leading-tight tracking-tight sm:text-[34px]">Closed-model accuracy at a fraction of the cost, on open weights.</p>
+      <p className="mt-3 max-w-3xl text-sm text-muted-foreground sm:text-base">
         At finding the right records, Sherlock on {modelName(ours)} is within {gap.toFixed(1)} points of {modelName(best)}, at 1/{Math.round(lo.x)} to 1/{Math.round(hi.x)} of the cost of the closed models.
       </p>
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
@@ -69,7 +69,7 @@ function Insight({ ours, closed }: { ours: BenchmarkSystem; closed: BenchmarkSys
 function Stat({ big, small }: { big: string; small: string }) {
   return (
     <div className="rounded-xl border bg-card/80 px-4 py-3">
-      <p className="font-display text-3xl leading-none">{big}</p>
+      <p className="font-display text-2xl leading-none sm:text-3xl">{big}</p>
       <p className="mt-1.5 text-xs text-muted-foreground">{small}</p>
     </div>
   );
@@ -80,7 +80,7 @@ function ModelTable({ models, ours }: { models: BenchmarkSystem[]; ours: Benchma
   const cols: [string, keyof BenchmarkSystem][] = [["Records found", "item_recall"], ["Right person", "item_precision"], ["Others protected", "redaction_f1"]];
   return (
     <section className="overflow-hidden rounded-2xl border bg-card shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-4 sm:px-6">
         <div>
           <h2 className="text-base font-semibold">Every model on the same pipeline</h2>
           <p className="text-sm text-muted-foreground">Sorted by cost per request.</p>
@@ -92,7 +92,8 @@ function ModelTable({ models, ours }: { models: BenchmarkSystem[]; ours: Benchma
         </div>
       </div>
       <Grow className="overflow-x-auto">
-        <table className="w-full text-sm">
+        {/* phones: the table scrolls sideways inside its card instead of squeezing */}
+        <table className="w-full min-w-[760px] text-sm">
           <thead className="text-left text-xs text-muted-foreground">
             <tr>
               <th className="px-6 py-2.5 font-medium">Model</th>
@@ -154,13 +155,13 @@ function Ladder({ data }: { data: BenchmarkResult }) {
   });
   if (steps.length < 2) return null;
   return (
-    <section className="rounded-2xl border bg-card p-6 shadow-sm">
+    <section className="rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
       <h2 className="text-base font-semibold">What each part adds</h2>
       <p className="text-sm text-muted-foreground">Share of the requester&apos;s records found.</p>
       <Grow axis="y" className="mt-6 grid grid-cols-3 gap-4">
         {steps.map((st, i) => (
           <div key={st.id} className="text-center">
-            <p data-fade className="font-display text-3xl leading-none tabular">{pct(st.v)}</p>
+            <p data-fade className="font-display text-xl leading-none tabular sm:text-3xl">{pct(st.v)}</p>
             <p data-fade className="mt-1 h-4 text-xs font-semibold text-success">{i > 0 && `+${((st.v - steps[i - 1].v) * 100).toFixed(1)} pts`}</p>
             <div className="mt-2 flex h-44 items-end border-b">
               <div data-grow className={cn("w-full rounded-t-lg", st.id === "sherlock" ? "bg-chart-1" : st.id === "keyword_presidio" ? "bg-chart-2" : "bg-chart-mid")} style={{ height: `${st.v * 100}%` }} />
@@ -192,7 +193,7 @@ function Roster() {
     ...(h.models.judge ? [{ role: "Independent reviewer", does: "Checks every draft before a person sees it", model: h.models.judge, icon: ShieldCheck }] : []),
   ];
   return (
-    <section className="rounded-2xl border bg-card p-6 shadow-sm">
+    <section className="rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
       <h2 className="text-base font-semibold">Models in Sherlock</h2>
       <p className="text-sm text-muted-foreground">All open weights, served by {h.provider}.</p>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -213,7 +214,7 @@ function Vision({ v }: { v: VisionBenchmark }) {
   const ours = v.models.find((m) => m.model === VISION_FALLBACK);
   const rows = [...v.models].sort((a, b) => (a.model === VISION_FALLBACK ? -1 : b.model === VISION_FALLBACK ? 1 : b.names_fully_hidden - a.names_fully_hidden));
   return (
-    <section className="rounded-2xl border bg-card p-6 shadow-sm">
+    <section className="rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-base font-semibold">Reading images</h2>

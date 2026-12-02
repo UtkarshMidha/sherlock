@@ -73,8 +73,8 @@ export function FindingsTab({ c }: { c: CaseDetail }) {
         </div>
       )}
       <div className="overflow-x-auto rounded-2xl border bg-card shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
-          <div role="tablist" aria-label="Filter findings" className="flex flex-wrap gap-1">
+        <div className="flex flex-col gap-3 border-b px-3 py-3 sm:px-4 lg:flex-row lg:items-center lg:justify-between">
+          <div role="tablist" aria-label="Filter findings" className="-mx-3 flex gap-1 overflow-x-auto px-3 whitespace-nowrap sm:mx-0 sm:px-0 lg:flex-wrap">
             {FILTERS.map((f) => {
               const active = filter === f.id;
               return (
@@ -95,7 +95,7 @@ export function FindingsTab({ c }: { c: CaseDetail }) {
               );
             })}
           </div>
-          <div className="relative w-60">
+          <div className="relative w-full lg:w-60">
             <Search className="absolute top-2.5 left-2.5 size-4 text-muted-foreground" />
             <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search findings" className="pl-8" aria-label="Search findings" />
           </div>
@@ -104,12 +104,12 @@ export function FindingsTab({ c }: { c: CaseDetail }) {
           <thead className="text-left text-xs text-muted-foreground">
             <tr>
               <th className="px-3 py-2.5 font-medium">Record</th>
-              <th className="px-3 py-2.5 font-medium">Date</th>
-              <th className="px-3 py-2.5 font-medium">Relation</th>
-              <th className="px-3 py-2.5 font-medium">Confidence</th>
-              <th className="px-3 py-2.5 font-medium">Categories</th>
-              <th className="px-3 py-2.5 font-medium">Found by</th>
-              <th className="px-3 py-2.5 text-right font-medium">Redactions</th>
+              <th className="hidden px-3 py-2.5 font-medium md:table-cell">Date</th>
+              <th className="hidden px-3 py-2.5 font-medium sm:table-cell">Relation</th>
+              <th className="hidden px-3 py-2.5 font-medium lg:table-cell">Confidence</th>
+              <th className="hidden px-3 py-2.5 font-medium xl:table-cell">Categories</th>
+              <th className="hidden px-3 py-2.5 font-medium md:table-cell">Found by</th>
+              <th className="hidden px-3 py-2.5 text-right font-medium sm:table-cell">Redactions</th>
               <th className="px-3 py-2.5 text-right font-medium">Include</th>
             </tr>
           </thead>
@@ -125,7 +125,7 @@ export function FindingsTab({ c }: { c: CaseDetail }) {
                 onKeyDown={(e) => e.key === "Enter" && setOpenItem(f.item_id)}
                 className={cn("cursor-pointer border-t outline-none hover:bg-surface focus-visible:bg-surface focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", !f.included && "text-muted-foreground")}
               >
-                <td className="max-w-[280px] px-3 py-2.5">
+                <td className="max-w-[240px] px-3 py-2.5 sm:max-w-[280px]">
                   <div className="flex items-center gap-2">
                     <SourceIcon source={f.source} />
                     <span className="truncate font-medium text-foreground">{f.title}</span>
@@ -135,11 +135,11 @@ export function FindingsTab({ c }: { c: CaseDetail }) {
                   </div>
                   <div className="ml-6 text-xs text-muted-foreground">{itemRef(f.item_id)}</div>
                 </td>
-                <td className="px-3 py-2.5 whitespace-nowrap">{fmtDate(f.timestamp)}</td>
-                <td className="px-3 py-2.5"><RelationBadge relation={f.relation} /></td>
-                <td className="px-3 py-2.5"><ConfidenceBar value={f.confidence} /></td>
-                <td className="px-3 py-2.5"><div className="flex flex-wrap gap-1">{f.categories.slice(0, 2).map((x) => <Chip key={x}>{CATEGORY_LABEL[x]}</Chip>)}{f.categories.length > 2 && <Chip>+{f.categories.length - 2}</Chip>}</div></td>
-                <td className="px-3 py-2.5">
+                <td className="hidden px-3 py-2.5 whitespace-nowrap md:table-cell">{fmtDate(f.timestamp)}</td>
+                <td className="hidden px-3 py-2.5 sm:table-cell"><RelationBadge relation={f.relation} /></td>
+                <td className="hidden px-3 py-2.5 lg:table-cell"><ConfidenceBar value={f.confidence} /></td>
+                <td className="hidden px-3 py-2.5 xl:table-cell"><div className="flex flex-wrap gap-1">{f.categories.slice(0, 2).map((x) => <Chip key={x}>{CATEGORY_LABEL[x]}</Chip>)}{f.categories.length > 2 && <Chip>+{f.categories.length - 2}</Chip>}</div></td>
+                <td className="hidden px-3 py-2.5 md:table-cell">
                   <div className="flex flex-wrap gap-1">
                     {f.found_by.map((b) => (
                       <span key={b} className={cn("inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px]", b === "agent_search" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground")}>
@@ -148,7 +148,7 @@ export function FindingsTab({ c }: { c: CaseDetail }) {
                     ))}
                   </div>
                 </td>
-                <td className="px-3 py-2.5 text-right tabular">{f.redaction_count || "–"}</td>
+                <td className="hidden px-3 py-2.5 text-right tabular sm:table-cell">{f.redaction_count || "–"}</td>
                 <td className="px-3 py-2.5 text-right" onClick={(e) => e.stopPropagation()}>
                   <Switch
                     checked={f.included}

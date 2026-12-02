@@ -51,7 +51,7 @@ export function PackageTab({ c }: { c: CaseDetail }) {
             </div>
           )}
         </div>
-        <div className="rounded-2xl border bg-card p-10 shadow-sm">
+        <div className="rounded-2xl border bg-card p-4 shadow-sm sm:p-10">
           <PackageDocument pkg={pkg} lang={shown} />
         </div>
         <p className="text-xs text-muted-foreground">Draft for review by your privacy team. Not legal advice.</p>

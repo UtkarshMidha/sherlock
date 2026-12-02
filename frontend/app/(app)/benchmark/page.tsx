@@ -41,11 +41,11 @@ function Body({ data }: { data: BenchmarkResult }) {
   return (
     <div className="relative space-y-6">
       {!data.measured && <Watermark />}
-      <section className="rounded-2xl border bg-linear-to-br from-info-soft via-card to-card p-8 shadow-sm">
-        <p className="max-w-3xl font-display text-[34px] leading-tight tracking-tight">
+      <section className="rounded-2xl border bg-linear-to-br from-info-soft via-card to-card p-5 shadow-sm sm:p-8">
+        <p className="max-w-3xl font-display text-2xl leading-tight tracking-tight sm:text-[34px]">
           Sherlock finds {pct(ours.item_recall)} of a requester&apos;s records{ours.wrong_person_items === 0 ? " and never mixes people up." : "."}
         </p>
-        <div className="mt-8 grid grid-cols-2 gap-8 md:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-6 sm:mt-8 sm:gap-8 md:grid-cols-4">
           <Kpi label="Records found" value={ours.item_recall * 100} format={(n) => `${n.toFixed(1)}%`} />
           <Kpi label="Right person" value={ours.item_precision * 100} format={(n) => `${n.toFixed(1)}%`} delay={0.1} />
           <Kpi label="Wrong-person records" value={ours.wrong_person_items} format={(n) => String(Math.round(n))} tone={ours.wrong_person_items === 0 ? "good" : undefined} delay={0.2} />
@@ -54,7 +54,7 @@ function Body({ data }: { data: BenchmarkResult }) {
       </section>
 
       <div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
-        <section className="rounded-2xl border bg-card p-6 shadow-sm">
+        <section className="rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-base font-semibold">Side by side</h2>
             <div className="flex flex-wrap gap-3">{trio.map((s) => <LegendDot key={s.id} className={NAMES[s.id]?.bar ?? "bg-chart-2"}>{NAMES[s.id]?.name ?? s.label}</LegendDot>)}</div>
@@ -65,7 +65,7 @@ function Body({ data }: { data: BenchmarkResult }) {
                 <p className="text-sm"><span className="font-medium">{m.label}</span> <span className="text-muted-foreground">· {m.hint}</span></p>
                 <div className="mt-2.5 space-y-2">
                   {trio.map((s) => (
-                    <div key={s.id} className="grid grid-cols-[130px_1fr_60px] items-center gap-3 text-sm" title={`${NAMES[s.id]?.name ?? s.label}: ${pct(s[m.key])}`}>
+                    <div key={s.id} className="grid grid-cols-[100px_1fr_52px] items-center gap-2 text-sm sm:grid-cols-[130px_1fr_60px] sm:gap-3" title={`${NAMES[s.id]?.name ?? s.label}: ${pct(s[m.key])}`}>
                       <span className={s.id === "sherlock" ? "font-medium" : "text-muted-foreground"}>{NAMES[s.id]?.name ?? s.label}</span>
                       <div className="h-2.5 overflow-hidden rounded-full bg-muted">
                         <div data-grow className={`h-full rounded-full ${NAMES[s.id]?.bar ?? "bg-chart-2"}`} style={{ width: `${s[m.key] * 100}%` }} />
@@ -80,7 +80,7 @@ function Body({ data }: { data: BenchmarkResult }) {
         </section>
 
         {manual && (
-          <section className="flex flex-col rounded-2xl border bg-card p-6 shadow-sm">
+          <section className="flex flex-col rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
             <h2 className="text-base font-semibold">Mistakes that would reach the requester</h2>
             <p className="text-sm text-muted-foreground">Across all {data.dataset.subjects} test requests.</p>
             <div className="mt-5 flex flex-1 flex-col justify-center gap-4">

@@ -43,12 +43,12 @@ export default function InboxPage() {
 
   return (
     <div className="space-y-8">
-      <header className="relative overflow-hidden rounded-2xl border bg-linear-to-br from-info-soft via-card to-background px-8 py-8 shadow-sm">
+      <header className="relative overflow-hidden rounded-2xl border bg-linear-to-br from-info-soft via-card to-background px-5 py-6 shadow-sm sm:px-8 sm:py-8">
         <div className="flex items-center justify-between gap-6">
           <div className="min-w-0">
             <p className="h-5 text-sm text-muted-foreground">{today}</p>
-            <SplitReveal key={greeting} text={`${greeting}, ${WORKSPACE.user.first}`} className="mt-1 font-display text-5xl leading-[1.08] tracking-tight" />
-            <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.5 }} className="mt-3 max-w-xl text-base text-muted-foreground">
+            <SplitReveal key={greeting} text={`${greeting}, ${WORKSPACE.user.first}`} className="mt-1 font-display text-3xl leading-[1.1] tracking-tight sm:text-5xl sm:leading-[1.08]" />
+            <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.5 }} className="mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
               {cases ? <Summary cases={all} /> : " "}
             </motion.p>
           </div>
@@ -64,8 +64,8 @@ export default function InboxPage() {
       </header>
 
       <section className="overflow-hidden rounded-2xl border bg-card shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
-          <div role="tablist" aria-label="Filter requests" className="flex flex-wrap gap-1">
+        <div className="flex flex-col gap-3 border-b px-3 py-3 sm:px-4 md:flex-row md:items-center md:justify-between">
+          <div role="tablist" aria-label="Filter requests" className="-mx-3 flex gap-1 overflow-x-auto px-3 whitespace-nowrap sm:mx-0 sm:px-0 md:flex-wrap">
             {FILTERS.map((f) => {
               const n = all.filter(f.test).length;
               const active = filter === f.id;
@@ -87,7 +87,7 @@ export default function InboxPage() {
               );
             })}
           </div>
-          <div className="relative w-64">
+          <div className="relative w-full md:w-64">
             <Search className="absolute top-2.5 left-2.5 size-4 text-muted-foreground" />
             <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name or email" className="pl-8" aria-label="Search requests" />
           </div>
@@ -96,13 +96,13 @@ export default function InboxPage() {
         <table className="w-full text-sm">
           <thead className="text-left text-xs text-muted-foreground">
             <tr>
-              <th className="px-5 py-2.5 font-medium">Requester</th>
-              <th className="px-4 py-2.5 font-medium">Request</th>
-              <th className="px-4 py-2.5 font-medium">Received</th>
-              <th className="px-4 py-2.5 font-medium">Deadline</th>
-              <th className="px-4 py-2.5 font-medium">Status</th>
-              <th className="px-4 py-2.5 text-right font-medium">Records</th>
-              <th className="w-10" />
+              <th className="px-4 py-2.5 font-medium sm:px-5">Requester</th>
+              <th className="hidden px-4 py-2.5 font-medium md:table-cell">Request</th>
+              <th className="hidden px-4 py-2.5 font-medium lg:table-cell">Received</th>
+              <th className="px-3 py-2.5 font-medium sm:px-4">Deadline</th>
+              <th className="hidden px-4 py-2.5 font-medium sm:table-cell">Status</th>
+              <th className="hidden px-4 py-2.5 text-right font-medium sm:table-cell">Records</th>
+              <th className="hidden w-10 sm:table-cell" />
             </tr>
           </thead>
           <tbody>
@@ -138,24 +138,25 @@ export default function InboxPage() {
                   onKeyDown={(e) => e.key === "Enter" && router.push(`/cases/${c.id}`)}
                   className="group cursor-pointer border-t outline-none hover:bg-surface focus-visible:bg-surface focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
                 >
-                  <td className="px-5 py-3.5">
+                  <td className="px-4 py-3.5 sm:px-5">
                     <div className="flex items-center gap-3">
                       <Avatar name={c.requester_name} />
                       <div className="min-w-0">
                         <div className="truncate font-medium">{c.requester_name}</div>
-                        <div className="flex items-center gap-1 truncate text-xs text-muted-foreground">
-                          {c.requester_email.includes("@") ? <Mail className="size-3" /> : <ScanEye className="size-3" />}
-                          {c.requester_email.includes("@") ? c.requester_email : "Letter by post"}
+                        <div className="flex max-w-[200px] items-center gap-1 text-xs text-muted-foreground sm:max-w-none">
+                          {c.requester_email.includes("@") ? <Mail className="size-3 shrink-0" /> : <ScanEye className="size-3 shrink-0" />}
+                          <span className="truncate">{c.requester_email.includes("@") ? c.requester_email : "Letter by post"}</span>
                         </div>
+                        <div className="mt-1 sm:hidden"><StatusBadge status={c.status} /></div>
                       </div>
                     </div>
                   </td>
-                  <td className="px-4 py-3.5"><div className="flex gap-1">{c.request_types.map((t) => <Chip key={t}>{REQUEST_TYPE_LABEL[t]}</Chip>)}</div></td>
-                  <td className="px-4 py-3.5 text-muted-foreground">{fmtRelative(c.received_at)}</td>
-                  <td className="px-4 py-3.5">{isOpen(c) ? <DeadlinePill daysLeft={c.days_left} /> : <span className="text-xs text-muted-foreground">Done</span>}</td>
-                  <td className="px-4 py-3.5"><StatusBadge status={c.status} /></td>
-                  <td className="px-4 py-3.5 text-right font-mono tabular">{c.stats?.items_included ?? "–"}</td>
-                  <td className="pr-4"><ChevronRight className="size-4 text-muted-foreground opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" /></td>
+                  <td className="hidden px-4 py-3.5 md:table-cell"><div className="flex gap-1">{c.request_types.map((t) => <Chip key={t}>{REQUEST_TYPE_LABEL[t]}</Chip>)}</div></td>
+                  <td className="hidden px-4 py-3.5 text-muted-foreground lg:table-cell">{fmtRelative(c.received_at)}</td>
+                  <td className="px-3 py-3.5 sm:px-4">{isOpen(c) ? <DeadlinePill daysLeft={c.days_left} /> : <span className="text-xs text-muted-foreground">Done</span>}</td>
+                  <td className="hidden px-4 py-3.5 sm:table-cell"><StatusBadge status={c.status} /></td>
+                  <td className="hidden px-4 py-3.5 text-right font-mono tabular sm:table-cell">{c.stats?.items_included ?? "–"}</td>
+                  <td className="hidden pr-4 sm:table-cell"><ChevronRight className="size-4 text-muted-foreground opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" /></td>
                 </motion.tr>
               ))}
             </AnimatePresence>

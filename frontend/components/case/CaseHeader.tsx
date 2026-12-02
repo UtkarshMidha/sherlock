@@ -35,13 +35,13 @@ export function CaseHeader({ c, onVerify }: { c: CaseDetail; onVerify: () => voi
   const letter = isLetter(c);
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:items-start">
-      <div className="flex items-start gap-5">
+      <div className="flex items-start gap-4 sm:gap-5">
         <Avatar name={c.requester_name} size="lg" />
         <div className="min-w-0">
-          <h1 className="font-display text-[44px] leading-[1.05] tracking-tight">{c.requester_name}</h1>
-          <p className="mt-1.5 flex items-center gap-1.5 text-sm text-muted-foreground">
-            {letter ? <ScanEye className="size-4" /> : <Mail className="size-4" />}
-            {letter ? "Letter by post" : c.requester_email}
+          <h1 className="font-display text-3xl leading-[1.1] tracking-tight break-words sm:text-[44px] sm:leading-[1.05]">{c.requester_name}</h1>
+          <p className="mt-1.5 flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
+            {letter ? <ScanEye className="size-4 shrink-0" /> : <Mail className="size-4 shrink-0" />}
+            <span className="truncate">{letter ? "Letter by post" : c.requester_email}</span>
           </p>
           <div className="mt-5">
             {c.identity_verified ? (
@@ -57,7 +57,7 @@ export function CaseHeader({ c, onVerify }: { c: CaseDetail; onVerify: () => voi
         </div>
       </div>
 
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-4 rounded-2xl border bg-card p-5 text-sm shadow-sm">
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-4 rounded-2xl border bg-card p-4 text-sm shadow-sm sm:gap-x-6 sm:p-5">
         <Detail label="Deadline">
           <div className="flex flex-col items-start gap-1"><DeadlinePill daysLeft={c.days_left} /><span className="text-xs text-muted-foreground">Due {fmtDate(c.due_at)}</span></div>
         </Detail>
@@ -172,7 +172,7 @@ export function NextStepDock({ c, tab, setTab, onVerify }: { c: CaseDetail; tab:
 
   if (typeof document === "undefined") return null;
   return createPortal(
-    <div className="no-print pointer-events-none fixed inset-x-0 bottom-6 z-40 flex justify-center pl-(--sidebar-w)">
+    <div className="no-print pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-3 sm:bottom-6 lg:pl-(--sidebar-w)">
       <AnimatePresence mode="wait">
         {step && (
           <motion.div
@@ -181,9 +181,10 @@ export function NextStepDock({ c, tab, setTab, onVerify }: { c: CaseDetail; tab:
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 380, damping: 30 }}
-            className="pointer-events-auto flex items-center gap-4 rounded-full border bg-card/95 py-2 pr-2 pl-6 text-sm shadow-dock backdrop-blur"
+            className="pointer-events-auto flex max-w-full items-center gap-4 rounded-full border bg-card/95 p-2 text-sm shadow-dock backdrop-blur sm:pl-6"
           >
-            <span className="text-foreground">{step.text}</span>
+            {/* phones: the action only; the status is already in the header */}
+            <span className="hidden text-foreground sm:block">{step.text}</span>
             {step.actions && <div className="flex items-center gap-1.5">{step.actions}</div>}
           </motion.div>
         )}

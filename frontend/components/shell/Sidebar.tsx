@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
-import { BarChart3, Inbox, Settings, Sparkles, Telescope } from "lucide-react";
+import { LayoutGroup, motion } from "framer-motion";
+import { BarChart3, Inbox, Menu, Settings, Sparkles, Telescope } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCases } from "@/lib/hooks/queries";
 import { WORKSPACE } from "@/lib/config";
 import { SherlockMark } from "@/components/brand/SherlockMark";
 import { CompanyLogo } from "@/components/brand/CompanyLogo";
 import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { DemoPanel } from "./DemoPanel";
 
 const NAV = [
@@ -20,13 +21,48 @@ const NAV = [
 
 const isOpen = (s: string) => !["approved", "sent"].includes(s);
 
+/** Desktop: fixed rail on the left (lg and up). */
 export function Sidebar() {
+  return (
+    <aside className="no-print sticky top-0 hidden h-screen w-(--sidebar-w) shrink-0 flex-col border-r bg-sidebar lg:flex">
+      <LayoutGroup id="rail">
+        <SidebarContent />
+      </LayoutGroup>
+    </aside>
+  );
+}
+
+/** Phones and tablets: top bar with a menu that slides in the same sidebar. */
+export function MobileNav() {
+  const pathname = usePathname();
+  return (
+    <div className="no-print sticky top-0 z-30 flex items-center justify-between border-b bg-background/90 px-4 py-2.5 backdrop-blur lg:hidden">
+      <Link href="/" className="flex items-center gap-2">
+        <SherlockMark size={30} title="" />
+        <span className="text-lg font-semibold tracking-tight">Sherlock</span>
+      </Link>
+      {/* keyed on the path: the menu closes itself after navigating */}
+      <Sheet key={pathname}>
+        <SheetTrigger asChild>
+          <Button variant="ghost" size="icon" aria-label="Open menu"><Menu className="size-5" /></Button>
+        </SheetTrigger>
+        <SheetContent side="left" aria-describedby={undefined} className="w-[288px] gap-0 bg-sidebar p-0">
+          <SheetTitle className="sr-only">Menu</SheetTitle>
+          <LayoutGroup id="sheet">
+            <SidebarContent />
+          </LayoutGroup>
+        </SheetContent>
+      </Sheet>
+    </div>
+  );
+}
+
+function SidebarContent() {
   const pathname = usePathname();
   const { data: cases } = useCases();
   const open = cases?.filter((c) => isOpen(c.status)).length;
-
   return (
-    <aside className="no-print sticky top-0 flex h-screen w-(--sidebar-w) shrink-0 flex-col border-r bg-sidebar">
+    <div className="flex h-full flex-col overflow-y-auto">
       <div className="px-5 pt-6 pb-7">
         <Link href="/" className="flex items-center gap-2.5 rounded-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
           <SherlockMark size={38} title="" />
@@ -63,7 +99,7 @@ export function Sidebar() {
         <DemoPanel />
         <OrgCard used={cases?.filter((c) => new Date(c.received_at).getMonth() === new Date().getMonth()).length} />
       </div>
-    </aside>
+    </div>
   );
 }
 

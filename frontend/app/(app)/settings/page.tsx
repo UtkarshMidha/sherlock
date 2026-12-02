@@ -42,7 +42,7 @@ export default function SettingsPage() {
   return (
     <div className="max-w-5xl space-y-8">
       <div>
-        <h1 className="font-display text-5xl leading-tight tracking-tight">Settings</h1>
+        <h1 className="font-display text-4xl leading-tight tracking-tight sm:text-5xl">Settings</h1>
         <p className="mt-1 text-muted-foreground">How Sherlock prepares responses for {WORKSPACE.company}.</p>
       </div>
 
@@ -96,7 +96,7 @@ export default function SettingsPage() {
 
 function Section({ icon: Icon, title, subtitle, children }: { icon: typeof Users; title: string; subtitle: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border bg-card p-7 shadow-sm">
+    <section className="rounded-2xl border bg-card p-4 shadow-sm sm:p-7">
       <div className="mb-5 flex items-start gap-3">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-info-soft text-primary"><Icon className="size-5" /></span>
         <div>
@@ -128,9 +128,9 @@ function Threshold({ value, onCommit }: { value: number; onCommit: (v: number) =
   return (
     <div className="grid gap-6 md:grid-cols-[1fr_260px] md:items-center">
       <div>
-        <div className="flex items-baseline justify-between">
+        <div className="flex items-baseline justify-between gap-3">
           <label htmlFor="threshold" className="text-sm font-medium">Ask me when Sherlock is less than</label>
-          <span className="font-display text-4xl leading-none tabular">{Math.round(v * 100)}%</span>
+          <span className="font-display text-3xl leading-none tabular sm:text-4xl">{Math.round(v * 100)}%</span>
         </div>
         <input id="threshold" type="range" min={0.5} max={0.95} step={0.05} value={v}
           onChange={(e) => setV(Number(e.target.value))} onPointerUp={commit} onKeyUp={commit}
@@ -176,7 +176,7 @@ function Models() {
       </div>
       <dl className="divide-y rounded-xl border">
         {facts.map(([k, v, help]) => (
-          <div key={k} className="grid grid-cols-[160px_1fr_auto] items-center gap-3 px-4 py-3 text-sm">
+          <div key={k} className="grid grid-cols-[96px_1fr_auto] items-center gap-3 px-3 py-3 text-sm sm:grid-cols-[160px_1fr_auto] sm:px-4">
             <dt className="text-muted-foreground">{k}</dt>
             <dd className="font-medium">{v}</dd>
             <Help text={help} />

@@ -38,8 +38,9 @@ export function CaseProgress({ c }: { c: CaseDetail }) {
             >
               {done ? <Check className="size-3.5" /> : i + 1}
             </span>
-            <span className={cn("text-sm", active ? "font-semibold text-foreground" : done ? "text-foreground" : "text-muted-foreground")}>{s.label}</span>
-            {i < STAGES.length - 1 && <span aria-hidden className={cn("mx-1 h-px w-6 sm:w-10", done ? "bg-primary/50" : "bg-border")} />}
+            {/* phones: only the current stage is named */}
+            <span className={cn("text-sm", active ? "font-semibold text-foreground" : done ? "hidden text-foreground sm:inline" : "hidden text-muted-foreground sm:inline")}>{s.label}</span>
+            {i < STAGES.length - 1 && <span aria-hidden className={cn("mx-1 h-px w-4 sm:w-10", done ? "bg-primary/50" : "bg-border")} />}
           </li>
         );
       })}

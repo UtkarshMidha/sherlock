@@ -87,7 +87,7 @@ function CaseView() {
       </Link>
       <CaseHeader c={c} onVerify={() => setVerifyOpen(true)} />
       <CaseProgress c={c} />
-      <div role="tablist" aria-label="Request sections" className="flex gap-1 border-b">
+      <div role="tablist" aria-label="Request sections" className="-mx-4 flex gap-1 overflow-x-auto border-b px-4 whitespace-nowrap sm:mx-0 sm:px-0">
         {TABS.map((t) => (
           <button
             key={t}
