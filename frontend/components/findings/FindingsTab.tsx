@@ -15,13 +15,14 @@ import { Chip, RelationBadge, SourceIcon } from "@/components/shell/badges";
 import { ItemDrawer } from "./ItemDrawer";
 import { cn } from "@/lib/utils";
 
-type Filter = "all" | "included" | "review" | "excluded" | "other";
+type Filter = "all" | "included" | "review" | "excluded" | "other" | "images";
 const FILTERS: { id: Filter; label: string; test: (f: Finding) => boolean }[] = [
   { id: "all", label: "All", test: () => true },
   { id: "included", label: "Included", test: (f) => f.included },
   { id: "review", label: "Needs review", test: (f) => f.included && f.needs_review },
   { id: "excluded", label: "Excluded", test: (f) => !f.included },
   { id: "other", label: "Different person", test: (f) => f.relation === "other_person" },
+  { id: "images", label: "Images", test: (f) => !!f.has_image },
 ];
 
 const FOUND_BY_LABEL = { identifier: "Identifier", thread: "Thread", agent_search: "Agent" } as const;

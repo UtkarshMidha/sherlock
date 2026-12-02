@@ -5,7 +5,7 @@
 **Links**
 - Live product: https://sherlock-gdpr.vercel.app (backend API: https://sherlock-ynnh.onrender.com)
 - Replay fallback (works with the backend off): https://sherlock-gdpr.vercel.app/settings → Data source → Replay
-- Pitch slides: TODO
+- Pitch slides: https://claude.ai/artifact/1Hka4LWRoZvENiZshc4yuK (share it publicly from the deck's Share menu, then test in incognito)
 - Repo: https://github.com/NishankKS/NishankKS-Auskunft
 - Eval table: `docs/eval/results.md`
 
@@ -82,4 +82,4 @@ NVIDIA Nemotron 3.5 Lightning is the agent brain of Sherlock. It:
 
 ## 6. Pitch slides
 
-TODO: public link, tested in an incognito window. Covers all six criteria in 5 minutes including the live demo (PRD §19.3).
+https://claude.ai/artifact/1Hka4LWRoZvENiZshc4yuK — 12 slides: problem (2–3), live demo (4), how it works (5), models and Token Factory (6), measured advantage (7–8), responsible design (9), business (10), why open weights (11), close (12). Speaker notes follow PRD §19.3. Bracketed placeholders (team names, DPO quote and figures, the ask) must be filled before presenting. TODO: share publicly and test in incognito.

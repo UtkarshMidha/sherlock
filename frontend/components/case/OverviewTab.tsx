@@ -1,7 +1,7 @@
 "use client";
 
-import { AlertTriangle, ScanEye, Sparkles } from "lucide-react";
-import { assetUrl } from "@/lib/api";
+import { AlertTriangle, CircleCheck, CircleMinus, ScanEye, Sparkles } from "lucide-react";
+import { ImageViewer } from "@/components/findings/ImageViewer";
 import type { CaseDetail, Confusable, Identifier, RequestProfile, SubjectProfile } from "@/lib/types";
 import { fmtDateTime, REQUEST_TYPE_LABEL } from "@/lib/format";
 import { Card } from "@/components/ui/card";
@@ -12,9 +12,9 @@ export function OverviewTab({ c }: { c: CaseDetail }) {
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="space-y-6">
         {c.source_image_url && (
-          <Section title="Scanned letter" aside={<span className="inline-flex items-center gap-1 text-[11px] text-primary"><ScanEye className="size-3" /> Read by Nemotron 3.5 Super VL</span>}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- dynamic backend image */}
-            <img src={assetUrl(c.source_image_url)} alt="Scanned letter received by post" className="mx-auto max-w-full rounded-lg border" />
+          <Section title="Scanned letter">
+            <ImageViewer original={c.source_image_url} title="Scanned letter received by post" />
+            {c.request_profile && <ScanFields p={c.request_profile} />}
           </Section>
         )}
         <RequestEmailCard c={c} />
@@ -41,6 +41,30 @@ function Section({ title, aside, children }: { title: string; aside?: React.Reac
       </div>
       <div className="px-5 py-4">{children}</div>
     </Card>
+  );
+}
+
+/** Which request fields were read off the scanned letter (shown next to the image). */
+function ScanFields({ p }: { p: RequestProfile }) {
+  const fields: [string, string | null][] = [
+    ["Requester", p.requester_name],
+    ["Customer no.", p.customer_ids.join(", ") || null],
+    ["Address", p.postal_address],
+    ["Request", p.request_types.map((t) => REQUEST_TYPE_LABEL[t]).join(", ")],
+  ];
+  return (
+    <div className="mt-4 rounded-lg border bg-surface p-3">
+      <p className="mb-2 flex items-center gap-1.5 text-xs font-medium text-muted-foreground"><ScanEye className="size-3.5 text-primary" /> Found on the scan</p>
+      <ul className="space-y-1 text-sm">
+        {fields.map(([k, v]) => (
+          <li key={k} className="flex items-start gap-2">
+            {v ? <CircleCheck className="mt-0.5 size-4 shrink-0 text-success" aria-label="found" /> : <CircleMinus className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-label="not found" />}
+            <span className="w-28 shrink-0 text-muted-foreground">{k}</span>
+            <span className={v ? "" : "text-muted-foreground"}>{v ?? "not on the letter"}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

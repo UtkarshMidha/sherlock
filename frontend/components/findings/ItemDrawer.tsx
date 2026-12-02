@@ -1,10 +1,9 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
-import { BadgeCheck, CircleAlert, MinusCircle, PlusCircle, ScanEye } from "lucide-react";
+import { BadgeCheck, CircleAlert, MinusCircle, PlusCircle } from "lucide-react";
 import { toast } from "sonner";
-import { api, assetUrl } from "@/lib/api";
+import { api } from "@/lib/api";
 import { qk } from "@/lib/hooks/queries";
 import type { ItemDetail, Span } from "@/lib/types";
 import { CATEGORY_LABEL, fmtDateTime, SOURCE_LABEL } from "@/lib/format";
@@ -14,30 +13,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Chip, RelationBadge, SourceIcon } from "@/components/shell/badges";
 import { RedactedText, RedactionLegend } from "./RedactedText";
 import { usePatchFinding } from "./FindingsTab";
-import { cn } from "@/lib/utils";
+import { ImageViewer } from "./ImageViewer";
 
 function ItemImage({ item }: { item: ItemDetail }) {
-  const [sent, setSent] = useState(true);
-  const src = assetUrl(sent ? item.redacted_image_url ?? item.image_url : item.image_url);
-  return (
-    <figure className="space-y-2">
-      <div className="flex items-center justify-between">
-        <figcaption className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <ScanEye className="size-3.5 text-primary" /> Read by Nemotron 3.5 Super VL
-        </figcaption>
-        <div role="group" aria-label="Image version" className="inline-flex rounded-lg border p-0.5 text-xs">
-          {[false, true].map((v) => (
-            <button key={String(v)} onClick={() => setSent(v)} aria-pressed={sent === v}
-              className={cn("rounded-md px-2 py-1 font-medium focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none", sent === v ? "bg-primary text-primary-foreground" : "text-muted-foreground")}>
-              {v ? "As sent to requester" : "Original"}
-            </button>
-          ))}
-        </div>
-      </div>
-      {/* eslint-disable-next-line @next/next/no-img-element -- dynamic backend image, not a static asset */}
-      <img src={src} alt={sent ? "Image as sent to the requester, third parties blacked out" : "Original image"} className="max-w-full rounded-lg border" />
-    </figure>
-  );
+  const blackedOut = item.spans.filter((s) => s.action === "redact" && s.kind !== "employee").length;
+  // key: reset the view mode when another record opens in the drawer
+  return <ImageViewer key={item.item_id} original={item.image_url!} redacted={item.redacted_image_url} blackedOut={blackedOut} title={item.title} />;
 }
 
 export function ItemDrawer({ caseId, itemId, onClose }: { caseId: string; itemId: string | null; onClose: () => void }) {
