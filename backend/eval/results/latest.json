@@ -9,8 +9,8 @@
  },
  "systems": [
   {
-   "id": "auskunft",
-   "label": "Auskunft (Nemotron 3.5 Lightning)",
+   "id": "sherlock",
+   "label": "Sherlock (Nemotron 3.5 Lightning)",
    "model": "nvidia/Nemotron-3_5-Lightning",
    "provider": "Nebius Token Factory",
    "item_recall": 1.0,
@@ -27,8 +27,8 @@
    "notes": null
   },
   {
-   "id": "auskunft_no_agent",
-   "label": "Auskunft without search agent",
+   "id": "sherlock_no_agent",
+   "label": "Sherlock without search agent",
    "model": "nvidia/Nemotron-3_5-Lightning",
    "provider": "Nebius Token Factory",
    "item_recall": 0.9098,

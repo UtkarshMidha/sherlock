@@ -1,4 +1,4 @@
-# Auskunft: PRD and Build Plan
+# Sherlock: PRD and Build Plan
 
 **GDPR access-request (DSAR) autopilot on open-weight models**
 Accel AI Innovate Berlin · Wed 2 Dec 2026 · Team of 2 (Track A and Track B) · PRD v1.0
@@ -21,10 +21,10 @@ Accel AI Innovate Berlin · Wed 2 Dec 2026 · Team of 2 (Track A and Track B) ·
 
 | # | Who | Step |
 |---|---|---|
-| 1 | A | Create the private GitHub repo `auskunft` and add your teammate. Commit `CLAUDE.md` at the root and `docs/PRD.md`, push `main`, then create the branches `track-a` and `track-b` from it. |
+| 1 | A | Create the private GitHub repo `sherlock` and add your teammate. Commit `CLAUDE.md` at the root and `docs/PRD.md`, push `main`, then create the branches `track-a` and `track-b` from it. |
 | 2 | A | In Nebius Token Factory: create an API key, **enable Zero Data Retention** (an organisation setting) and take a screenshot of it. In the catalogue, note the exact model IDs and listed regions for Nemotron 3.5 Lightning, gpt-oss-120b and Qwen3-Embedding-8B. Ask whether a dedicated endpoint in eu-north1 is possible today. |
 | 3 | A+B | Each person gets their **own** database: create a Supabase project in **EU (Frankfurt)**, copy the **Session pooler** connection string (it works over IPv4) and run `create extension if not exists vector;`. Alternative: `docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=postgres pgvector/pgvector:pg16`. Never point two people's backends at one database. |
-| 4 | B | In Stripe test mode, create the product "Auskunft" and 3 Payment Links: Starter, Business and DPO Partner. |
+| 4 | B | In Stripe test mode, create the product "Sherlock" and 3 Payment Links: Starter, Business and DPO Partner. |
 | 5 | B | Set up n8n: an n8n Cloud account (sponsor credits) or a local `npx n8n`. If you use n8n Cloud, install `cloudflared`. |
 | 6 | A+B | Install git, uv (Python), Node 20+ and Claude Code. Optional: an OpenAI key, used only for the eval baseline. |
 | 7 | A+B | Share secrets only through a private channel. Never put them in git. |
@@ -33,7 +33,7 @@ Accel AI Innovate Berlin · Wed 2 Dec 2026 · Team of 2 (Track A and Track B) ·
 
 ## 1. Product summary
 
-**One-liner:** a GDPR access request arrives. Auskunft finds every record about the requester across the company's systems, blacks out everyone else's personal data, and drafts the complete Art. 15 response for a human to approve. Targets (to be measured): about a minute, and about one cent of model cost.
+**One-liner:** a GDPR access request arrives. Sherlock finds every record about the requester across the company's systems, blacks out everyone else's personal data, and drafts the complete Art. 15 response for a human to approve. Targets (to be measured): about a minute, and about one cent of model cost.
 
 | | |
 |---|---|
@@ -97,7 +97,7 @@ The tempting shortcut, pasting mailboxes into a consumer chatbot, creates a new 
 
 ### 2.4 Competition and differentiation (not re-verified; check before naming on stage)
 
-US-centric privacy-ops suites (for example OneTrust, Transcend and DataGrail) focus on workflow, ticketing and connectors. The Auskunft wedge is the hard part in the middle: **item-level triage and third-party redaction in German business data**. It runs on an open-weight model that can sit on a dedicated EU endpoint, is priced for SMEs and is sold through DPO firms.
+US-centric privacy-ops suites (for example OneTrust, Transcend and DataGrail) focus on workflow, ticketing and connectors. The Sherlock wedge is the hard part in the middle: **item-level triage and third-party redaction in German business data**. It runs on an open-weight model that can sit on a dedicated EU endpoint, is priced for SMEs and is sold through DPO firms.
 
 ### 2.5 Personas
 
@@ -159,18 +159,18 @@ US-centric privacy-ops suites (for example OneTrust, Transcend and DataGrail) fo
 |---|---|---|
 | J1 Intake | An access request arrives | n8n webhook (or "Simulate incoming request") → `POST /api/intake/email` → the case appears in the Inbox with a deadline countdown and an identity hint |
 | J2 Verify | The DPO confirms identity | Overview tab → "Verify identity". The hint reads: "Sender address matches customer account C-10482" |
-| J3 Run | The agent works live | Run tab → "Run Auskunft" → 7-step live trace with tool calls, counters and cost |
+| J3 Run | The agent works live | Run tab → "Run Sherlock" → 7-step live trace with tool calls, counters and cost |
 | J4 Review | The DPO checks findings | Findings tab → filters → item drawer with the requester's data highlighted and third-party data blacked out. The DPO can include or exclude items, toggle spans and confirm items marked for review |
 | J5 Package | Approve and export | Package tab → letter, Art. 15 sections and data copy; QA checklist all green → Approve → PDF or JSON; the n8n "send" webhook fires |
-| J6 Prove | Benchmark | Benchmark page: Auskunft against the baselines |
+| J6 Prove | Benchmark | Benchmark page: Sherlock against the baselines |
 | J7 Buy | Pricing | Pricing page → Stripe Payment Link (test mode) |
 
 ### 4.2 Demo storyline: "The two Anna Schmidts"
 
 The demo company has **two customers named Anna Schmidt**, one in Hamburg-Altona and one in München. It also has an *Anna Schmitt* (Köln) and an *Andreas Schmidt* (Hamburg). The Hamburg Anna sends an access request.
 
-- **The other Anna.** A keyword search for "Anna Schmidt" also returns the München Anna's emails and orders, and sending them would be a data breach. Auskunft excludes her and shows why.
-- **The note with no name.** An internal chat says the "Blender-Dame aus Altona" (blender lady from Altona) has written for the third time. It contains no name and no email, so keyword search can't find it. Auskunft's search agent finds it, and the law requires disclosing it, because opinions about a person are personal data.
+- **The other Anna.** A keyword search for "Anna Schmidt" also returns the München Anna's emails and orders, and sending them would be a data breach. Sherlock excludes her and shows why.
+- **The note with no name.** An internal chat says the "Blender-Dame aus Altona" (blender lady from Altona) has written for the third time. It contains no name and no email, so keyword search can't find it. Sherlock's search agent finds it, and the law requires disclosing it, because opinions about a person are personal data.
 - **Third parties.** The neighbour who accepted a parcel, the husband named in a call note and 19 other customers in a refund list are all blacked out (Art. 15(4)).
 - **The finish.** QA shows 0 leaks, all Art. 15 sections present and the deadline met. A human approves and exports the PDF.
 
@@ -664,7 +664,7 @@ export type StepId = "intake" | "resolve" | "search" | "classify" | "redact" | "
 export type FoundBy = "identifier" | "thread" | "agent_search";
 export type QACheckId = "leak_check" | "completeness" | "deadline" | "review_resolved" | "judge";
 export type QAStatus = "pass" | "warn" | "fail" | "skipped";
-export type BenchmarkSystemId = "auskunft" | "auskunft_no_agent" | "keyword_presidio" | "closed_model" | "open_large";
+export type BenchmarkSystemId = "sherlock" | "sherlock_no_agent" | "keyword_presidio" | "closed_model" | "open_large";
 
 export interface Health {
   status: "ok";
@@ -1085,8 +1085,8 @@ data: {"seq":17,"ts":"2026-12-02T13:05:11.120Z","run_id":"run_8f2a1c3e","type":"
   "measured": false,
   "dataset": {"subjects": 12, "items": 650, "gold_items": 210, "gold_third_party_spans": 380},
   "systems": [
-    {"id": "auskunft", "label": "Auskunft (Nemotron 3.5 Lightning)", "model": "nvidia/Nemotron-3_5-Lightning", "provider": "Nebius Token Factory", "item_recall": 0.97, "item_precision": 0.96, "item_f1": 0.965, "wrong_person_items": 0, "redaction_recall": 0.96, "redaction_precision": 0.93, "redaction_f1": 0.945, "leaks": 0, "over_redactions": 2, "latency_p50_s": 58.0, "cost_per_request_usd": 0.008, "notes": null},
-    {"id": "auskunft_no_agent", "label": "Without search agent", "model": "nvidia/Nemotron-3_5-Lightning", "provider": "Nebius Token Factory", "item_recall": 0.88, "item_precision": 0.97, "item_f1": 0.923, "wrong_person_items": 0, "redaction_recall": 0.96, "redaction_precision": 0.93, "redaction_f1": 0.945, "leaks": 0, "over_redactions": 2, "latency_p50_s": 41.0, "cost_per_request_usd": 0.006, "notes": "Ablation"},
+    {"id": "sherlock", "label": "Sherlock (Nemotron 3.5 Lightning)", "model": "nvidia/Nemotron-3_5-Lightning", "provider": "Nebius Token Factory", "item_recall": 0.97, "item_precision": 0.96, "item_f1": 0.965, "wrong_person_items": 0, "redaction_recall": 0.96, "redaction_precision": 0.93, "redaction_f1": 0.945, "leaks": 0, "over_redactions": 2, "latency_p50_s": 58.0, "cost_per_request_usd": 0.008, "notes": null},
+    {"id": "sherlock_no_agent", "label": "Without search agent", "model": "nvidia/Nemotron-3_5-Lightning", "provider": "Nebius Token Factory", "item_recall": 0.88, "item_precision": 0.97, "item_f1": 0.923, "wrong_person_items": 0, "redaction_recall": 0.96, "redaction_precision": 0.93, "redaction_f1": 0.945, "leaks": 0, "over_redactions": 2, "latency_p50_s": 41.0, "cost_per_request_usd": 0.006, "notes": "Ablation"},
     {"id": "keyword_presidio", "label": "Keyword search + Presidio", "model": null, "provider": null, "item_recall": 0.71, "item_precision": 0.78, "item_f1": 0.744, "wrong_person_items": 23, "redaction_recall": 0.62, "redaction_precision": 0.55, "redaction_f1": 0.583, "leaks": 141, "over_redactions": 37, "latency_p50_s": 1.2, "cost_per_request_usd": 0.0, "notes": "What a DPO does by hand"}
   ]
 }
@@ -1155,7 +1155,7 @@ Minimal, modern and calm. External UI elements will be dropped in later, so **ke
 
 - **Route groups**: `app/(app)/layout.tsx` wraps every page in the shell. `app/print/[id]/page.tsx` sits **outside** the group, with no shell.
 - **Sidebar**:
-  - a text wordmark, "Auskunft";
+  - a text wordmark, "Sherlock";
   - navigation: Requests (`Inbox` icon), Benchmark (`Gauge`), Pricing (`CreditCard`), Settings (`Settings`);
   - footer: "Kesselberg Home GmbH · demo data".
 - **Topbar**: page title on the left and the **TrustStrip** on the right. The TrustStrip shows:
@@ -1180,7 +1180,7 @@ Minimal, modern and calm. External UI elements will be dropped in later, so **ke
 - **Empty state**: a short sentence plus the simulate button.
 
 **S2 Case (`/cases/[id]?tab=overview|run|findings|package|audit`)**
-- **CaseHeader**: name, email, type badges and an **IdentityBadge** (Verified, or a "Verify identity" button that opens a dialog showing `identity_hint`, then `POST /verify` with method `sender_email_matches_account`). Also the DeadlinePill, the StatusBadge and a context-dependent primary button: "Run Auskunft", "Re-run", "Review findings" or "Approve".
+- **CaseHeader**: name, email, type badges and an **IdentityBadge** (Verified, or a "Verify identity" button that opens a dialog showing `identity_hint`, then `POST /verify` with method `sender_email_matches_account`). Also the DeadlinePill, the StatusBadge and a context-dependent primary button: "Run Sherlock", "Re-run", "Review findings" or "Approve".
 - **Tabs**: Overview · Run · Findings (count) · Package · Audit.
 - **Overview**:
   - Left: **RequestEmailCard** showing from, to, date, subject and body.
@@ -1214,7 +1214,7 @@ Minimal, modern and calm. External UI elements will be dropped in later, so **ke
 - **Audit**: a vertical timeline showing actor icon, action, detail, and model, tokens and cost in small mono text, with a filter by actor.
 
 **S3 Benchmark (`/benchmark`)**
-- KPI tiles for Auskunft: Item recall · Different-person records · Third-party leaks · Redaction F1 · Cost per request · Median time.
+- KPI tiles for Sherlock: Item recall · Different-person records · Third-party leaks · Redaction F1 · Cost per request · Median time.
 - A grouped bar chart of systems × (recall, precision, redaction F1), and a full metrics table.
 - A methodology accordion: dataset size and the definitions from §13.2.
 - A "Measured" badge, or an "Illustrative data" watermark when `measured = false`.
@@ -1260,8 +1260,8 @@ Track A computes the results; Track B displays them.
 
 | id | What it is | Why it's there |
 |---|---|---|
-| `auskunft` | The full pipeline on Nemotron 3.5 Lightning | Our product |
-| `auskunft_no_agent` | The same pipeline without the search agent (sweep and threads only) | Shows what the agent adds |
+| `sherlock` | The full pipeline on Nemotron 3.5 Lightning | Our product |
+| `sherlock_no_agent` | The same pipeline without the search agent (sweep and threads only) | Shows what the agent adds |
 | `keyword_presidio` | Includes items containing the requester's full name or email; redacts with Presidio (de/en), excluding the requester's own strings | What a DPO does by hand today |
 | `closed_model` | The same pipeline with the agent role on `BASELINE_MODEL` (closed, US); synthetic data only | Cost, latency and quality comparison |
 | `open_large` (COULD) | The same pipeline with the agent role on gpt-oss-120b | Small vs large open model |
@@ -1286,7 +1286,7 @@ Compute these per subject, then aggregate.
 ### 13.3 CLI and outputs
 
 ```
-uv run python -m eval.run_eval --systems auskunft,auskunft_no_agent,keyword_presidio[,closed_model,open_large] --subjects all --concurrency 3
+uv run python -m eval.run_eval --systems sherlock,sherlock_no_agent,keyword_presidio[,closed_model,open_large] --subjects all --concurrency 3
 ```
 
 - Writes `eval/results/latest.json` (a `BenchmarkResult` with `measured: true`), `eval/results/latest.md` (a table for slides) and `eval/results/runs/<system>/<subject>.json` (raw predictions).
@@ -1303,7 +1303,7 @@ Put only measured numbers on stage: recall, different-person records, leaks, red
 ### 14.1 Layout
 
 ```
-auskunft/
+sherlock/
 ├── CLAUDE.md                         # shared rules (humans edit)
 ├── README.md                         # written in the integration step
 ├── .gitignore                        # .env*, .venv, node_modules, .next, .cache, __pycache__
@@ -1679,7 +1679,7 @@ The GDPR articles and CJEU rulings in §2.1, and your **measured** benchmark num
 |---|---|
 | 0:00–0:30 | **Hook.** Show the email: "Auskunftsersuchen nach Art. 15 DSGVO. This email starts a legal clock at every company in Europe: one month to find every byte about this person in every system, and black out everyone else." |
 | 0:30–1:00 | **Problem.** Two ways to fail: miss data (fines, damages) or send someone else's data (a breach). Today it's manual, and the shortcut is pasting mailboxes into a chatbot. |
-| 1:00–3:15 | **Live demo.** n8n delivers the email → the Inbox shows "31 days left" → verify identity → **Run Auskunft**. Narrate: "Two customers are named Anna Schmidt. The other one is excluded, and here is why." The agent's tool calls stream in. "This internal note has no name in it, only 'the blender lady from Altona'. Keyword search can't find it; the law says she gets to see it." Open the refund list: 19 other customers blacked out. Package: all QA checks green, **0 leaks** → Approve → PDF. |
+| 1:00–3:15 | **Live demo.** n8n delivers the email → the Inbox shows "31 days left" → verify identity → **Run Sherlock**. Narrate: "Two customers are named Anna Schmidt. The other one is excluded, and here is why." The agent's tool calls stream in. "This internal note has no name in it, only 'the blender lady from Altona'. Keyword search can't find it; the law says she gets to see it." Open the refund list: 19 other customers blacked out. Package: all QA checks green, **0 leaks** → Approve → PDF. |
 | 3:15–3:45 | **Benchmark.** Measured table vs keyword + Presidio, without the agent, and against a closed model: recall, different-person records, leaks, $ per request, seconds. |
 | 3:45–4:20 | **Business.** Buyer: SME DPOs and external DPO firms (the channel). Pricing hypothesis. Wedge → privacy-ops platform on the same engine: erasure, RoPA, DPIA, breach triage. |
 | 4:20–4:45 | **Why an open model.** Cents per request; Nemotron does every tool call; open weights mean a dedicated EU endpoint or on-prem; a distillable, fine-tunable successor. |
@@ -1698,7 +1698,7 @@ The GDPR articles and CJEU rulings in §2.1, and your **measured** benchmark num
 
 ### 19.5 Nemotron write-up (fill in the measured values)
 
-> **What Nemotron does.** NVIDIA Nemotron 3.5 Lightning is the agent brain of Auskunft. It:
+> **What Nemotron does.** NVIDIA Nemotron 3.5 Lightning is the agent brain of Sherlock. It:
 > 1. extracts the request;
 > 2. adjudicates identity between same-name customers;
 > 3. runs a bounded, tool-using search (`search_items`, `get_item`) for indirect references the identifier sweep misses;
@@ -1772,7 +1772,7 @@ The GDPR articles and CJEU rulings in §2.1, and your **measured** benchmark num
 
 **A.1 Track A (paste into the Track A Claude Code session, from the repo root)**
 ```
-You are the Claude Code session for TRACK A ("Engine") of Auskunft, a hackathon project built today by
+You are the Claude Code session for TRACK A ("Engine") of Sherlock, a hackathon project built today by
 two people working in parallel. Another Claude Code session is building TRACK B (frontend) in the same repo.
 
 1. Read CLAUDE.md, then docs/PRD.md in full. Your plan is PRD §15. The API contract you must implement
@@ -1794,7 +1794,7 @@ Secrets are in backend/.env (never commit it). Start now with A0.
 
 **A.2 Track B (paste into the Track B Claude Code session, from the repo root)**
 ```
-You are the Claude Code session for TRACK B ("Experience") of Auskunft, a hackathon project built today
+You are the Claude Code session for TRACK B ("Experience") of Sherlock, a hackathon project built today
 by two people working in parallel. Another Claude Code session is building TRACK A (backend) in the same repo.
 
 1. Read CLAUDE.md, then docs/PRD.md in full. Your plan is PRD §16. The API contract is PRD §10: copy
@@ -1819,7 +1819,7 @@ Start now with B0.
 
 **A.3 Integration (one session on the demo laptop, at 14:00)**
 ```
-You are the INTEGRATION session for Auskunft. Both tracks are at feature freeze. Read CLAUDE.md,
+You are the INTEGRATION session for Sherlock. Both tracks are at feature freeze. Read CLAUDE.md,
 docs/PRD.md (§10, §17, §19.4), docs/progress/track-a.md and docs/progress/track-b.md. You may now edit
 any file. Execute PRD §17 steps 1-9 in order. Fix only what blocks the end-to-end journey; do not
 refactor. When a field differs between backend and frontend, PRD §10 wins. Finish by printing the
@@ -1828,7 +1828,7 @@ refactor. When a field differs between backend and frontend, PRD §10 wins. Fini
 
 **A.4 Resume after a context reset (either track)**
 ```
-Resume TRACK <A|B> of Auskunft. Read CLAUDE.md, docs/PRD.md (§10 and your track plan) and
+Resume TRACK <A|B> of Sherlock. Read CLAUDE.md, docs/PRD.md (§10 and your track plan) and
 docs/progress/track-<a|b>.md. Run `git status` and `git log --oneline -10`. Continue with the first
 unchecked task. Same rules as before: only your track's paths, §10 is frozen, log your decisions.
 ```

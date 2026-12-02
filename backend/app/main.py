@@ -17,7 +17,7 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="Auskunft API", lifespan=lifespan)
+app = FastAPI(title="Sherlock API", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[o.strip() for o in settings.cors_origins.split(",") if o.strip()],
@@ -47,4 +47,4 @@ async def http_error(_: Request, e: HTTPException):
 
 @app.get("/")
 def root():
-    return {"service": "auskunft", "docs": "/docs", "health": "/api/health"}
+    return {"service": "sherlock", "docs": "/docs", "health": "/api/health"}

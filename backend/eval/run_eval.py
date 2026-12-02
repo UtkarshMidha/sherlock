@@ -1,5 +1,5 @@
 """Eval harness (PRD §13). Example:
-uv run python -m eval.run_eval --systems auskunft,auskunft_no_agent,keyword_presidio --subjects all --concurrency 3
+uv run python -m eval.run_eval --systems sherlock,sherlock_no_agent,keyword_presidio --subjects all --concurrency 3
 Run with LLM_CACHE=off for honest latency (the harness forces it unless --allow-cache)."""
 
 import argparse
@@ -18,9 +18,9 @@ LABELS: dict = {}
 
 def system_defs() -> dict:
     return {
-        "auskunft": {"label": "Auskunft (Nemotron 3.5 Lightning)", "model": settings.model_agent, "provider": settings.provider_label,
+        "sherlock": {"label": "Sherlock (Nemotron 3.5 Lightning)", "model": settings.model_agent, "provider": settings.provider_label,
                      "options": {}, "notes": None},
-        "auskunft_no_agent": {"label": "Auskunft without search agent", "model": settings.model_agent,
+        "sherlock_no_agent": {"label": "Sherlock without search agent", "model": settings.model_agent,
                               "provider": settings.provider_label, "options": {"no_agent": True}, "notes": "Ablation: identifier sweep + threads only"},
         "closed_model": {"label": f"Same pipeline on {settings.baseline_model or 'closed model'}", "model": settings.baseline_model or None,
                          "provider": "OpenAI (closed, US)", "options": {"agent_model": settings.baseline_model},
@@ -113,7 +113,7 @@ def write_md(res: dict) -> str:
                     f"{s['redaction_recall']:.3f} | {s['redaction_f1']:.3f} | {s['leaks']} | {s['over_redactions']} | "
                     f"{s['latency_p50_s']:.1f} | {s['cost_per_request_usd']:.4f} |")
     ds = res["dataset"]
-    return (f"# Auskunft benchmark (measured {res['generated_at']})\n\n"
+    return (f"# Sherlock benchmark (measured {res['generated_at']})\n\n"
             f"Dataset: {ds['subjects']} synthetic requesters, {ds['items']} records, {ds['gold_items']} gold items, "
             f"{ds['gold_third_party_spans']} labelled third-party spans (seed 42). Metrics: PRD §13.2, micro-averaged.\n\n"
             + "\n".join(rows) + "\n\nLatency is wall time per request with the LLM cache off; cost is the ledger cost "
@@ -134,7 +134,7 @@ async def main(systems: list[str], subject_ids: list[str] | None, concurrency: i
             continue
         print(f"== {sys_id}")
         keep[sys_id] = await eval_system(sys_id, subjects, concurrency)
-    order = ["auskunft", "auskunft_no_agent", "keyword_presidio", "closed_model", "open_large"]
+    order = ["sherlock", "sherlock_no_agent", "keyword_presidio", "closed_model", "open_large"]
     gold_items = sum(len(s["gold_items"]) for s in LABELS["subjects"])
     tp_spans = sum(1 for s in LABELS["subjects"] for g in s["gold_items"] for sp in LABELS["spans"].get(g["item_id"], [])
                    if sp["owner"] not in s["person_ids"])
@@ -155,7 +155,7 @@ async def main(systems: list[str], subject_ids: list[str] | None, concurrency: i
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--systems", default="auskunft,auskunft_no_agent,keyword_presidio")
+    ap.add_argument("--systems", default="sherlock,sherlock_no_agent,keyword_presidio")
     ap.add_argument("--subjects", default="all")
     ap.add_argument("--concurrency", type=int, default=3)
     ap.add_argument("--allow-cache", action="store_true")

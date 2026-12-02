@@ -1,4 +1,4 @@
-"""Live click-through of the Auskunft UI (system Chrome, headless). Usage:
+"""Live click-through of the Sherlock UI (system Chrome, headless). Usage:
    uv run --with playwright python scripts/e2e_ui.py <frontend_url> [screenshot_dir]
 The frontend must be in live mode against a backend whose CORS allows its origin."""
 import re
@@ -26,7 +26,7 @@ with sync_playwright() as p:
     pg.get_by_role("button", name=re.compile("Verify identity")).first.click()
     pg.get_by_role("button", name=re.compile("Confirm identity")).click()
     pg.get_by_text("Identity verified").first.wait_for(); step("04_verified")
-    pg.get_by_role("button", name=re.compile("Run Auskunft")).first.click()
+    pg.get_by_role("button", name=re.compile("Run Sherlock")).first.click()
     t = time.time()
     pg.get_by_text(re.compile("Draft ready")).first.wait_for(timeout=300000)
     print(f"   run finished in UI after {time.time()-t:.0f}s"); step("05_run_done")

@@ -1,5 +1,5 @@
 # Track A progress
-Last updated: 12:25
+Last updated: 12:40
 
 ## Tasks
 - [x] A0 Bootstrap & Nebius check (09:20) - how to run: `cd backend && uv sync && uv run python -m scripts.smoke_nebius`; `uv run uvicorn app.main:app --port 8000` then `curl :8000/api/health`
@@ -12,7 +12,7 @@ Last updated: 12:25
 - [x] A7 Classify (10:40) - reason-first JSON schema; München Anna + Andreas excluded (other_person); evidence verification
 - [x] A8 Redact (10:40) - protected set, LLM proposals + alignment + plausibility filter, regex, directory sweep, policy labels
 - [x] A9 Compose, verify, approve; PIPELINE_MODE=real (10:45) - S01 real run: 15/15 gold items, 1 extra (flagged needs_review), 0 wrong-person, 0 leaks, QA passed, 57.5 s, $0.0047 (local laptop -> Supabase; 3-run p50 comes from the eval)
-- [x] A10 Eval harness (11:25) - `uv run python -m eval.run_eval --systems auskunft,auskunft_no_agent,keyword_presidio --concurrency 2` (forces LLM_CACHE=off). Results: `backend/eval/results/latest.json|md`, `docs/eval/results.md`, served by `GET /api/benchmark` (measured: true)
+- [x] A10 Eval harness (11:25) - `uv run python -m eval.run_eval --systems sherlock,sherlock_no_agent,keyword_presidio --concurrency 2` (forces LLM_CACHE=off). Results: `backend/eval/results/latest.json|md`, `docs/eval/results.md`, served by `GET /api/benchmark` (measured: true)
 - [x] A11 Golden export - `GET /api/runs/{id}/export`; `uv run python -m scripts.export_golden --case <id>` -> `backend/eval/results/golden_run.json` (11:30: `backend/eval/results/golden_run.json`, Anna S01 real run, stopped before approval; 141 events)
 - [x] A12 Hardening (11:35) - crashes emit run_failed + case failed; failed classify -> included + needs_review; failed LLM spans -> deterministic spans; DNS drop in eval retried; pytest 10 passed
 - [x] A13 Extras (11:35) - settings GET/PUT, judge (gpt-oss-120b, reasoning_effort=low, 25 s cap), open_large eval
@@ -30,18 +30,18 @@ Dataset: 12 synthetic requesters, 650 records, 133 gold items, 191 labelled thir
 
 | System | Item recall | Item precision | Different-person items | Redaction recall | Redaction F1 | Leaks | Over-redactions | Median s/request | $ / request |
 |---|---|---|---|---|---|---|---|---|---|
-| Auskunft (Nemotron 3.5 Lightning) | 1.000 | 1.000 | 0 | 1.000 | 0.938 | 0 | 0 | 24.3 | 0.0039 |
-| Auskunft without search agent | 0.910 | 1.000 | 0 | 1.000 | 0.929 | 0 | 0 | 11.9 | 0.0016 |
+| Sherlock (Nemotron 3.5 Lightning) | 1.000 | 1.000 | 0 | 1.000 | 0.938 | 0 | 0 | 24.3 | 0.0039 |
+| Sherlock without search agent | 0.910 | 1.000 | 0 | 1.000 | 0.929 | 0 | 0 | 11.9 | 0.0016 |
 | Keyword search + Presidio | 0.782 | 0.897 | 12 | 0.351 | 0.312 | 113 | 123 | 0.3 | 0.0000 |
 | Same pipeline on gpt-oss-120b | 1.000 | 0.715 | 8 | 1.000 | 0.997 | 0 | 0 | 47.2 | 0.0215 |
 
 Latency is wall time per request with the LLM cache off; cost is the ledger cost (tokens x Nebius list price). Keyword baseline runs locally (no model cost).
 
-Auskunft row re-measured at 12:20 with the final code (agent query sanitising): item recall 1.000, precision 1.000, 0 different-person records, 0 leaks, median 24.3 s, $0.0039/request. The other rows are unchanged from 11:25/11:32.
+Sherlock row re-measured at 12:20 with the final code (agent query sanitising): item recall 1.000, precision 1.000, 0 different-person records, 0 leaks, median 24.3 s, $0.0039/request. The other rows are unchanged from 11:25/11:32.
 
 Key facts for the submission:
 - Search agent ablation: item recall 0.98 with the agent vs 0.91 without (+7 points): the agent found 10 of the 12 description-only records ("Blender-Dame aus Altona" style) that contain no name or identifier.
-- Auskunft: 0 different-person records and 0 third-party leaks across 12 requesters; keyword+Presidio: 12 different-person records and 113 leaks.
+- Sherlock: 0 different-person records and 0 third-party leaks across 12 requesters; keyword+Presidio: 12 different-person records and 113 leaks.
 - Cost: $0.0038 per request (mean ledger cost at Nebius list prices), median 49.6 s per request (laptop on venue Wi-Fi -> Supabase Frankfurt + Nebius, 2 requests in parallel, cache off). Model calls per request ~60-90.
 - Demo run (Anna S01, golden_run.json): 15/15 records, 0 wrong-person, 69 redactions, QA passed, 0 leaks.
 - Larger open model as the agent (gpt-oss-120b, same prompts): recall 1.00 but precision 0.72 and 8 different-person records, at $0.0215/request (5.7x Nemotron). Caveat: prompts and guards were tuned on Nemotron.
@@ -61,11 +61,11 @@ Key facts for the submission:
 - The LLM may never redact the company's own mailboxes (kesselberg-home.example, paketdienst.example): `plausible()` rejects them. Found as a QA leak-check fail on a demo run at 12:15 (the same address also appeared unredacted in a header).
 - Agent queries are sanitised in code: the requester's name, email and ids are stripped before the search runs (the sweep already covers them); an identifier-only query returns an error telling the agent to describe the person.
 - Hosting: Render web service, Docker (`backend/Dockerfile`), root dir `backend`, region Frankfurt (same region as Supabase).
-- Local dev DB: `docker run pgvector/pgvector:pg16` (container `auskunft-pg`) until the Supabase Session pooler string is in `backend/.env`.
+- Local dev DB: `docker run pgvector/pgvector:pg16` (container `sherlock-pg`) until the Supabase Session pooler string is in `backend/.env`.
 
 ## Contract check (11:50)
 - Every interface in `frontend/lib/types.ts` diffed against the backend OpenAPI schemas: all fields match (33 types). Event payloads match the §10.2 RunEvent union.
-- CORS preflight (PATCH + JSON POST) passes for https://auskunft.vercel.app, any https://*.vercel.app preview and localhost.
+- CORS preflight (PATCH + JSON POST) passes for https://sherlock.vercel.app, any https://*.vercel.app preview and localhost.
 - Live click-through of Track B's production build (live mode) against the real backend with headless Chrome: inbox -> simulate -> verify -> run (17-35 s) -> findings -> H7 drawer -> package (QA green) -> approve -> audit -> benchmark: 0 console errors, 0 failed API calls. Script: `backend/scripts/e2e_ui.py <frontend_url>` (needs a reset inbox).
 - GET /findings before the first run now returns [] instead of 404 (valid `Finding[]`, no contract change).
 
@@ -82,6 +82,7 @@ Key facts for the submission:
 - Benchmark: `GET /api/benchmark` serves measured results; same table in `docs/eval/results.md`.
 
 ## Requests to the other track
+- (12:40) RENAME Auskunft -> Sherlock done on Track A. Contract strings changed (approved): benchmark system ids `auskunft` -> `sherlock`, `auskunft_no_agent` -> `sherlock_no_agent`; system labels now "Sherlock (Nemotron 3.5 Lightning)" / "Sherlock without search agent"; `GET /` service = "sherlock"; package download filename `sherlock-<case_id>.json`. Please update `BenchmarkSystemId` in `frontend/lib/types.ts` and re-copy `backend/eval/results/golden_run.json` (ids renamed). No `AUSKUNFT_*` env vars existed on the backend. CORS already allows any `https://*.vercel.app`, so the new "sherlock" Vercel project works without a backend change; `https://sherlock.vercel.app` is in `.env.example`.
 - (12:25) `backend/eval/results/golden_run.json` re-exported from the final code (run_357ddafc, 148 events, 15/15 records, QA passed, 20 s). Please copy it to `frontend/public/golden/` again for replay mode.
 - (11:50, from a live click-through of Track B's UI against the real backend) The Run tab completion banner says "leak check pending" although QA passed: the package query probably ran (404, retry 0) before the run finished. Please invalidate/refetch `getPackage` (and findings/case) on `run_completed`.
 - Benchmark page: the "Quality by system" bar chart renders with no bars in headless Chrome 1440x900 with live data (axes and legend show). Please check it with `latest.json` (values are 0-1 fractions).

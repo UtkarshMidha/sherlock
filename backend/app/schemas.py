@@ -24,7 +24,7 @@ StepId = Literal["intake", "resolve", "search", "classify", "redact", "compose",
 FoundBy = Literal["identifier", "thread", "agent_search"]
 QACheckId = Literal["leak_check", "completeness", "deadline", "review_resolved", "judge"]
 QAStatus = Literal["pass", "warn", "fail", "skipped"]
-BenchmarkSystemId = Literal["auskunft", "auskunft_no_agent", "keyword_presidio", "closed_model", "open_large"]
+BenchmarkSystemId = Literal["sherlock", "sherlock_no_agent", "keyword_presidio", "closed_model", "open_large"]
 
 
 class M(BaseModel):

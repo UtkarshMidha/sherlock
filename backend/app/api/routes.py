@@ -350,7 +350,7 @@ def approve(case_id: str, req: s.ApproveRequest, bg: BackgroundTasks) -> s.CaseD
 @router.get("/cases/{case_id}/export.json")
 def export_json(case_id: str):
     pkg = s.Package(**package_for(case_id)).model_dump(mode="json")
-    return JSONResponse(pkg, headers={"Content-Disposition": f'attachment; filename="auskunft-{case_id}.json"'})
+    return JSONResponse(pkg, headers={"Content-Disposition": f'attachment; filename="sherlock-{case_id}.json"'})
 
 
 def audit_list(case_id: str) -> list[s.AuditEvent]:
