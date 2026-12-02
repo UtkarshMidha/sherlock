@@ -176,7 +176,7 @@ function ApproveDialog({ c, pkg, open, onOpenChange }: { c: CaseDetail; pkg: Pac
       if (e instanceof ApiRequestError && e.status === 404) {
         // the shared demo inbox was reset and this id now belongs to a fresh request without a run
         onOpenChange(false);
-        toast.info("This request was reset on the server (demo reset). Reloading its current state.");
+        toast.info("This request was reset on the server. Reloading its current state.");
         qc.invalidateQueries({ queryKey: qk.case(c.id) });
         return;
       }

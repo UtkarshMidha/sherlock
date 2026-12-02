@@ -79,7 +79,7 @@ export default function SettingsPage() {
         <Models />
       </Section>
 
-      <Section icon={Database} title="Data source" subtitle="Where this app gets its data. For demos and development.">
+      <Section icon={Database} title="Data source" subtitle="Where this app gets its data.">
         <div className="grid gap-3 sm:grid-cols-3">
           {MODES.map((m) => (
             <button key={m.id} onClick={() => setApiModeOverride(m.id)} aria-pressed={mode === m.id}

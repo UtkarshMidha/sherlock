@@ -99,7 +99,7 @@ export function LetterDialog({ open, onOpenChange }: { open: boolean; onOpenChan
                 </div>
               </div>
               {!file.sample && (
-                <p className="text-xs text-muted-foreground">In this demo Sherlock reads the sample letter; your file stays in this browser.</p>
+                <p className="text-xs text-muted-foreground">Sherlock reads the sample letter here; your file stays in this browser.</p>
               )}
             </motion.div>
           )}

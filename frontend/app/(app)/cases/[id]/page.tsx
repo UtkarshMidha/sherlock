@@ -45,7 +45,7 @@ function CaseView() {
 
   useEffect(() => {
     if (!gone) return;
-    toast.info("This request no longer exists (demo was reset)", { id: "case-gone" });
+    toast.info("This request no longer exists (the inbox was reset)", { id: "case-gone" });
     router.replace("/");
   }, [gone, router]);
 
@@ -55,7 +55,7 @@ function CaseView() {
   useEffect(() => {
     if (runId === undefined) return;
     if (lastRun.current && !runId) {
-      toast.info("This request was reset on the server (demo reset). Showing its current state.", { id: "case-reset" });
+      toast.info("This request was reset on the server. Showing its current state.", { id: "case-reset" });
       qc.removeQueries({ queryKey: qk.findings(id) });
       qc.removeQueries({ queryKey: qk.pkg(id) });
       qc.invalidateQueries({ queryKey: qk.audit(id) });

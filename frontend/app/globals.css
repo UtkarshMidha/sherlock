@@ -10,7 +10,7 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-geist-sans);
-  --font-display: var(--font-instrument-serif);
+  --font-display: var(--font-geist-sans);
   --color-terminal: var(--terminal-bg);
   --color-terminal-foreground: var(--terminal-fg);
   --color-terminal-muted: var(--terminal-muted);
@@ -172,6 +172,11 @@
 @layer utilities {
   .tabular {
     font-variant-numeric: tabular-nums;
+  }
+  /* large headings and hero numbers: same family as the body, heavier */
+  .font-display {
+    font-weight: 600;
+    letter-spacing: -0.025em;
   }
 }
 

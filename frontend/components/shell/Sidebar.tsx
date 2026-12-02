@@ -30,9 +30,9 @@ export function Sidebar() {
       <div className="px-5 pt-6 pb-7">
         <Link href="/" className="flex items-center gap-2.5 rounded-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
           <SherlockMark size={38} title="" />
-          <span className="font-display text-[34px] leading-none tracking-tight">Sherlock</span>
+          <span className="text-[26px] leading-none font-semibold tracking-tight">Sherlock</span>
         </Link>
-        <p className="mt-2.5 font-display text-[15px] text-muted-foreground italic">Every trace, every case.</p>
+        <p className="mt-2 text-[13px] text-muted-foreground">Every trace, every case.</p>
       </div>
 
       <nav aria-label="Main" className="flex flex-col gap-0.5 px-3">
