@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T09:43:18Z",
+ "generated_at": "2026-12-02T10:16:52Z",
  "measured": true,
  "dataset": {
   "subjects": 12,
@@ -8,6 +8,42 @@
   "gold_third_party_spans": 191
  },
  "systems": [
+  {
+   "id": "auskunft",
+   "label": "Auskunft (Nemotron 3.5 Lightning)",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "provider": "Nebius Token Factory",
+   "item_recall": 1.0,
+   "item_precision": 1.0,
+   "item_f1": 1.0,
+   "wrong_person_items": 0,
+   "redaction_recall": 1.0,
+   "redaction_precision": 0.9068,
+   "redaction_f1": 0.9511,
+   "leaks": 0,
+   "over_redactions": 0,
+   "latency_p50_s": 184.85,
+   "cost_per_request_usd": 0.004395,
+   "notes": null
+  },
+  {
+   "id": "auskunft_no_agent",
+   "label": "Auskunft without search agent",
+   "model": "nvidia/Nemotron-3_5-Lightning",
+   "provider": "Nebius Token Factory",
+   "item_recall": 0.9098,
+   "item_precision": 1.0,
+   "item_f1": 0.9528,
+   "wrong_person_items": 0,
+   "redaction_recall": 1.0,
+   "redaction_precision": 0.8191,
+   "redaction_f1": 0.9006,
+   "leaks": 0,
+   "over_redactions": 0,
+   "latency_p50_s": 25.39,
+   "cost_per_request_usd": 0.001531,
+   "notes": "Ablation: identifier sweep + threads only"
+  },
   {
    "id": "keyword_presidio",
    "label": "Keyword search + Presidio",
