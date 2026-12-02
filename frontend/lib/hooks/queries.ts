@@ -1,0 +1,35 @@
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/lib/api";
+import { getApiMode } from "@/lib/config";
+
+export const qk = {
+  health: ["health"] as const,
+  cases: ["cases"] as const,
+  case: (id: string) => ["case", id] as const,
+  findings: (id: string) => ["findings", id] as const,
+  item: (id: string, item: string) => ["item", id, item] as const,
+  pkg: (id: string) => ["package", id] as const,
+  audit: (id: string) => ["audit", id] as const,
+  benchmark: ["benchmark"] as const,
+  settings: ["settings"] as const,
+};
+
+export const useHealth = () =>
+  useQuery({ queryKey: qk.health, queryFn: () => api.health(), refetchInterval: 30_000, retry: 0 });
+
+export const useCases = () =>
+  useQuery({ queryKey: qk.cases, queryFn: () => api.listCases(), refetchInterval: getApiMode() === "live" ? 5_000 : 2_000 });
+
+export const useCase = (id: string) => useQuery({ queryKey: qk.case(id), queryFn: () => api.getCase(id) });
+
+export const useFindings = (id: string, enabled = true) =>
+  useQuery({ queryKey: qk.findings(id), queryFn: () => api.listFindings(id), enabled });
+
+export const usePackage = (id: string, enabled = true) =>
+  useQuery({ queryKey: qk.pkg(id), queryFn: () => api.getPackage(id), enabled, retry: 0 });
+
+export const useAudit = (id: string) => useQuery({ queryKey: qk.audit(id), queryFn: () => api.listAudit(id) });
+
+export const useBenchmark = () => useQuery({ queryKey: qk.benchmark, queryFn: () => api.benchmark(), retry: 0 });
