@@ -4,11 +4,23 @@
 
 **Built by [Utkarsh Midha (@UtkarshMidha)](https://github.com/UtkarshMidha) and [Nishank Satish (@NishankKS)](https://github.com/NishankKS)** · 🏅 **Finalist, Accel AI Innovate Berlin Hackathon** (team Orange Whiskey, 2 December 2026)
 
-"Send me every piece of data you hold about me." Under GDPR Art. 15 a company
-has one month to answer. Miss a record and the answer is incomplete; include
-someone else's data and you have caused a breach. Sherlock reads the request,
-searches seven company systems, blacks out everyone else and drafts the full
-response for a human to approve.
+**[▶ Live app](https://sherlock-gdpr.vercel.app)** (replays a recorded real run) · **[🖥️ Pitch slides](https://sherlock-gdpr.vercel.app/pitch.html)** · **[🎬 Demo video](#-demo-video)** · **[📸 Walkthrough](WALKTHROUGH.md)**
+
+## 💭 Imagine this
+
+Have you ever wanted to know what data a company holds about you? In Europe it
+is simple: you ask, and under GDPR (Art. 15) they have to answer, as a rule
+within one month.
+
+**Now imagine you are on the other side.** The email lands in your inbox:
+"Send me every piece of data you hold about me." You have to go through the
+CRM, the shop, mailboxes, tickets, chat and call notes. You have to work out
+which Anna Schmidt is asking, find the note that only says "the blender lady
+from Altona", and black out everyone else. Miss a record and the answer is
+incomplete. Leave in someone else's data and you have caused a breach.
+
+**Sherlock does that legwork.** It reads the request, searches seven systems,
+blacks out other people and drafts the full response for a human to approve.
 
 ![Sherlock: an access request arrives, identity is verified, the agent searches every system and a redacted response is approved](docs/media/demo.gif)
 
@@ -18,7 +30,7 @@ response for a human to approve.
 
 [![Watch the 2-minute Sherlock demo](docs/media/poster.png)](docs/media/sherlock-demo.mp4)
 
-**[▶ Watch the demo (2:13, with voiceover)](docs/media/sherlock-demo.mp4)** · [Google Drive mirror](https://drive.google.com/file/d/1p14_ULm70mOiAkDd9-G20l-KiClQI2Ou/view) · [Live app](https://sherlock-gdpr.vercel.app) (if the backend is offline, choose **Settings → Data source → Replay**)
+**[▶ Watch the demo (2:13, with voiceover)](docs/media/sherlock-demo.mp4)** · [Google Drive mirror](https://drive.google.com/file/d/1p14_ULm70mOiAkDd9-G20l-KiClQI2Ou/view)
 
 ## 📊 Results
 
@@ -26,12 +38,12 @@ Measured on 12 synthetic requesters, 654 records, 136 gold records and 197 label
 
 | System | Record recall | Record precision | Other person's records sent | Third-party leaks | Cost / request |
 | :-- | --: | --: | --: | --: | --: |
-| **Sherlock** (Nemotron 3.5 Lightning) | **0.993** | **1.000** | **0** | **0** | **$0.0040** |
-| Sherlock without the search agent | 0.904 | 1.000 | 0 | 0 | $0.0016 |
 | Keyword search + Microsoft Presidio | 0.765 | 0.897 | 12 | 113 | $0 |
-| Same pipeline on Claude Haiku 5.5 | 1.000 | 1.000 | 0 | 0 | $0.0145 |
-| Same pipeline on GPT-5.4 mini | 1.000 | 1.000 | 0 | 0 | $0.0487 |
-| Same pipeline on Claude Sonnet 5.5 | 1.000 | 1.000 | 0 | 0 | $0.3126 |
+| Sherlock (without search agent) | 0.904 | 1.000 | 0 | 0 | $0.0016 |
+| **Sherlock (Nemotron 3.5 Lightning)** | **0.993** | **1.000** | **0** | **0** | **$0.0040** |
+| Sherlock (Claude Haiku 5.5) | 1.000 | 1.000 | 0 | 0 | $0.0145 |
+| Sherlock (GPT-5.4 mini) | 1.000 | 1.000 | 0 | 0 | $0.0487 |
+| Sherlock (Claude Sonnet 5.5) | 1.000 | 1.000 | 0 | 0 | $0.3126 |
 
 On text the small open model matches the closed models on precision and leaks,
 trails by 0.7 points of recall, and costs 3.6 to 77 times less. Caveats: the data
@@ -49,33 +61,18 @@ image benchmark: [`docs/eval/results.md`](docs/eval/results.md), [`docs/eval/vis
 - **No invented law.** Legal text comes from templates and the record of processing activities.
 - **Full audit log.** Every step, tool call, model call (tokens and cost) and reviewer action.
 - **Runs without cloud keys.** Replay mode plays back a recorded real run.
+- **Cost kill switch.** The backend makes no model calls and rejects writes unless `LLM_ENABLED=true`.
 
 ## ⚙️ How it works
 
 **The model proposes, the code disposes.** Deterministic identifier sweeps,
 regex and directory redaction, and the leak check surround every model call.
 
-```mermaid
-flowchart LR
-  A[Request<br/>email or letter] --> B[Read]
-  B --> C{{Human:<br/>verify identity}}
-  C --> D[Search<br/>sweep + agent]
-  D --> E[Classify<br/>with evidence]
-  E --> F[Redact]
-  F --> G[Compose]
-  G --> H[Leak check<br/>+ judge]
-  H --> I{{Human:<br/>approve}}
-```
+![How Sherlock works: request, read, a person verifies identity, search, classify, redact, draft and check, a person approves](docs/media/how-it-works.png)
 
 ## 🏗️ Architecture
 
-```mermaid
-flowchart LR
-  UI[Next.js app<br/>Vercel] <-->|REST + SSE| API[FastAPI pipeline<br/>Render]
-  N8N[n8n mailbox intake] --> API
-  API --> DB[(Postgres + pgvector<br/>Supabase)]
-  API --> TF[Nebius Token Factory]
-```
+![Sherlock architecture: reviewer, mailbox and seven company systems feed a Next.js app, FastAPI pipeline and Postgres, which call four models on Nebius Token Factory](docs/media/architecture.png)
 
 | Job | Model |
 | :-- | :-- |
@@ -125,20 +122,20 @@ NEXT_PUBLIC_API_MODE=replay npm run dev     # http://localhost:3000
 docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=postgres pgvector/pgvector:pg16
 
 cd backend
-cp .env.example .env                        # add NEBIUS_API_KEY and DATABASE_URL
+cp .env.example .env                        # add NEBIUS_API_KEY and DATABASE_URL (LLM_ENABLED=true)
 uv sync
 uv run python -m scripts.seed_db --reset
 uv run uvicorn app.main:app --port 8000
 
 cd ../frontend
-cp .env.example .env.local                  # NEXT_PUBLIC_API_MODE=live
+cp .env.example .env.local                  # NEXT_PUBLIC_API_MODE=live, NEXT_PUBLIC_LIVE_ENABLED=1
 npm run dev
 ```
 
 ## 🧪 Testing
 
 ```bash
-cd backend && uv run pytest -q              # 13 passed
+cd backend && uv run pytest -q              # 14 passed
 cd frontend && npm run lint && npm run build
 ```
 

@@ -2,8 +2,13 @@ export type ApiMode = "mock" | "live" | "replay";
 
 const mode = process.env.NEXT_PUBLIC_API_MODE;
 
+/** Cost kill switch: the hosted backend is off, so "live" means replay unless NEXT_PUBLIC_LIVE_ENABLED=1. */
+const liveEnabled = process.env.NEXT_PUBLIC_LIVE_ENABLED === "1";
+const allowed = (m: ApiMode): ApiMode => (m === "live" && !liveEnabled ? "replay" : m);
+
 export const config = {
-  apiMode: (mode === "live" || mode === "replay" ? mode : "mock") as ApiMode,
+  liveEnabled,
+  apiMode: allowed(mode === "live" || mode === "replay" ? mode : "mock"),
   apiBaseUrl: (process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000").replace(/\/$/, ""),
   replaySpeed: Number(process.env.NEXT_PUBLIC_REPLAY_SPEED || "1") || 1,
   stripe: {
@@ -29,7 +34,7 @@ export function getApiMode(): ApiMode {
   if (typeof window !== "undefined") {
     try {
       const m = window.localStorage.getItem("sherlock.apiMode");
-      if (m === "mock" || m === "live" || m === "replay") return m;
+      if (m === "mock" || m === "live" || m === "replay") return allowed(m);
     } catch {}
   }
   return config.apiMode;

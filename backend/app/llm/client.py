@@ -112,6 +112,8 @@ def is_openai(model: str) -> bool:
 
 
 def client_for(model: str, backup: bool = False) -> AsyncOpenAI:
+    if not settings.llm_enabled:
+        raise LLMError("model calls are disabled; set LLM_ENABLED=true")
     closed = bool(settings.baseline_model and model == settings.baseline_model)
     key = ("baseline" if closed else "openai" if is_openai(model) else "nebius") + ("_b" if backup else "")
     if key not in _clients:

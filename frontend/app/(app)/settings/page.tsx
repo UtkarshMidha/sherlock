@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { qk, useApiMode, useBenchmark, useHealth } from "@/lib/hooks/queries";
 import type { Settings } from "@/lib/types";
-import { setApiModeOverride, WORKSPACE, type ApiMode } from "@/lib/config";
+import { config, setApiModeOverride, WORKSPACE, type ApiMode } from "@/lib/config";
 import { modelShortName } from "@/lib/format";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -81,7 +81,7 @@ export default function SettingsPage() {
 
       <Section icon={Database} title="Data source" subtitle="Where this app gets its data.">
         <div className="grid gap-3 sm:grid-cols-3">
-          {MODES.map((m) => (
+          {MODES.filter((m) => m.id !== "live" || config.liveEnabled).map((m) => (
             <button key={m.id} onClick={() => setApiModeOverride(m.id)} aria-pressed={mode === m.id}
               className={cn("rounded-xl border p-4 text-left focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none", mode === m.id ? "border-primary bg-info-soft ring-1 ring-primary" : "bg-card hover:bg-surface")}>
               <p className="text-sm font-semibold">{m.label}</p>

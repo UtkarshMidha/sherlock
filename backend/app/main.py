@@ -18,6 +18,17 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Sherlock API", lifespan=lifespan)
+
+
+@app.middleware("http")
+async def read_only_when_disabled(request: Request, call_next):
+    """The public demo is switched off after the hackathon: nothing that can start a model call or change data."""
+    if not settings.llm_enabled and request.method not in ("GET", "HEAD", "OPTIONS"):
+        msg = "The live backend is switched off. Use the recorded replay."
+        return JSONResponse({"error": {"code": "disabled", "message": msg}}, status_code=503)
+    return await call_next(request)
+
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[o.strip() for o in settings.cors_origins.split(",") if o.strip()],

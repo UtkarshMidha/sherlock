@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     data_residency_label: str = "Global (serverless)"
     zdr_enabled: bool = True
 
+    llm_enabled: bool = False  # cost kill switch: no model calls and a read-only API unless LLM_ENABLED=true
     llm_json_mode: str = "json_schema"
     llm_tools: str = "native"
     llm_disable_thinking: bool = True
