@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sherlock · Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1917; --muted:#6b645c; --paper:#f6f2ea; --paper2:#ece6da; --card:#fffdf8;
+  --accent:#5b3cc4; --accent-dark:#3f2a99; --accent-soft:#e6defc; --warn:#c2410c; --ok:#0f766e; --gold:#e8a33d;
+  --line:#ddd5c6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#111;overflow:hidden}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+.slide{position:absolute;inset:0;padding:110px 128px 150px;background:var(--paper);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.slide.on{opacity:1;pointer-events:auto}
+.slide.dark{background:var(--ink);color:#f6f2ea}
+.slide.violet{background:var(--accent);color:#fff}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+.kicker{font:600 26px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:28px}
+.dark .kicker,.violet .kicker{color:var(--gold)}
+h2{font-size:76px;line-height:1.05;font-weight:600;max-width:1600px}
+h2 em{font-style:normal;color:var(--accent)}
+.dark h2 em{color:var(--gold)}
+p,li,td,th{font-size:30px;line-height:1.4}
+.muted{color:var(--muted)}
+.dark .muted{color:#b5ada1}
+.foot{position:absolute;left:128px;right:128px;bottom:56px;display:flex;justify-content:space-between;align-items:center;font-size:22px;color:var(--muted)}
+.dark .foot,.violet .foot{color:#a8a095}
+.violet .foot{color:#d9cffb}
+.foot .brand{display:flex;gap:12px;align-items:center;font-weight:600}
+.grow{flex:1}
+.row{display:flex;gap:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:44px}
+.dark .card{background:#26221f;border-color:#3a342f}
+.num{font-size:120px;line-height:1;font-weight:700;color:var(--accent)}
+.dark .num{color:var(--gold)}
+.lbl{font-size:28px;line-height:1.35;margin-top:18px}
+.src{font-size:22px;color:var(--muted);margin-top:28px}
+/* arrival motion */
+.slide.on .in{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+.slide.on .in:nth-child(2){animation-delay:.08s}.slide.on .in:nth-child(3){animation-delay:.16s}
+.slide.on .in:nth-child(4){animation-delay:.24s}.slide.on .in:nth-child(5){animation-delay:.32s}
+.slide.on .in:nth-child(6){animation-delay:.4s}.slide.on .in:nth-child(7){animation-delay:.48s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.slide.on .bar i{animation:grow 1s .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.slide.on .in,.slide.on .bar i{animation:none}}
+/* table */
+table{border-collapse:collapse;width:100%}
+th{font-size:22px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;padding:0 20px 18px}
+td{padding:22px 20px;border-top:1px solid var(--line);font-size:30px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.us td{background:var(--accent-soft);font-weight:600}
+tr.us td:first-child{border-radius:16px 0 0 16px}tr.us td:last-child{border-radius:0 16px 16px 0}
+.bad{color:var(--warn);font-weight:600}
+.good{color:var(--ok);font-weight:600}
+/* bars */
+.bars{display:flex;flex-direction:column;gap:22px}
+.bar{display:grid;grid-template-columns:420px 1fr 190px;align-items:center;gap:24px;font-size:28px}
+.bar span:first-child{font-weight:500}
+.bar b{font-variant-numeric:tabular-nums;text-align:right}
+.track{height:44px;background:var(--paper2);border-radius:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:#a79fd6;border-radius:10px;transform-origin:left}
+.bar.us i{background:var(--accent)}
+.bar.us span:first-child{color:var(--accent);font-weight:700}
+/* flow */
+.flow{display:flex;align-items:stretch;gap:0}
+.step{flex:1;background:var(--card);border:1px solid var(--line);padding:34px 28px;position:relative}
+.step+.step{border-left:none}
+.step:first-child{border-radius:24px 0 0 24px}.step:last-child{border-radius:0 24px 24px 0}
+.step .k{font:700 24px "Space Grotesk";color:var(--accent);margin-bottom:14px}
+.step h3{font-size:34px;line-height:1.1;margin-bottom:12px}
+.step p{font-size:23px;line-height:1.4;color:var(--muted)}
+.step.h{background:var(--accent);color:#fff;border-color:var(--accent)}
+.step.h .k{color:var(--gold)}.step.h p{color:#e6defc}
+.pill{display:inline-block;padding:10px 22px;border-radius:999px;background:var(--accent-soft);color:var(--accent-dark);font-weight:600;font-size:24px}
+.dark .pill{background:#3a342f;color:var(--gold)}
+ul.ticks{list-style:none;display:flex;flex-direction:column;gap:18px}
+ul.ticks li{padding-left:44px;position:relative;font-size:29px}
+ul.ticks li:before{content:"";position:absolute;left:0;top:14px;width:20px;height:20px;border-radius:6px;background:var(--accent)}
+.dark ul.ticks li:before{background:var(--gold)}
+.crit{position:absolute;top:56px;right:128px;font-size:20px;color:var(--muted);letter-spacing:.04em}
+.dark .crit,.violet .crit{color:#a8a095}
+.violet .crit{color:#d9cffb}
+/* nav ui */
+#ui{position:fixed;right:18px;bottom:14px;display:flex;gap:8px;z-index:9;opacity:.25;transition:opacity .2s}
+#ui:hover{opacity:1}
+#ui button{font:600 15px Inter;background:#2a2622;color:#eee;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+#prog{position:fixed;left:0;top:0;height:4px;background:var(--accent);z-index:9;transition:width .3s}
+a{color:inherit}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="stage">
+
+<!-- 1 COVER -->
+<section class="slide violet" data-title="Cover">
+  <div class="grow"></div>
+  <div class="row in" style="align-items:center;gap:48px">
+    <svg width="220" height="220" viewBox="0 0 64 64" role="img" aria-label="Sherlock logo" style="background:#fffdf8;border-radius:48px;padding:14px">
+      <path d="M14 30 L11 41 Q14.5 42.5 18 36 Z" fill="#3f2a99"/><path d="M46 30 L49 41 Q45.5 42.5 42 36 Z" fill="#3f2a99"/>
+      <circle cx="30" cy="37" r="15" fill="#f6d9c0"/>
+      <path d="M13 31 C13 18 21 11 30 11 C39 11 47 18 47 31 Z" fill="#5b3cc4"/>
+      <path d="M22 13.5 L20 31 M30 11 L30 31 M38 13.5 L40 31 M15 24 L45 24" stroke="#3f2a99" stroke-width="1.4" opacity=".55" fill="none"/>
+      <path d="M7 31 Q30 25.5 53 31 Q30 35.5 7 31 Z" fill="#3f2a99"/><circle cx="30" cy="10.5" r="2.2" fill="#3f2a99"/>
+      <circle cx="24.5" cy="38" r="4.6" fill="#fff" stroke="#1c1917" stroke-width="2"/><circle cx="35.5" cy="38" r="4.6" fill="#fff" stroke="#1c1917" stroke-width="2"/>
+      <path d="M29.1 38 H30.9" stroke="#1c1917" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="24.5" cy="38.5" r="1.4" fill="#1c1917"/><circle cx="35.5" cy="38.5" r="1.4" fill="#1c1917"/>
+      <path d="M26 45.5 Q30 48.5 34 45.5" stroke="#1c1917" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <circle cx="50" cy="48" r="7.5" fill="#d9cffb" stroke="#1c1917" stroke-width="3"/>
+      <path d="M55.5 53.5 L61 59" stroke="#1c1917" stroke-width="4.5" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1 style="font-size:200px;line-height:.9;font-weight:700">Sherlock</h1>
+      <p style="font-size:40px;margin-top:22px;color:#e6defc">The GDPR access-request autopilot</p>
+    </div>
+  </div>
+  <p class="in" style="font-size:48px;line-height:1.25;margin-top:80px;max-width:1500px;font-family:'Space Grotesk'">Every Art. 15 request answered <b style="color:var(--gold)">completely</b>, in minutes, without leaking <b style="color:var(--gold)">anyone else's</b> data.</p>
+  <div class="grow"></div>
+  <div class="foot"><span>[Team names] · Nebius Token Factory hackathon · 2 Dec 2026</span><span>sherlock-gdpr.vercel.app</span></div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide" data-title="Problem">
+  <span class="crit">Problem and company potential</span>
+  <div class="kicker in">The problem</div>
+  <h2 class="in">Anyone can ask a company for <em>all the data it holds</em> on them. The company has one month.</h2>
+  <div class="grow"></div>
+  <div class="row">
+    <div class="card in" style="flex:1"><div class="num" style="white-space:nowrap;font-size:100px">1 month</div><div class="lbl">to answer, Art. 12(3) GDPR. Recipients by name, purposes, retention and a faithful copy of the data.</div></div>
+    <div class="card in" style="flex:1"><div class="num" style="font-size:100px">7</div><div class="lbl">systems to search by hand: mailboxes, CRM, shop, tickets, chat, call notes, scanned letters.</div></div>
+    <div class="card in" style="flex:1"><div class="num" style="font-size:100px">4%</div><div class="lbl">of global turnover is the maximum fine, Art. 83(5)(b), plus damages under Art. 82.</div></div>
+  </div>
+  <p class="src in">User: the privacy lead or DPO at an EU company with 50 to 2,000 staff, often doing this on top of another job. [DPO quote and hours per request from our interviews]</p>
+  <div class="foot"><span class="brand">Sherlock</span><span>2</span></div>
+</section>
+
+<!-- 3 TWO WAYS TO FAIL -->
+<section class="slide dark" data-title="Two ways to fail">
+  <span class="crit">Product and user value</span>
+  <div class="kicker in">Two ways to fail</div>
+  <h2 class="in">Miss a record, and you broke Art. 15. Send someone else's data, and <em>you caused a breach</em>.</h2>
+  <div class="grow"></div>
+  <div class="row">
+    <div class="card in" style="flex:1"><div class="num">23%</div><div class="lbl">of a person's records missed by keyword search, today's practice</div></div>
+    <div class="card in" style="flex:1"><div class="num">12</div><div class="lbl">records of a <b>different person</b> with the same name sent out</div></div>
+    <div class="card in" style="flex:1"><div class="num">113</div><div class="lbl">third-party names and identifiers leaked, Art. 15(4) and Art. 33</div></div>
+  </div>
+  <p class="src in" style="color:#a8a095">Keyword search + Microsoft Presidio redaction on our benchmark: 12 synthetic requesters, 654 records, 136 gold items. The shortcut, pasting mailboxes into a consumer chatbot, adds a new transfer risk.</p>
+  <div class="foot"><span class="brand">Sherlock</span><span>3</span></div>
+</section>
+
+<!-- 4 HOW IT WORKS -->
+<section class="slide" data-title="How it works">
+  <span class="crit">Product and user value</span>
+  <div class="kicker in">What Sherlock does</div>
+  <h2 class="in">From the request email to a complete, redacted answer letter. <em>A human signs off twice.</em></h2>
+  <div class="grow"></div>
+  <div class="flow in">
+    <div class="step"><div class="k">01</div><h3>Read</h3><p>Request email turned into a structured profile</p></div>
+    <div class="step h"><div class="k">02 · human</div><h3>Verify</h3><p>Identity confirmed; look-alikes with the same name excluded</p></div>
+    <div class="step"><div class="k">03</div><h3>Search</h3><p>7 systems: identifier sweep, vectors, and an agent for "the blender lady from Altona"</p></div>
+    <div class="step"><div class="k">04</div><h3>Classify</h3><p>Every record kept or dropped with a verbatim evidence quote</p></div>
+    <div class="step"><div class="k">05</div><h3>Redact</h3><p>Third parties blacked out at span level, text and images</p></div>
+    <div class="step h"><div class="k">06 · human</div><h3>Approve</h3><p>German letter, QA judge and leak check; blocked on any hit</p></div>
+  </div>
+  <p class="src in">The model proposes, the code disposes: deterministic sweeps, verified quotes, directory-based redaction and an automated leak check wrap every model call.</p>
+  <div class="foot"><span class="brand">Sherlock</span><span>4</span></div>
+</section>
+
+<!-- 5 DEMO -->
+<section class="slide violet" data-title="Live demo">
+  <span class="crit">Demo clarity</span>
+  <div class="kicker in">Live demo</div>
+  <h2 class="in" style="font-size:96px">Anna asks: "What do you have on me?"</h2>
+  <p class="in" style="font-size:36px;margin-top:30px;color:#e6defc">Inbox → verify identity → watch the agent search → evidence and redactions → approve the letter</p>
+  <div class="grow"></div>
+  <div class="row" style="gap:120px">
+    <div class="in"><div class="num" style="color:#fff">15 / 15</div><div class="lbl" style="color:#e6defc">records found</div></div>
+    <div class="in"><div class="num" style="color:#fff">0</div><div class="lbl" style="color:#e6defc">wrong-person records</div></div>
+    <div class="in"><div class="num" style="color:#fff">69</div><div class="lbl" style="color:#e6defc">redactions</div></div>
+    <div class="in"><div class="num" style="color:var(--gold)">0</div><div class="lbl" style="color:#e6defc">leaks · QA passed</div></div>
+  </div>
+  <p class="in" style="font-size:30px;margin-top:56px"><a href="https://sherlock-gdpr.vercel.app" target="_blank" style="font-weight:700">sherlock-gdpr.vercel.app</a> <span style="color:#d9cffb">· no login · backup: Settings → Data source → Replay</span></p>
+  <div class="foot"><span>Synthetic data only: reserved domains and documentation IP ranges</span><span>5</span></div>
+</section>
+
+<!-- 6 MODELS -->
+<section class="slide" data-title="Token Factory">
+  <span class="crit">Technical execution and Token Factory use</span>
+  <div class="kicker in">Open models on Nebius Token Factory</div>
+  <h2 class="in">Each job gets the <em>smallest model that does it well</em>.</h2>
+  <div class="grow"></div>
+  <div class="row" style="gap:28px">
+    <div class="card in" style="flex:1.4;background:var(--ink);color:#f6f2ea;border-color:var(--ink)"><span class="pill" style="background:#3a342f;color:var(--gold)">Agent brain</span><h3 style="font-size:40px;margin:22px 0 14px">Nemotron 3.5 Lightning</h3><p style="font-size:25px;color:#cfc8bd">Intake, identity adjudication, bounded tool-using search (max 8 calls), per-record classification, redaction proposals. 60 to 90 calls per request, JSON schemas, tool calling.</p></div>
+    <div class="card in" style="flex:1"><span class="pill">Images</span><h3 style="font-size:36px;margin:22px 0 14px">Nemotron 3.5 Super VL</h3><p style="font-size:25px" class="muted">Reads scans and screenshots, places redaction boxes, re-reads to verify.</p></div>
+    <div class="card in" style="flex:1"><span class="pill">Independent judge</span><h3 style="font-size:36px;margin:22px 0 14px">gpt-oss-120b</h3><p style="font-size:25px" class="muted">A different, larger model QA-checks the package. No model grades itself.</p></div>
+    <div class="card in" style="flex:1"><span class="pill">Retrieval</span><h3 style="font-size:36px;margin:22px 0 14px">Qwen3-Embedding-8B</h3><p style="font-size:25px" class="muted">Multilingual vectors, German and English, in Postgres + pgvector.</p></div>
+  </div>
+  <p class="src in">FastAPI + SSE live run stream, Next.js UI, Supabase Postgres (Frankfurt), full audit log of every tool call, model call, token and cent. Zero data retention enabled on Token Factory.</p>
+  <div class="foot"><span class="brand">Sherlock</span><span>6</span></div>
+</section>
+
+<!-- 7 VS TODAY -->
+<section class="slide" data-title="vs today">
+  <span class="crit">Measurable model advantage</span>
+  <div class="kicker in">Measured, not claimed</div>
+  <h2 class="in">Finds <em>every</em> record, sends <em>no one else's</em>.</h2>
+  <div class="grow"></div>
+  <table class="in">
+    <tr><th>System</th><th class="n">Item recall</th><th class="n">Precision</th><th class="n">Wrong-person records</th><th class="n">Third-party leaks</th><th class="n">$ / request</th></tr>
+    <tr class="us"><td>Sherlock (Nemotron 3.5 Lightning)</td><td class="n">0.993</td><td class="n">1.000</td><td class="n good">0</td><td class="n good">0</td><td class="n">$0.0040</td></tr>
+    <tr><td>Sherlock without the search agent</td><td class="n">0.904</td><td class="n">1.000</td><td class="n">0</td><td class="n">0</td><td class="n">$0.0016</td></tr>
+    <tr><td>Keyword search + Presidio (today)</td><td class="n bad">0.765</td><td class="n">0.897</td><td class="n bad">12</td><td class="n bad">113</td><td class="n">$0</td></tr>
+  </table>
+  <div class="row in" style="margin-top:44px;gap:24px">
+    <span class="pill">+9 points recall from the Nemotron agent</span>
+    <span class="pill">3/3 image records found (keyword: 0/3)</span>
+    <span class="pill">31 s median per request</span>
+  </div>
+  <p class="src in">12 synthetic requesters, 654 records, 136 gold items, 197 labelled third-party spans, seed 42. LLM cache off. 2 Dec 2026.</p>
+  <div class="foot"><span class="brand">Sherlock</span><span>7</span></div>
+</section>
+
+<!-- 8 VS CLOSED -->
+<section class="slide" data-title="vs closed models">
+  <span class="crit">Measurable model advantage</span>
+  <div class="kicker in">Same pipeline, only the model swapped</div>
+  <h2 class="in">Same accuracy as Claude and GPT, at <em>1/4 to 1/78 of the cost</em>.</h2>
+  <div class="grow"></div>
+  <div class="bars in">
+    <div class="bar us"><span>Nemotron 3.5 Lightning</span><div class="track"><i style="width:1.3%"></i></div><b>$0.0040</b></div>
+    <div class="bar"><span>Claude Haiku 5.5</span><div class="track"><i style="width:4.6%"></i></div><b>$0.0145</b></div>
+    <div class="bar us"><span>Nemotron 3 Super 120B</span><div class="track"><i style="width:6.3%"></i></div><b>$0.0197</b></div>
+    <div class="bar"><span>gpt-5.4-mini</span><div class="track"><i style="width:15.6%"></i></div><b>$0.0487</b></div>
+    <div class="bar"><span>Claude Sonnet 5.5</span><div class="track"><i style="width:100%"></i></div><b>$0.3126</b></div>
+  </div>
+  <div class="row in" style="margin-top:48px;gap:28px">
+    <div class="card" style="flex:1;padding:32px 40px"><p><b>Every row:</b> recall ≥ 0.99, precision 1.000, 0 wrong-person records, 0 leaks. On text they tie.</p></div>
+    <div class="card" style="flex:1;padding:32px 40px"><p><b>Nemotron 3 Super</b> matches Sonnet 5.5 on every quality column, <b style="color:var(--accent)">16x cheaper</b> and faster (31 s vs 46 s).</p></div>
+  </div>
+  <p class="src in">Cost per access request, official list prices. Images: Nemotron VL fully hides 14/18 third-party names vs gpt-5.4-mini 3/18 and Haiku 1/18. Small synthetic benchmark: a sanity check, not a leaderboard.</p>
+  <div class="foot"><span class="brand">Sherlock</span><span>8</span></div>
+</section>
+
+<!-- 9 WHY OPEN -->
+<section class="slide dark" data-title="Why open weights">
+  <span class="crit">Measurable model advantage · Technical execution</span>
+  <div class="kicker in">Why open weights win here</div>
+  <h2 class="in">Personal data never has to leave <em>a model you control</em>.</h2>
+  <div class="grow"></div>
+  <div class="row">
+    <div class="card in" style="flex:1"><div class="num">$0.004</div><div class="lbl">model cost per request. Cheap enough to check <b>every</b> record, not a sample.</div></div>
+    <div class="card in" style="flex:1"><div class="num">&lt;0.1%</div><div class="lbl">of the €12 per-request price goes to inference. Gross margin is not a model problem.</div></div>
+    <div class="card in" style="flex:1"><div class="num">EU</div><div class="lbl">path: same weights on a dedicated eu-north1 endpoint or self-hosted. Today the UI honestly reads "Global (serverless)".</div></div>
+  </div>
+  <div class="foot"><span class="brand">Sherlock</span><span>9</span></div>
+</section>
+
+<!-- 10 RESPONSIBLE -->
+<section class="slide" data-title="Responsible design">
+  <span class="crit">Responsible design</span>
+  <div class="kicker in">Responsible by design</div>
+  <h2 class="in">Built for the case where <em>getting it wrong is itself a breach</em>.</h2>
+  <div class="grow"></div>
+  <div class="row in" style="gap:80px">
+    <ul class="ticks" style="flex:1">
+      <li><b>Human in the loop twice:</b> identity verified before a run, package approved before sending</li>
+      <li><b>Leak check blocks approval</b> on any other person's identifier in letter or excerpts</li>
+      <li><b>Evidence one click away:</b> every decision has a verbatim quote; any span can be toggled</li>
+    </ul>
+    <ul class="ticks" style="flex:1">
+      <li><b>Full audit log:</b> every step, tool call, model call, token and reviewer action</li>
+      <li><b>No invented law:</b> legal content comes from templates and the RoPA; the model writes one summary paragraph</li>
+      <li><b>Honest residency label</b> read from the backend; synthetic data only, zero data retention</li>
+    </ul>
+  </div>
+  <div class="foot"><span class="brand">Sherlock</span><span>10</span></div>
+</section>
+
+<!-- 11 BUSINESS -->
+<section class="slide" data-title="Business">
+  <span class="crit">Problem and company potential</span>
+  <div class="kicker in">Who pays</div>
+  <h2 class="in">Sold through <em>external DPO firms</em>, each serving dozens of SMEs.</h2>
+  <div class="grow"></div>
+  <div class="row">
+    <div class="card in" style="flex:1"><span class="pill">Starter</span><div class="num" style="font-size:96px;margin-top:24px">€149</div><div class="lbl">a month · 10 requests · one privacy lead</div></div>
+    <div class="card in" style="flex:1;border:3px solid var(--accent)"><span class="pill">Business</span><div class="num" style="font-size:96px;margin-top:24px">€499</div><div class="lbl">a month · 50 requests · API and n8n</div></div>
+    <div class="card in" style="flex:1"><span class="pill">DPO Partner</span><div class="num" style="font-size:96px;margin-top:24px">€12</div><div class="lbl">per request · white-label · unlimited client workspaces</div></div>
+  </div>
+  <p class="src in">Pricing is a hypothesis to validate; Stripe test-mode checkout is live in the product. [Willingness-to-pay signal from DPO conversations] · [Market size]</p>
+  <div class="foot"><span class="brand">Sherlock</span><span>11</span></div>
+</section>
+
+<!-- 12 COMPANY -->
+<section class="slide" data-title="Roadmap">
+  <span class="crit">Problem and company potential</span>
+  <div class="kicker in">Why this becomes a company</div>
+  <h2 class="in">The hard part of privacy ops is <em>item-level triage and redaction</em> in messy business data. We built that engine.</h2>
+  <div class="grow"></div>
+  <div class="flow in">
+    <div class="step h"><div class="k">Today</div><h3>Access requests</h3><p>Art. 15, German and English</p></div>
+    <div class="step"><div class="k">Next</div><h3>Erasure and rectification</h3><p>Art. 16 and 17, same search and evidence</p></div>
+    <div class="step"><div class="k">Then</div><h3>RoPA and DPIA</h3><p>Kept current from what the engine sees</p></div>
+    <div class="step"><div class="k">Then</div><h3>Breach triage</h3><p>Who is affected, inside the 72-hour Art. 33 clock</p></div>
+  </div>
+  <div class="foot"><span class="brand">Sherlock</span><span>12</span></div>
+</section>
+
+<!-- 13 CLOSE -->
+<section class="slide violet" data-title="Close">
+  <div class="grow"></div>
+  <h2 class="in" style="font-size:110px;max-width:1700px">Complete answers. <span style="color:var(--gold)">Zero leaks.</span> Four tenths of a cent.</h2>
+  <p class="in" style="font-size:40px;margin-top:48px;color:#e6defc">Thank you. Questions?</p>
+  <div class="grow"></div>
+  <div class="row in" style="gap:60px;font-size:28px">
+    <span><b>Product</b><br><span style="color:#e6defc">sherlock-gdpr.vercel.app</span></span>
+    <span><b>Code</b><br><span style="color:#e6defc">github.com/NishankKS/NishankKS-Auskunft</span></span>
+    <span><b>Models</b><br><span style="color:#e6defc">Nemotron 3.5 · gpt-oss-120b · Qwen3 on Nebius Token Factory</span></span>
+  </div>
+  <div class="foot"><span>[Team names]</span><span>13</span></div>
+</section>
+
+</div>
+<div id="ui"><button id="prev" aria-label="Previous slide">←</button><button id="cnt"></button><button id="next" aria-label="Next slide">→</button><button id="fs" aria-label="Fullscreen">⛶</button></div>
+<script>
+const S=[...document.querySelectorAll('.slide')],st=document.getElementById('stage');
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));
+  document.getElementById('cnt').textContent=(i+1)+' / '+S.length;document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f')toggleFs()});
+function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);document.getElementById('fs').onclick=toggleFs;
+st.addEventListener('click',e=>{if(e.target.closest('a'))return;go(e.clientX>innerWidth/2?i+1:i-1)});
+fit();go(i);
+</script>
+</body>
+</html>
