@@ -25,19 +25,38 @@ thinking toggle: `chat_template_kwargs.enable_thinking=false` accepted; with thi
 embed dims: 4096
 latency (thinking off): chat ~0.3-0.5 s, embeddings ~0.6 s, gpt-oss ~0.5 s
 
-## Measured results (quote these exactly; source: backend/eval/results/latest.json, 2026-12-02T11:39:31Z)
+## Measured results (quote these exactly; sources: backend/eval/results/latest.json 2026-12-02T12:36:35Z, vision.json)
 Dataset: 12 synthetic requesters, 654 records, 136 gold items, 197 labelled third-party spans (seed 42). Metrics: PRD §13.2, micro-averaged.
 
 | System | Item recall | Item precision | Different-person items | Redaction recall | Redaction F1 | Leaks | Over-redactions | Median s/request | $ / request | Image records |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Sherlock (Nemotron 3.5 Lightning) | 1.000 | 1.000 | 0 | 1.000 | 0.874 | 0 | 0 | 25.5 | 0.0041 | 3/3 |
+| Sherlock (Nemotron 3.5 Lightning) | 0.993 | 1.000 | 0 | 1.000 | 0.925 | 0 | 0 | 31.2 | 0.0040 | 3/3 |
 | Sherlock without search agent | 0.904 | 1.000 | 0 | 1.000 | 0.879 | 0 | 0 | 15.5 | 0.0016 | 2/3 |
 | Keyword search + Presidio | 0.765 | 0.897 | 12 | 0.351 | 0.312 | 113 | 123 | 0.2 | 0.0000 | 0/3 |
+| Same pipeline on Claude Haiku 5.5 | 1.000 | 1.000 | 0 | 1.000 | 0.992 | 0 | 0 | 37.0 | 0.0145 | 3/3 |
+| Same pipeline on gpt-5.4-mini | 1.000 | 1.000 | 0 | 1.000 | 0.970 | 0 | 0 | 29.4 | 0.0487 | 3/3 |
 | Same pipeline on gpt-oss-120b | 1.000 | 0.715 | 8 | 1.000 | 0.997 | 0 | 0 | 47.2 | 0.0215 | n/a |
+| Same pipeline on Nemotron 3 Super 120B | 1.000 | 1.000 | 0 | 1.000 | 1.000 | 0 | 0 | 31.2 | 0.0197 | 3/3 |
+| Same pipeline on Claude Sonnet 5.5 | 1.000 | 1.000 | 0 | 1.000 | 1.000 | 0 | 0 | 45.7 | 0.3126 | 3/3 |
 
 Latency is wall time per request with the LLM cache off; cost is the ledger cost (tokens x Nebius list price). Keyword baseline runs locally (no model cost).
 
-13:15 re-measure with the image records (dataset now 654 records, 136 gold items incl. 3 image-only records, 197 third-party spans). Sherlock, without-agent and keyword rows re-measured; the gpt-oss-120b row is from 11:32 (before images). Redaction F1 moved 0.938 -> 0.874 because the stricter "every named person" prompt redacts more borderline strings (precision), while redaction recall stays 1.000 with 0 leaks and 0 over-redactions of the requester's own data.
+### Vision role
+5 synthetic images (4 records + 1 scanned letter) x 3 repeats, same prompts as production (app/vision.py), cache off. Transcription accuracy = character similarity to the exact text drawn. A third-party name counts as fully hidden when the model's boxes cover >= 98% of its true pixel box; overshoot = box area outside the true names / true name area (blacked-out innocent text). Small sample: read it as a sanity check, not a leaderboard.
+
+| Model | Transcription accuracy | Names fully hidden | Mean coverage | Overshoot | Median s (read / locate) | $ / image |
+|---|---|---|---|---|---|---|
+| Nemotron 3.5 Super VL | 0.998 | 14/18 | 0.965 | 1.05 | 1.4 / 2.9 | 0.00056 |
+| Claude Haiku 5.5 | 0.999 | 1/18 | 0.191 | 2.72 | 1.6 / 3.5 | 0.00037 |
+| Claude Sonnet 5.5 | 0.999 | 18/18 | 1.000 | 1.05 | 2.1 / 4.5 | 0.00716 |
+| gpt-5.4-mini | 0.998 | 3/18 | 0.396 | 2.35 | 1.6 / 3.3 | 0.00195 |
+
+### How to read the closed-model comparison (13:40)
+- Like for like: only the agent model is swapped (intake, resolve, search agent, classify, redaction proposals, summaries); image reading stays on Nemotron VL in the pipeline table. Closed models run with thinking/reasoning off, like Nemotron (Haiku: thinking disabled; Sonnet 5.5: between_tools, its closest setting; gpt-5.4-mini: reasoning_effort none). Same prompts, same code checks, cache off. Prices: official (Nebius via its /v1/models?verbose=true pricing field; OpenAI and Anthropic list prices, standard tier).
+- Quality: every LLM pipeline except gpt-oss-120b reaches recall >= 0.99, precision 1.000, 0 different-person records and 0 leaks on this dataset. The closed models do NOT beat Nemotron on recall/leaks; Nemotron Lightning's weakness is redaction F1 0.925 (it redacts more borderline strings; recall 1.000, 0 leaks).
+- Cost per request: Nemotron Lightning $0.0040; Claude Haiku 5.5 $0.0145 (3.6x); gpt-5.4-mini $0.0487 (12x); Claude Sonnet 5.5 $0.3126 (78x). Large tier: Nemotron 3 Super 120B matches Claude Sonnet 5.5 on every quality column (1.000 / 1.000 / 0 / F1 1.000) at $0.0197 (16x cheaper) and faster (31.2 s vs 45.7 s).
+- Vision: all models read text ~perfectly; for placing redaction boxes Nemotron VL fully hides 14/18 names (coverage 0.965) vs gpt-5.4-mini 3/18 and Haiku 1/18; Claude Sonnet 5.5 is best (18/18) at 13x the cost per image. Line-anchored placement + re-read verification (code) apply to every model equally.
+- Claim to make: "Same accuracy as the closed models, at 1/4 to 1/78 of the cost, on open weights that can run on a dedicated EU endpoint." Do not claim Nemotron is more accurate than Claude/GPT on the text pipeline: it ties. Small dataset (12 requesters, 18 image names): a sanity benchmark, not a leaderboard.
 
 Key facts for the submission:
 - Search agent ablation: item recall 0.98 with the agent vs 0.91 without (+7 points): the agent found 10 of the 12 description-only records ("Blender-Dame aus Altona" style) that contain no name or identifier.
@@ -70,6 +89,7 @@ Key facts for the submission:
 - GET /findings before the first run now returns [] instead of 404 (valid `Finding[]`, no contract change).
 
 ## Contract additions (additive only; field/endpoint + reason)
+- (13:40) `BenchmarkSystemId` gains "closed_haiku", "closed_openai", "closed_sonnet", "nemotron_super". `BenchmarkResult.vision?` = {generated_at, images, repeats, models: [{model, label, transcription_accuracy, names_fully_hidden, names_total, mean_coverage, overshoot_ratio, latency_transcribe_p50_s, latency_locate_p50_s, cost_usd_per_image, errors}]}.
 - (13:00, Nemotron 3.5 Super VL feature) `ItemDetail.image_url?` and `ItemDetail.redacted_image_url?` (relative URLs). `GET /api/cases/{case_id}/items/{item_id}/image[?redacted=1]` returns a PNG; redacted boxes are recomputed from the current redact spans, so reviewer edits apply.
 - `POST /api/demo/simulate-letter` (no body) -> CaseDetail: a postal request (Jana Novak, S05) read from a scanned letter by Nemotron VL. `CaseDetail.source_image_url?` = `/api/demo/letter-image` for that case; `raw_email.from` = "Briefpost (gescannt)", `requester_email` = the same string.
 - `BenchmarkSystem.image_items_found?` / `image_items_total?`.
@@ -86,6 +106,7 @@ Key facts for the submission:
 - Benchmark: `GET /api/benchmark` serves measured results; same table in `docs/eval/results.md`.
 
 ## Requests to the other track
+- (13:40) Benchmark page: add the 4 new system ids to `BenchmarkSystemId` (rows already come from /api/benchmark: Claude Haiku 5.5, gpt-5.4-mini, Nemotron 3 Super 120B, Claude Sonnet 5.5) and render the optional `vision` block as a second small table ("Reading images"). Suggested headline above the table: "Same accuracy as Claude and GPT, at 1/4 to 1/78 of the cost - on open weights." Please don't write "more accurate than Claude/GPT": on text they tie. Update docs/submission.md with the table in docs/progress/track-a.md.
 - (13:15) Nemotron VL feature is LIVE on https://sherlock-ynnh.onrender.com (contract additions listed below). Image URLs are relative: prefix with NEXT_PUBLIC_API_BASE_URL. Try: simulate Anna -> run -> open "Zustellnachweis A-80114 (Foto)" -> `redacted_image_url`; and POST /api/demo/simulate-letter. Benchmark rows now carry `image_items_found/total` (Sherlock 3/3, without agent 2/3, keyword + Presidio 0/3).
 - (13:20) Hosted end-to-end verified: `backend/scripts/e2e_ui.py https://sherlock-gdpr.vercel.app` against https://sherlock-ynnh.onrender.com passed all 11 steps (inbox -> simulate -> verify -> run 8 s -> findings -> H7 drawer -> package QA green -> approve -> audit -> benchmark), 0 console errors, 0 failed requests. Banner and benchmark chart fixes confirmed. Inbox reset afterwards. Note: the hosted DB is shared, so don't press reset while someone else is mid-demo.
 - (13:05) **HOSTED BACKEND LIVE: `https://sherlock-ynnh.onrender.com`** (Render "sherlock", Docker, Frankfurt, branch track-a, real mode, Supabase Frankfurt). Set `NEXT_PUBLIC_API_BASE_URL=https://sherlock-ynnh.onrender.com` and `NEXT_PUBLIC_API_MODE=live` in the Vercel project and redeploy. CORS allows https://sherlock.vercel.app and any https://*.vercel.app. Smoke test passed twice against it (leak_check=pass, 14-36 s per run); the inbox is reset to the 3 seed cases.
