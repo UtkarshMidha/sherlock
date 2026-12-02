@@ -707,8 +707,7 @@ def main():
         (demo / f"{name}.json").write_text(dumps(data) + "\n", encoding="utf-8")
     w.items.sort(key=lambda i: (i["source"], i["item_id"]))
     with open(demo / "items.jsonl", "w", encoding="utf-8") as f:
-        for it in w.items:
-            f.write(json.dumps(it, ensure_ascii=False) + "\n")
+        f.writelines(json.dumps(it, ensure_ascii=False) + "\n" for it in w.items)
     conf_items = {}
     for sid, cids in w.confusables.items():
         pids = {f"P-{c}" for c in cids}

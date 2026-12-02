@@ -45,6 +45,11 @@ class Settings(BaseSettings):
     baseline_price_in: float | None = None
     baseline_price_out: float | None = None
 
+    @property
+    def db_url(self) -> str:
+        u = self.database_url
+        return u.replace("postgresql://", "postgresql+psycopg://", 1).replace("postgres://", "postgresql+psycopg://", 1)
+
     @cached_property
     def pricing(self) -> dict[str, list[float]]:
         p = json.loads(self.pricing_json)

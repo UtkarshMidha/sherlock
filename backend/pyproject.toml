@@ -27,3 +27,10 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
+
+[tool.ruff]
+line-length = 130
+lint.ignore = ["C408", "S110", "UP047", "C402", "SIM115", "S311", "BLE001", "RUF100"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
