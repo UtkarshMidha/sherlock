@@ -1,10 +1,9 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import { TrustStrip } from "./TrustStrip";
-import { useHealth } from "@/lib/hooks/queries";
-import { getApiMode, setApiModeOverride } from "@/lib/config";
+import { useApiMode, useHealth } from "@/lib/hooks/queries";
+import { setApiModeOverride } from "@/lib/config";
 
 function titleFor(path: string) {
   if (path.startsWith("/cases")) return "Request";
@@ -17,9 +16,7 @@ function titleFor(path: string) {
 export function Topbar() {
   const pathname = usePathname();
   const { isError } = useHealth();
-  const [live, setLive] = useState(false);
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- read localStorage override after hydration
-  useEffect(() => setLive(getApiMode() === "live"), []);
+  const live = useApiMode() === "live";
 
   return (
     <div className="no-print sticky top-0 z-30 border-b bg-background/90 backdrop-blur">

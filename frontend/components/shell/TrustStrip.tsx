@@ -1,16 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useHealth } from "@/lib/hooks/queries";
-import { getApiMode, type ApiMode } from "@/lib/config";
+import { useApiMode, useHealth } from "@/lib/hooks/queries";
+
 import { modelShortName } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 export function TrustStrip() {
   const { data, isError, isLoading } = useHealth();
-  const [mode, setMode] = useState<ApiMode | null>(null);
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- read localStorage override after hydration
-  useEffect(() => setMode(getApiMode()), []);
+  const mode = useApiMode();
 
   return (
     <div className="flex items-center gap-2 text-xs text-muted-foreground">

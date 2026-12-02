@@ -1,0 +1,63 @@
+{
+  "name": "Auskunft - DSAR intake",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "dsar-intake",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "a1f0c6e2-1b1d-4a52-9c1e-000000000001",
+      "name": "Incoming request email",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "auskunft-dsar-intake"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Map an inbound email (webhook body or IMAP trigger) to Auskunft's CreateCaseRequest (PRD 10.2).\nconst src = $input.first().json.body ?? $input.first().json;\nconst req = {\n  from: src.from ?? src.sender ?? '',\n  to: src.to ?? 'datenschutz@kesselberg-home.example',\n  subject: src.subject ?? '',\n  body: src.body ?? src.text ?? src.textPlain ?? '',\n};\nif (src.date) req.date = new Date(src.date).toISOString();\nif (!req.from || !req.body) throw new Error('from and body are required');\nreturn [{ json: req }];"
+      },
+      "id": "a1f0c6e2-1b1d-4a52-9c1e-000000000002",
+      "name": "Map to CreateCaseRequest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://YOUR-AUSKUNFT-BACKEND/api/intake/email",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": { "timeout": 60000 }
+      },
+      "id": "a1f0c6e2-1b1d-4a52-9c1e-000000000003",
+      "name": "Create case in Auskunft",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 0]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, case_id: $json.id, status: $json.status, due_at: $json.due_at, identity_hint: $json.identity_hint } }}",
+        "options": {}
+      },
+      "id": "a1f0c6e2-1b1d-4a52-9c1e-000000000004",
+      "name": "Respond",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [720, 0]
+    }
+  ],
+  "connections": {
+    "Incoming request email": { "main": [[{ "node": "Map to CreateCaseRequest", "type": "main", "index": 0 }]] },
+    "Map to CreateCaseRequest": { "main": [[{ "node": "Create case in Auskunft", "type": "main", "index": 0 }]] },
+    "Create case in Auskunft": { "main": [[{ "node": "Respond", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "active": false
+}

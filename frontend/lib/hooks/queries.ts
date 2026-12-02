@@ -2,7 +2,8 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
-import { getApiMode } from "@/lib/config";
+import { useSyncExternalStore } from "react";
+import { config, getApiMode } from "@/lib/config";
 
 export const qk = {
   health: ["health"] as const,
@@ -33,3 +34,7 @@ export const usePackage = (id: string, enabled = true) =>
 export const useAudit = (id: string) => useQuery({ queryKey: qk.audit(id), queryFn: () => api.listAudit(id) });
 
 export const useBenchmark = () => useQuery({ queryKey: qk.benchmark, queryFn: () => api.benchmark(), retry: 0 });
+
+const noopSubscribe = () => () => {};
+/** Current API mode, hydration-safe (server snapshot = build-time env). */
+export const useApiMode = () => useSyncExternalStore(noopSubscribe, getApiMode, () => config.apiMode);
