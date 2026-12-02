@@ -1,5 +1,5 @@
 # Track A progress
-Last updated: 10:30
+Last updated: 10:55
 
 ## Tasks
 - [x] A0 Bootstrap & Nebius check (09:20) - how to run: `cd backend && uv sync && uv run python -m scripts.smoke_nebius`; `uv run uvicorn app.main:app --port 8000` then `curl :8000/api/health`
@@ -7,15 +7,15 @@ Last updated: 10:30
 - [x] A2 Database and seeding (09:50) - `uv run python -m scripts.seed_db --reset` (650 items, all embedded, 3 inbox cases; idempotent without --reset)
 - [x] A3 LLM client, ledger, cache (09:50) - `app/llm/client.py`; `uv run pytest -q tests/test_llm_client.py`
 - [x] A4 API skeleton, stub run, SSE (10:30) - `uv run uvicorn app.main:app --port 8000`; `bash scripts/smoke_api.sh` (PASS: S01 stub run 15 included, 68 redactions, QA all pass, 0 leaks). Compose, verify, policy, resolve, redact (A8 code) already written and used by the stub
-- [ ] A5 Intake and resolve
-- [ ] A6 Search
-- [ ] A7 Classify
-- [ ] A8 Redact
-- [ ] A9 Compose, verify, approve; switch to real
-- [ ] A10 Eval harness
-- [ ] A11 Golden export
+- [x] A5 Intake and resolve (10:35) - `app/pipeline/intake.py`, `resolve.py`; Anna -> C-10482, 14 identifiers, confusables C-20931, C-11250, C-31007
+- [x] A6 Search (10:35) - sweep + threads (`search.py`), Nemotron tool agent (`real.py`, native tools, <= 8 calls); H4 found only by agent_search, H6b via thread
+- [x] A7 Classify (10:40) - reason-first JSON schema; München Anna + Andreas excluded (other_person); evidence verification
+- [x] A8 Redact (10:40) - protected set, LLM proposals + alignment + plausibility filter, regex, directory sweep, policy labels
+- [x] A9 Compose, verify, approve; PIPELINE_MODE=real (10:45) - S01 real run: 15/15 gold items, 1 extra (flagged needs_review), 0 wrong-person, 0 leaks, QA passed, 57.5 s, $0.0047 (local laptop -> Supabase; 3-run p50 comes from the eval)
+- [~] A10 Eval harness - `uv run python -m eval.run_eval --systems auskunft,auskunft_no_agent,keyword_presidio` (forces LLM_CACHE=off). Running.
+- [x] A11 Golden export - `GET /api/runs/{id}/export`; `uv run python -m scripts.export_golden --case <id>` -> `backend/eval/results/golden_run.json` (exported after the final demo run)
 - [ ] A12 Hardening
-- [ ] A13 Extras (settings, judge, open_large)
+- [~] A13 Extras - settings GET/PUT done, judge (gpt-oss-120b, reasoning_effort=low, 25 s cap) done; open_large pending
 
 ## Nebius capability check
 model ids: agent `nvidia/Nemotron-3_5-Lightning`, judge `openai/gpt-oss-120b`, embed `Qwen/Qwen3-Embedding-8B` (all match PRD §7.2; also listed: Nemotron-3-Nano-30B-A3B, nemotron-3-super-120b-a12b, Nemotron-3-Ultra-550b-a55b, Nemotron-3.5-Super-VL)
@@ -33,9 +33,13 @@ latency (thinking off): chat ~0.3-0.5 s, embeddings ~0.6 s, gpt-oss ~0.5 s
 - Span PATCH to `redact` sets `origin: "reviewer"` and a provisional replacement; final `[Person n]` numbering is recomputed on the next GET /package.
 - Including a previously excluded finding runs deterministic redaction for that item (regex + directory), so a reviewer include can't leak.
 - CORS also allows any `https://*.vercel.app` origin (regex) besides CORS_ORIGINS.
+- Eval harness forces `LLM_CACHE=off` so latency is honest; a subject that fails twice (e.g. venue Wi-Fi DNS drop) scores as all-miss and is excluded from latency/cost.
+- `closed_model` is skipped: no BASELINE_API_KEY in .env (cut-list item 6). keyword_presidio uses real Presidio + spaCy de_core_news_md (dev dependency group only; not in the Docker image).
+- Hosting: Render web service, Docker (`backend/Dockerfile`), root dir `backend`, region Frankfurt (same region as Supabase).
 - Local dev DB: `docker run pgvector/pgvector:pg16` (container `auskunft-pg`) until the Supabase Session pooler string is in `backend/.env`.
 
 ## Contract additions (additive only; field/endpoint + reason)
+- `GET /` returns a tiny service descriptor (for host health checks). No §10 changes.
 
 ## Notes for the other track (how to run, endpoints ready, data paths)
 - **How to run the backend (10:30)**: `cd backend && uv sync && uv run uvicorn app.main:app --port 8000`. Needs `backend/.env` (DATABASE_URL = Supabase Frankfurt, already seeded). All §10.3 endpoints are implemented; `PIPELINE_MODE=stub` for now (Health says `stub`), a run takes ~60-75 s.

@@ -77,7 +77,14 @@ async def eval_system(system: str, subjects: list[dict], concurrency: int) -> di
                 pred = await asyncio.to_thread(kp.predict, subj["crm_ids"][0])
                 wall, cost = time.perf_counter() - t, 0.0
             else:
-                pred, wall, cost = await run_pipeline_subject(system, defs[system]["options"], subj)
+                for attempt in (1, 2):  # venue Wi-Fi drops DNS now and then: retry the subject once
+                    try:
+                        pred, wall, cost = await run_pipeline_subject(system, defs[system]["options"], subj)
+                        if pred["status"] == "completed" or attempt == 2:
+                            break
+                    except Exception as e:
+                        print(f"  ! {system} {subj['subject_id']} attempt {attempt}: {type(e).__name__}: {str(e)[:120]}")
+                        pred, wall, cost = {"included": [], "spans": {}, "status": "error"}, 0.0, 0.0
             sc = score_subject(subj, LABELS["spans"], pred)
             (out_dir / f"{subj['subject_id']}.json").write_text(json.dumps({**pred, "score": sc, "wall_s": wall, "cost_usd": cost},
                                                                           ensure_ascii=False, indent=1))
@@ -87,8 +94,9 @@ async def eval_system(system: str, subjects: list[dict], concurrency: int) -> di
 
     for sc, wall, cost in await asyncio.gather(*(one(s) for s in subjects)):
         scores.append(sc)
-        lats.append(wall)
-        costs.append(cost)
+        if wall > 0:  # failed subjects score as misses but don't distort latency/cost
+            lats.append(wall)
+            costs.append(cost)
     agg = aggregate(scores, lats, costs)
     d = defs.get(system, {})
     if system == "keyword_presidio":
