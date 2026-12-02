@@ -59,7 +59,7 @@ export default function InboxPage() {
           <h2 className="text-2xl font-semibold tracking-tight">Requests</h2>
           <p className="text-sm text-muted-foreground">Data-subject requests · Kesselberg Home GmbH</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <FilterPill active={filter === "open"} onClick={() => setFilter(filter === "open" ? "all" : "open")}>Open</FilterPill>
           <FilterPill active={filter === "due"} onClick={() => setFilter(filter === "due" ? "all" : "due")}>Due in &lt; 7 days</FilterPill>
           <Button variant="ghost" size="sm" onClick={() => reset.mutate()} disabled={reset.isPending} title="Reset demo data">

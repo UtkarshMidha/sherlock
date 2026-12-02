@@ -20,9 +20,17 @@ export function AuditTab({ caseId }: { caseId: string }) {
   if (isLoading) return <Skeleton className="h-64 w-full" />;
   if (isError || !data) return <p className="text-sm text-muted-foreground">Could not load the audit log. <button className="text-primary underline" onClick={() => refetch()}>Retry</button></p>;
   const rows = data.filter((e) => actor === "all" || e.actor === actor);
+  const count = (a: AuditEvent["actor"]) => data.filter((e) => e.actor === a).length;
+  const tokens = data.reduce((n, e) => n + (e.tokens ?? 0), 0);
+  const cost = data.reduce((n, e) => n + (e.cost_usd ?? 0), 0);
 
   return (
     <div className="space-y-4">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+        {([["Events", String(data.length)], ["Reviewer actions", String(count("reviewer"))], ["Agent steps", String(count("agent"))], ["Model tokens", tokens.toLocaleString("en-US")], ["Model cost", fmtUsd(cost)]] as const).map(([k, v]) => (
+          <div key={k} className="rounded-xl border bg-card p-3 shadow-sm"><p className="text-xs text-muted-foreground">{k}</p><p className="font-mono text-lg font-semibold tabular">{v}</p></div>
+        ))}
+      </div>
       <div className="flex gap-1.5">
         {(["all", "system", "agent", "reviewer"] as const).map((a) => (
           <button key={a} onClick={() => setActor(a)} aria-pressed={actor === a}
