@@ -1,5 +1,5 @@
 # Track A progress
-Last updated: 12:40
+Last updated: 13:05
 
 ## Tasks
 - [x] A0 Bootstrap & Nebius check (09:20) - how to run: `cd backend && uv sync && uv run python -m scripts.smoke_nebius`; `uv run uvicorn app.main:app --port 8000` then `curl :8000/api/health`
@@ -82,6 +82,7 @@ Key facts for the submission:
 - Benchmark: `GET /api/benchmark` serves measured results; same table in `docs/eval/results.md`.
 
 ## Requests to the other track
+- (13:05) **HOSTED BACKEND LIVE: `https://sherlock-ynnh.onrender.com`** (Render "sherlock", Docker, Frankfurt, branch track-a, real mode, Supabase Frankfurt). Set `NEXT_PUBLIC_API_BASE_URL=https://sherlock-ynnh.onrender.com` and `NEXT_PUBLIC_API_MODE=live` in the Vercel project and redeploy. CORS allows https://sherlock.vercel.app and any https://*.vercel.app. Smoke test passed twice against it (leak_check=pass, 14-36 s per run); the inbox is reset to the 3 seed cases.
 - (12:40) RENAME Auskunft -> Sherlock done on Track A. Contract strings changed (approved): benchmark system ids `auskunft` -> `sherlock`, `auskunft_no_agent` -> `sherlock_no_agent`; system labels now "Sherlock (Nemotron 3.5 Lightning)" / "Sherlock without search agent"; `GET /` service = "sherlock"; package download filename `sherlock-<case_id>.json`. Please update `BenchmarkSystemId` in `frontend/lib/types.ts` and re-copy `backend/eval/results/golden_run.json` (ids renamed). No `AUSKUNFT_*` env vars existed on the backend. CORS already allows any `https://*.vercel.app`, so the new "sherlock" Vercel project works without a backend change; `https://sherlock.vercel.app` is in `.env.example`.
 - (12:25) `backend/eval/results/golden_run.json` re-exported from the final code (run_357ddafc, 148 events, 15/15 records, QA passed, 20 s). Please copy it to `frontend/public/golden/` again for replay mode.
 - (11:50, from a live click-through of Track B's UI against the real backend) The Run tab completion banner says "leak check pending" although QA passed: the package query probably ran (404, retry 0) before the run finished. Please invalidate/refetch `getPackage` (and findings/case) on `run_completed`.
