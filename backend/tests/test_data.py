@@ -75,3 +75,13 @@ def test_abbreviated_third_party_names_redacted():
     t = "Nachbar: Klaus Becker\nUnterschrift: K. Becker"
     out = abbreviations(t, [{"start": 9, "end": 21, "kind": "third_party_person", "origin": "llm"}])
     assert [t[o["start"]:o["end"]] for o in out] == ["K. Becker"]
+
+
+def test_image_box_anchored_to_line():
+    from app.vision import place
+    # the model's word box drifted left; its line box is right: the union must still cover the true word (x 191-351)
+    b = place("Tim Krause", (74, 283, 300, 322), (40, 290, 560, 334), "Techniker: Tim Krause (Werkstatt Nord)", 820, 464)
+    assert b[0] <= 191 and b[2] >= 351 and b[1] <= 302 and b[3] >= 326
+    # word box on another line than the line box: trust the line estimate
+    b = place("Tim Krause", (74, 100, 300, 130), (40, 290, 560, 334), "Techniker: Tim Krause (Werkstatt Nord)", 820, 464)
+    assert b[1] >= 280

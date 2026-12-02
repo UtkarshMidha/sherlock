@@ -57,7 +57,8 @@ LETTER = dict(name="letter_S05.png", subject_id="S05", lines=[
     "Mit freundlichen Grüßen", "Jana Novak"])
 
 
-def draw(lines: list[str], style: str, seed: int) -> Image.Image:
+def draw(lines: list[str], style: str, seed: int, layout: dict | None = None) -> Image.Image:
+    """layout (optional, filled in): where each line was drawn, for ground-truth boxes in eval/vision_bench.py."""
     rnd = random.Random(seed)
     big = style == "letter"
     w, lh = (900, 40) if big else (820, 52)
@@ -72,14 +73,41 @@ def draw(lines: list[str], style: str, seed: int) -> Image.Image:
     for i, t in enumerate(lines):
         y = 40 + i * lh
         bold = (i == 0 and style != "letter") or (style == "chat" and "  1" in t)
-        d.text((44 + rnd.randint(0, 4), y), t, fill=(25, 25, 25) if not bold else (60, 40, 140), font=fb if bold else f)
+        x = 44 + rnd.randint(0, 4)
+        d.text((x, y), t, fill=(25, 25, 25) if not bold else (60, 40, 140), font=fb if bold else f)
+        if layout is not None:
+            layout.setdefault("lines", []).append((t, x, y, fb if bold else f))
     if style == "label":  # barcode
         x = w - 230
         for _ in range(60):
             bw = rnd.choice((2, 3, 5))
             d.rectangle((x, 50, x + bw, 120), fill=(20, 20, 20))
             x += bw + rnd.choice((2, 3))
-    return im.rotate(rnd.uniform(-1.2, 1.2), expand=False, fillcolor=bg)
+    angle = rnd.uniform(-1.2, 1.2)
+    if layout is not None:
+        layout.update(angle=angle, size=(w, h))
+    return im.rotate(angle, expand=False, fillcolor=bg)
+
+
+def truth_boxes(layout: dict, text: str) -> list[tuple[int, int, int, int]]:
+    """Axis-aligned box of every occurrence of text after the small rotation (PIL rotates counter-clockwise)."""
+    import math
+    probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    (w, h), a = layout["size"], math.radians(layout["angle"])
+    cx, cy = w / 2, h / 2
+    out = []
+    for line, x, y, font in layout["lines"]:
+        i = line.find(text)
+        while i >= 0:
+            x0 = probe.textbbox((x, y), line[:i], font=font)[2] if i else x
+            bx = probe.textbbox((x0, y), text, font=font)
+            pts = [(px, py) for px in (bx[0], bx[2]) for py in (bx[1], bx[3])]
+            rot = [(cx + (px - cx) * math.cos(a) + (py - cy) * math.sin(a), cy - (px - cx) * math.sin(a) + (py - cy) * math.cos(a))
+                   for px, py in pts]
+            out.append((int(min(p[0] for p in rot)), int(min(p[1] for p in rot)),
+                        math.ceil(max(p[0] for p in rot)), math.ceil(max(p[1] for p in rot))))
+            i = line.find(text, i + 1)
+    return out
 
 
 def spans_for(text: str, third: dict, own_owner: str | None) -> list[dict]:

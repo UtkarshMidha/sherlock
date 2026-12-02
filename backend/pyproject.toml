@@ -25,6 +25,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "anthropic>=2.16.0",
     "de-core-news-md",
     "presidio-analyzer>=2.2.362",
     "pytest>=9.2.0",

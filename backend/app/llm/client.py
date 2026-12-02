@@ -106,14 +106,21 @@ _clients: dict[str, AsyncOpenAI] = {}
 _sem: asyncio.Semaphore | None = None
 
 
-def client_for(model: str) -> AsyncOpenAI:
-    closed = settings.baseline_model and model == settings.baseline_model
-    key = "baseline" if closed else "nebius"
+def is_openai(model: str) -> bool:
+    """Nebius ids are org/model ("openai/gpt-oss-120b" is Nebius); a bare id that is not Claude is OpenAI (eval only)."""
+    return "/" not in model and not model.startswith("claude-")
+
+
+def client_for(model: str, backup: bool = False) -> AsyncOpenAI:
+    closed = bool(settings.baseline_model and model == settings.baseline_model)
+    key = ("baseline" if closed else "openai" if is_openai(model) else "nebius") + ("_b" if backup else "")
     if key not in _clients:
-        _clients[key] = AsyncOpenAI(
-            base_url=settings.baseline_base_url if closed else settings.nebius_base_url,
-            api_key=(settings.baseline_api_key if closed else settings.nebius_api_key) or "missing",
-            timeout=60, max_retries=0)
+        url, api_key = {"baseline": (settings.baseline_base_url, settings.baseline_api_key),
+                        "openai": ("https://api.openai.com/v1/", settings.openai_api_key),
+                        "openai_b": ("https://api.openai.com/v1/", settings.openai_api_key_secondary),
+                        "nebius": (settings.nebius_base_url, settings.nebius_api_key),
+                        "nebius_b": (settings.nebius_base_url, settings.nebius_api_key_backup)}[key]
+        _clients[key] = AsyncOpenAI(base_url=url, api_key=api_key or "missing", timeout=120, max_retries=0)
     return _clients[key]
 
 
@@ -130,7 +137,23 @@ RETRYABLE = (openai.RateLimitError, openai.APITimeoutError, openai.APIConnection
 @retry(retry=retry_if_exception_type(RETRYABLE), wait=wait_exponential(min=1, max=8), stop=stop_after_attempt(3), reraise=True)
 async def _create(params: dict) -> ChatCompletion:
     async with _sema():
-        return await client_for(params["model"]).chat.completions.create(**params)
+        if params["model"].startswith("claude-"):  # eval baseline via the official Anthropic SDK
+            from app.llm import anthropic_adapter
+            try:
+                return await anthropic_adapter.create(params)
+            except Exception as e:  # the adapter's SDK retries itself; surface like any LLM failure
+                raise LLMError(f"{type(e).__name__}: {str(e)[:200]}") from e
+        if is_openai(params["model"]):  # current OpenAI chat models: max_completion_tokens, default temperature only
+            params = {k: v for k, v in params.items() if k != "temperature"}
+            params["max_completion_tokens"] = params.pop("max_tokens", 1024)
+            params.setdefault("reasoning_effort", "none")  # same footing as Nemotron (thinking off)
+        try:
+            return await client_for(params["model"]).chat.completions.create(**params)
+        except (openai.AuthenticationError, openai.PermissionDeniedError, *RETRYABLE):
+            backup = settings.openai_api_key_secondary if is_openai(params["model"]) else settings.nebius_api_key_backup
+            if not backup:
+                raise
+            return await client_for(params["model"], backup=True).chat.completions.create(**params)
 
 
 async def complete(step: str, params: dict) -> ChatCompletion:
@@ -205,7 +228,12 @@ async def chat_tools(step: str, messages: list[dict], tools: list[dict], *, mode
 @retry(retry=retry_if_exception_type(RETRYABLE), wait=wait_exponential(min=1, max=8), stop=stop_after_attempt(3), reraise=True)
 async def _embed_batch(batch: list[str]) -> CreateEmbeddingResponse:
     async with _sema():
-        return await client_for(settings.model_embed).embeddings.create(model=settings.model_embed, input=batch)
+        try:
+            return await client_for(settings.model_embed).embeddings.create(model=settings.model_embed, input=batch)
+        except (openai.AuthenticationError, openai.PermissionDeniedError, *RETRYABLE):
+            if not settings.nebius_api_key_backup:
+                raise
+            return await client_for(settings.model_embed, backup=True).embeddings.create(model=settings.model_embed, input=batch)
 
 
 async def embed(texts: list[str], step: str = "embed") -> list[list[float]]:

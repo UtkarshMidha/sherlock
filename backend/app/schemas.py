@@ -24,7 +24,8 @@ StepId = Literal["intake", "resolve", "search", "classify", "redact", "compose",
 FoundBy = Literal["identifier", "thread", "agent_search"]
 QACheckId = Literal["leak_check", "completeness", "deadline", "review_resolved", "judge"]
 QAStatus = Literal["pass", "warn", "fail", "skipped"]
-BenchmarkSystemId = Literal["sherlock", "sherlock_no_agent", "keyword_presidio", "closed_model", "open_large"]
+BenchmarkSystemId = Literal["sherlock", "sherlock_no_agent", "keyword_presidio", "closed_model", "open_large",
+                            "closed_haiku", "closed_openai", "closed_sonnet", "nemotron_super"]  # last three: additive (eval baselines)
 
 
 class M(BaseModel):
@@ -322,11 +323,33 @@ class BenchmarkDataset(M):
     gold_third_party_spans: int
 
 
+class VisionModelResult(M):  # additive: eval/vision_bench.py (image reading role)
+    model: str
+    label: str
+    transcription_accuracy: float
+    names_fully_hidden: int
+    names_total: int
+    mean_coverage: float
+    overshoot_ratio: float
+    latency_transcribe_p50_s: float
+    latency_locate_p50_s: float
+    cost_usd_per_image: float
+    errors: int
+
+
+class VisionBenchmark(M):
+    generated_at: str
+    images: int
+    repeats: int
+    models: list[VisionModelResult]
+
+
 class BenchmarkResult(M):
     generated_at: str
     measured: bool
     dataset: BenchmarkDataset
     systems: list[BenchmarkSystem]
+    vision: VisionBenchmark | None = None  # additive
 
 
 # RunEvent is a discriminated union; events are stored and sent as plain dicts.

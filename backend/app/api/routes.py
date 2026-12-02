@@ -387,8 +387,13 @@ def audit(case_id: str) -> list[s.AuditEvent]:
 
 # ---- benchmark, golden export --------------------------------------------------
 def load_benchmark() -> dict | None:
-    p = RESULTS / "latest.json"
-    return json.loads(p.read_text()) if p.exists() else None
+    p, v = RESULTS / "latest.json", RESULTS / "vision.json"
+    if not p.exists():
+        return None
+    b = json.loads(p.read_text())
+    if v.exists():
+        b["vision"] = json.loads(v.read_text())
+    return b
 
 
 @router.get("/benchmark", response_model=s.BenchmarkResult)

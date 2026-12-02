@@ -11,13 +11,14 @@ DATA_DIR = BACKEND_DIR / "data"
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=BACKEND_DIR / ".env", extra="ignore", env_ignore_empty=True)
 
+    nebius_api_key_backup: str = ""  # used when the primary key fails (auth, rate limit, outage)
     nebius_api_key: str = ""
     nebius_base_url: str = "https://api.tokenfactory.nebius.com/v1/"
     model_agent: str = "nvidia/Nemotron-3_5-Lightning"
     model_embed: str = "Qwen/Qwen3-Embedding-8B"
     model_judge: str = "openai/gpt-oss-120b"
     model_vision: str = "nvidia/Nemotron-3.5-Super-VL"
-    pricing_json: str = '{"nvidia/Nemotron-3_5-Lightning":[0.06,0.24],"openai/gpt-oss-120b":[0.15,0.60],"Qwen/Qwen3-Embedding-8B":[0.01,0],"nvidia/Nemotron-3.5-Super-VL":[0.10,0.40]}'
+    pricing_json: str = '{"nvidia/Nemotron-3_5-Lightning":[0.06,0.24],"openai/gpt-oss-120b":[0.15,0.60],"Qwen/Qwen3-Embedding-8B":[0.01,0],"nvidia/Nemotron-3.5-Super-VL":[0.30,0.90],"nvidia/nemotron-3-super-120b-a12b":[0.30,0.90],"claude-haiku-5-5":[0.10,0.50],"claude-sonnet-5-5":[2.00,10.00],"gpt-5.4-mini":[0.75,4.50]}'
     provider_label: str = "Nebius Token Factory"
     endpoint_label: str = "serverless"
     data_residency_label: str = "Global (serverless)"
@@ -40,6 +41,11 @@ class Settings(BaseSettings):
     public_api_base_url: str = "http://localhost:8000"
     n8n_outbound_webhook_url: str = ""
 
+    # Eval baselines only (synthetic data, PRD rule 3): closed models never run in the product path.
+    openai_api_key: str = ""
+    openai_api_key_secondary: str = ""
+    anthropic_api_key: str = ""
+    openai_model: str = ""  # chosen from the key's model list when the key is added
     baseline_base_url: str = "https://api.openai.com/v1/"
     baseline_api_key: str = ""
     baseline_model: str = ""

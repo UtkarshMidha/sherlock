@@ -26,6 +26,21 @@ def system_defs() -> dict:
         "closed_model": {"label": f"Same pipeline on {settings.baseline_model or 'closed model'}", "model": settings.baseline_model or None,
                          "provider": "OpenAI (closed, US)", "options": {"agent_model": settings.baseline_model},
                          "notes": "Closed-model baseline, synthetic data only"},
+        # Closed baselines, same tier as Nemotron 3.5 Lightning (small/fast) plus one larger reference. Only the agent
+        # model is swapped (intake, resolve, search agent, classify, redaction proposals, summaries); image reading
+        # stays on Nemotron VL so the vision model does not distort the comparison (see eval/vision_bench.py).
+        "closed_haiku": {"label": "Same pipeline on Claude Haiku 5.5", "model": "claude-haiku-5-5",
+                         "provider": "Anthropic API (closed)", "options": {"agent_model": "claude-haiku-5-5"},
+                         "notes": "Closed small-tier baseline, synthetic data only, thinking off"},
+        "closed_openai": {"label": f"Same pipeline on {settings.openai_model or 'OpenAI'}", "model": settings.openai_model or None,
+                          "provider": "OpenAI API (closed)", "options": {"agent_model": settings.openai_model},
+                          "notes": "Closed small-tier baseline, synthetic data only"},
+        "nemotron_super": {"label": "Same pipeline on Nemotron 3 Super 120B", "model": "nvidia/nemotron-3-super-120b-a12b",
+                           "provider": settings.provider_label, "options": {"agent_model": "nvidia/nemotron-3-super-120b-a12b"},
+                           "notes": "Larger open-weight Nemotron, the tier counterpart of Claude Sonnet"},
+        "closed_sonnet": {"label": "Same pipeline on Claude Sonnet 5.5", "model": "claude-sonnet-5-5",
+                          "provider": "Anthropic API (closed)", "options": {"agent_model": "claude-sonnet-5-5"},
+                          "notes": "Closed larger-tier reference, synthetic data only, thinking between tools only"},
         "open_large": {"label": "Same pipeline on gpt-oss-120b", "model": settings.model_judge, "provider": settings.provider_label,
                        "options": {"agent_model": settings.model_judge}, "notes": "Larger open model as the agent"},
     }
@@ -137,9 +152,16 @@ async def main(systems: list[str], subject_ids: list[str] | None, concurrency: i
         if sys_id == "closed_model" and not (settings.baseline_model and settings.baseline_api_key):
             print("skip closed_model: BASELINE_MODEL / BASELINE_API_KEY not set")
             continue
+        if sys_id in ("closed_haiku", "closed_sonnet") and not settings.anthropic_api_key:
+            print(f"skip {sys_id}: ANTHROPIC_API_KEY not set")
+            continue
+        if sys_id == "closed_openai" and not (settings.openai_api_key and settings.openai_model):
+            print("skip closed_openai: OPENAI_API_KEY / OPENAI_MODEL not set")
+            continue
         print(f"== {sys_id}")
         keep[sys_id] = await eval_system(sys_id, subjects, concurrency)
-    order = ["sherlock", "sherlock_no_agent", "keyword_presidio", "closed_model", "open_large"]
+    order = ["sherlock", "sherlock_no_agent", "keyword_presidio", "closed_haiku", "closed_openai", "closed_model", "open_large",
+             "nemotron_super", "closed_sonnet"]
     gold_items = sum(len(s["gold_items"]) for s in LABELS["subjects"])
     tp_spans = sum(1 for s in LABELS["subjects"] for g in s["gold_items"] for sp in LABELS["spans"].get(g["item_id"], [])
                    if sp["owner"] not in s["person_ids"])
