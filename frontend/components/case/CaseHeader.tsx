@@ -38,7 +38,7 @@ export function CaseHeader({ c, tab, setTab }: { c: CaseDetail; tab: Tab; setTab
   } else if (!hasRun || c.status === "failed") {
     primary = (
       <Button onClick={() => start.mutate()} disabled={!c.identity_verified || start.isPending} title={c.identity_verified ? undefined : "Verify identity first"}>
-        <Play /> {c.status === "failed" ? "Re-run" : "Run Auskunft"}
+        <Play /> {c.status === "failed" ? "Re-run" : "Run Sherlock"}
       </Button>
     );
   } else if (c.status === "review") {
@@ -107,7 +107,7 @@ function IdentityBadge({ c }: { c: CaseDetail }) {
           <DialogHeader>
             <DialogTitle>Verify the requester&apos;s identity</DialogTitle>
             <DialogDescription>
-              Art. 12(6) GDPR: confirm identity before disclosing any data. Auskunft does not run until a human has verified it.
+              Art. 12(6) GDPR: confirm identity before disclosing any data. Sherlock does not run until a human has verified it.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3 text-sm">

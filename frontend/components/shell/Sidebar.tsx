@@ -20,7 +20,7 @@ export function Sidebar() {
   return (
     <aside className="no-print sticky top-0 flex h-screen w-60 shrink-0 flex-col border-r bg-sidebar">
       <div className="px-6 pt-6 pb-8">
-        <Link href="/" className="text-lg font-semibold tracking-tight">Auskunft</Link>
+        <Link href="/" className="text-lg font-semibold tracking-tight">Sherlock</Link>
         <p className="text-xs text-muted-foreground">GDPR access-request autopilot</p>
       </div>
       <nav className="flex flex-col gap-0.5 px-3">

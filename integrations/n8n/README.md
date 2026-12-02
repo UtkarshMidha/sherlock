@@ -1,16 +1,16 @@
 # n8n workflows
 
-Two workflows connect Auskunft to a mailbox. Both use synthetic data only.
+Two workflows connect Sherlock to a mailbox. Both use synthetic data only.
 
 | File | Trigger | What it does |
 |---|---|---|
-| `dsar-intake.json` | `POST /webhook/dsar-intake` | Maps an inbound email to `CreateCaseRequest` and calls `POST {API}/api/intake/email`. The case appears in the Auskunft inbox within 5 s. |
-| `on-approval.json` | `POST /webhook/auskunft-approved` | Receives the backend's `package_approved` event and emails the privacy team (stands in for sending the response). |
+| `dsar-intake.json` | `POST /webhook/dsar-intake` | Maps an inbound email to `CreateCaseRequest` and calls `POST {API}/api/intake/email`. The case appears in the Sherlock inbox within 5 s. |
+| `on-approval.json` | `POST /webhook/sherlock-approved` | Receives the backend's `package_approved` event and emails the privacy team (stands in for sending the response). |
 
 ## Setup
 
 1. In n8n: **Workflows → Import from file**, import both JSON files.
-2. In **Create case in Auskunft**, replace `https://YOUR-AUSKUNFT-BACKEND` with the public backend URL.
+2. In **Create case in Sherlock**, replace `https://YOUR-SHERLOCK-BACKEND` with the public backend URL.
 3. In **Notify team (mock send)**, pick SMTP credentials (any test SMTP works), or swap the node for Gmail or Slack.
 4. Activate both workflows. Copy the production webhook URL of **Package approved** into the backend's `N8N_OUTBOUND_WEBHOOK_URL`.
 5. Optional: replace the intake Webhook node with an **Email Trigger (IMAP)** node on the DPO mailbox. The Code node already accepts IMAP fields (`from`, `subject`, `text`, `date`).
@@ -38,5 +38,5 @@ Expected response: `{"ok":true,"case_id":"case_...","status":"new",...}`. The ca
 Approval event (sent by the backend, PRD §9.8):
 
 ```json
-{"event":"package_approved","case_id":"case_0004","requester_name":"Anna Schmidt","requester_email":"anna.schmidt@example.org","due_at":"2027-01-02T12:58:03Z","export_url":"https://YOUR-AUSKUNFT-BACKEND/api/cases/case_0004/export.json"}
+{"event":"package_approved","case_id":"case_0004","requester_name":"Anna Schmidt","requester_email":"anna.schmidt@example.org","due_at":"2027-01-02T12:58:03Z","export_url":"https://YOUR-SHERLOCK-BACKEND/api/cases/case_0004/export.json"}
 ```

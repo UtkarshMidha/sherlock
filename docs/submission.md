@@ -1,10 +1,10 @@
-# Auskunft: submission answers
+# Sherlock: submission answers
 
 > Working draft. Every number marked **TODO** is filled in from Track A's measured eval (`backend/eval/results/latest.md`). Do not submit a TODO. Numbers marked *(verify)* come from desk research and must be checked against the source before they go on a slide.
 
 **Links**
-- Live product: https://auskunft.vercel.app (live backend URL: TODO)
-- Replay fallback (works with the backend off): https://auskunft.vercel.app, Settings → Replay
+- Live product: https://sherlock.vercel.app (live backend URL: TODO)
+- Replay fallback (works with the backend off): https://sherlock.vercel.app, Settings → Replay
 - Pitch slides: TODO
 - Repo: https://github.com/NishankKS/NishankKS-Auskunft
 - Eval table: `docs/eval/results.md`
@@ -19,7 +19,7 @@
 
 **How often, and what they do today.** Each request means searching mailboxes, the CRM, the shop, tickets, chat and call notes by hand, deciding which records belong to *this* person when names collide, blacking out everyone else, mapping it to the record of processing activities, and drafting the letter. TODO: one DPO quote, hours per request and requests per month from our own conversations. Two ways to fail: miss data (complaints, damages under Art. 82, fines up to 4% of turnover under Art. 83(5)(b)) or send someone else's data, which is itself a reportable breach (Art. 33). The tempting shortcut, pasting mailboxes into a consumer chatbot, creates a new transfer risk.
 
-**What Auskunft does.** An access request arrives by email. Auskunft identifies the requester (and excludes look-alikes with the same name), searches seven systems, including an agent that finds indirect references such as "the blender lady from Altona", classifies every candidate record with a verbatim evidence quote, redacts third parties at span level, and drafts the complete Art. 15 package in German with an English preview. A human verifies identity before the run and approves before anything is sent.
+**What Sherlock does.** An access request arrives by email. Sherlock identifies the requester (and excludes look-alikes with the same name), searches seven systems, including an agent that finds indirect references such as "the blender lady from Altona", classifies every candidate record with a verbatim evidence quote, redacts third parties at span level, and drafts the complete Art. 15 package in German with an English preview. A human verifies identity before the run and approves before anything is sent.
 
 **Would they pay.** Pricing hypothesis (to validate): Starter €149/month (10 requests), Business €499/month (50 requests, API/n8n), DPO Partner €12 per request, white-label. The pricing page links to Stripe test-mode Payment Links (TODO: add the links). TODO: willingness-to-pay signal from DPO conversations.
 
@@ -45,7 +45,7 @@ Dataset: 12 synthetic requesters, 650 records across 7 systems, 133 gold items, 
 
 | System | Item recall | Item precision | Different-person records | Third-party leaks | Redaction F1 | $ per request | Median s |
 |---|---|---|---|---|---|---|---|
-| **Auskunft (Nemotron 3.5 Lightning)** | **0.98** | **1.00** | **0** | **0** | 0.90 | **$0.0038** | 49.6 |
+| **Sherlock (Nemotron 3.5 Lightning)** | **0.98** | **1.00** | **0** | **0** | 0.90 | **$0.0038** | 49.6 |
 | Without the search agent (ablation) | 0.91 | 1.00 | 0 | 0 | 0.93 | $0.0016 | 11.9 |
 | Keyword search + Presidio (today's practice) | 0.78 | 0.90 | 12 | 113 | 0.31 | $0 | 0.3 |
 | Same pipeline on gpt-oss-120b (larger open model) | 1.00 | 0.72 | 8 | 0 | 1.00 | $0.0215 | 47.2 |
@@ -68,7 +68,7 @@ Full table: `docs/eval/results.md` (source `backend/eval/results/latest.json`). 
 
 ## 5. NVIDIA Nemotron bounty
 
-NVIDIA Nemotron 3.5 Lightning is the agent brain of Auskunft. It:
+NVIDIA Nemotron 3.5 Lightning is the agent brain of Sherlock. It:
 1. extracts the request into a structured profile;
 2. adjudicates identity between same-name customers;
 3. runs a bounded, tool-using search (at most 8 tool calls) for indirect references the identifier sweep misses: descriptions, nicknames, product plus place;

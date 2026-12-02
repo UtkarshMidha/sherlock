@@ -18,7 +18,7 @@ export type StepId = "intake" | "resolve" | "search" | "classify" | "redact" | "
 export type FoundBy = "identifier" | "thread" | "agent_search";
 export type QACheckId = "leak_check" | "completeness" | "deadline" | "review_resolved" | "judge";
 export type QAStatus = "pass" | "warn" | "fail" | "skipped";
-export type BenchmarkSystemId = "auskunft" | "auskunft_no_agent" | "keyword_presidio" | "closed_model" | "open_large";
+export type BenchmarkSystemId = "sherlock" | "sherlock_no_agent" | "keyword_presidio" | "closed_model" | "open_large";
 
 export interface Health {
   status: "ok";

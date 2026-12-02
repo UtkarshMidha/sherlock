@@ -49,7 +49,7 @@ export function FindingsTab({ c }: { c: CaseDetail }) {
   const [openItem, setOpenItem] = useState<string | null>(null);
   const patch = usePatchFinding(c.id);
 
-  if (!c.latest_run_id) return <Empty>No findings yet. Run Auskunft first.</Empty>;
+  if (!c.latest_run_id) return <Empty>No findings yet. Run Sherlock first.</Empty>;
   if (running) return <Empty>The run is still in progress. Findings appear when it completes.</Empty>;
   if (isLoading) return <Skeleton className="h-64 w-full" />;
   if (isError || !data) return <Empty>Could not load findings. <button className="text-primary underline" onClick={() => refetch()}>Retry</button></Empty>;

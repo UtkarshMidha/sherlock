@@ -63,7 +63,7 @@
 }
 
 :root {
-  /* Auskunft theme tokens. All colours and radii live here (PRD 12.2). Light only. */
+  /* Sherlock theme tokens. All colours and radii live here (PRD 12.2). Light only. */
   --background: #ffffff;
   --foreground: #18181b; /* zinc-900 */
   --card: #ffffff;

@@ -17,7 +17,7 @@ export default function BenchmarkPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="text-2xl font-semibold tracking-tight">Benchmark</h2>
-          <p className="text-sm text-muted-foreground">Auskunft vs what a DPO does by hand today, on a labelled synthetic dataset.</p>
+          <p className="text-sm text-muted-foreground">Sherlock vs what a DPO does by hand today, on a labelled synthetic dataset.</p>
         </div>
         {data && (
           data.measured
@@ -37,7 +37,7 @@ export default function BenchmarkPage() {
 }
 
 function BenchmarkBody({ data }: { data: BenchmarkResult }) {
-  const ours = data.systems.find((s) => s.id === "auskunft");
+  const ours = data.systems.find((s) => s.id === "sherlock");
   return (
     <div className="relative space-y-6">
       {!data.measured && (
@@ -126,7 +126,7 @@ function BenchmarkTable({ systems }: { systems: BenchmarkSystem[] }) {
         </thead>
         <tbody>
           {systems.map((s) => (
-            <tr key={s.id} className={cn("border-t", s.id === "auskunft" && "bg-info-soft/60")}>
+            <tr key={s.id} className={cn("border-t", s.id === "sherlock" && "bg-info-soft/60")}>
               <td className="px-3 py-2.5">
                 <div className="font-medium">{s.label}</div>
                 <div className="text-xs text-muted-foreground">{[s.provider, s.notes].filter(Boolean).join(" · ") || "–"}</div>

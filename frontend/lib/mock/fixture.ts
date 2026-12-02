@@ -668,8 +668,8 @@ export const fixture: GoldenRun = {
     measured: false,
     dataset: { subjects: 12, items: 650, gold_items: 210, gold_third_party_spans: 380 },
     systems: [
-      { id: "auskunft", label: "Auskunft (Nemotron 3.5 Lightning)", model: AGENT_MODEL, provider: "Nebius Token Factory", item_recall: 0.97, item_precision: 0.96, item_f1: 0.965, wrong_person_items: 0, redaction_recall: 0.96, redaction_precision: 0.93, redaction_f1: 0.945, leaks: 0, over_redactions: 2, latency_p50_s: 58.0, cost_per_request_usd: 0.008, notes: null },
-      { id: "auskunft_no_agent", label: "Without search agent", model: AGENT_MODEL, provider: "Nebius Token Factory", item_recall: 0.88, item_precision: 0.97, item_f1: 0.923, wrong_person_items: 0, redaction_recall: 0.96, redaction_precision: 0.93, redaction_f1: 0.945, leaks: 0, over_redactions: 2, latency_p50_s: 41.0, cost_per_request_usd: 0.006, notes: "Ablation" },
+      { id: "sherlock", label: "Sherlock (Nemotron 3.5 Lightning)", model: AGENT_MODEL, provider: "Nebius Token Factory", item_recall: 0.97, item_precision: 0.96, item_f1: 0.965, wrong_person_items: 0, redaction_recall: 0.96, redaction_precision: 0.93, redaction_f1: 0.945, leaks: 0, over_redactions: 2, latency_p50_s: 58.0, cost_per_request_usd: 0.008, notes: null },
+      { id: "sherlock_no_agent", label: "Without search agent", model: AGENT_MODEL, provider: "Nebius Token Factory", item_recall: 0.88, item_precision: 0.97, item_f1: 0.923, wrong_person_items: 0, redaction_recall: 0.96, redaction_precision: 0.93, redaction_f1: 0.945, leaks: 0, over_redactions: 2, latency_p50_s: 41.0, cost_per_request_usd: 0.006, notes: "Ablation" },
       { id: "keyword_presidio", label: "Keyword search + Presidio", model: null, provider: null, item_recall: 0.71, item_precision: 0.78, item_f1: 0.744, wrong_person_items: 23, redaction_recall: 0.62, redaction_precision: 0.55, redaction_f1: 0.583, leaks: 141, over_redactions: 37, latency_p50_s: 1.2, cost_per_request_usd: 0.0, notes: "What a DPO does by hand" },
     ],
   },

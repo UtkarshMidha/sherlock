@@ -7,7 +7,7 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Auskunft · GDPR access-request autopilot",
+  title: "Sherlock · GDPR access-request autopilot",
   description: "Finds every record about a requester, redacts third parties and drafts the Art. 15 response for human approval.",
 };
 

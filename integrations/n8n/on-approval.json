@@ -1,10 +1,10 @@
 {
-  "name": "Auskunft - on approval",
+  "name": "Sherlock - on approval",
   "nodes": [
     {
       "parameters": {
         "httpMethod": "POST",
-        "path": "auskunft-approved",
+        "path": "sherlock-approved",
         "options": {}
       },
       "id": "b2e1d7f3-2c2e-4b63-8d2f-000000000001",
@@ -12,7 +12,7 @@
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [0, 0],
-      "webhookId": "auskunft-approved"
+      "webhookId": "sherlock-approved"
     },
     {
       "parameters": {

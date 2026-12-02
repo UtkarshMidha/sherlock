@@ -17,7 +17,7 @@ export const config = {
 export function getApiMode(): ApiMode {
   if (typeof window !== "undefined") {
     try {
-      const m = window.localStorage.getItem("auskunft.apiMode");
+      const m = window.localStorage.getItem("sherlock.apiMode");
       if (m === "mock" || m === "live" || m === "replay") return m;
     } catch {}
   }
@@ -26,8 +26,8 @@ export function getApiMode(): ApiMode {
 
 export function setApiModeOverride(m: ApiMode | null) {
   try {
-    if (m) window.localStorage.setItem("auskunft.apiMode", m);
-    else window.localStorage.removeItem("auskunft.apiMode");
+    if (m) window.localStorage.setItem("sherlock.apiMode", m);
+    else window.localStorage.removeItem("sherlock.apiMode");
   } catch {}
   window.location.reload();
 }

@@ -39,10 +39,10 @@ export function RunTab({ c, setTab }: { c: CaseDetail; setTab: (t: Tab) => void 
     return (
       <div className="rounded-xl border border-dashed p-12 text-center">
         <p className="text-sm text-muted-foreground">
-          {c.identity_verified ? "No run yet. Start Auskunft to search all systems for this requester." : "Verify the requester's identity first, then run Auskunft."}
+          {c.identity_verified ? "No run yet. Start Sherlock to search all systems for this requester." : "Verify the requester's identity first, then run Sherlock."}
         </p>
         <Button className="mt-4" onClick={() => start.mutate()} disabled={!c.identity_verified || start.isPending}>
-          <Play /> Run Auskunft
+          <Play /> Run Sherlock
         </Button>
       </div>
     );

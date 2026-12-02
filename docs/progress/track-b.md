@@ -12,17 +12,18 @@ Last updated: 10:50 (Berlin)
 - [x] B7 Pricing (Stripe links from NEXT_PUBLIC_STRIPE_LINK_*; buttons disabled until set)
 - [x] B8 n8n: integrations/n8n/dsar-intake.json, on-approval.json, README (curl test)
 - [ ] B9 Live integration (CP1/CP2)
-- [~] B10 Vercel deployed: https://auskunft.vercel.app (NEXT_PUBLIC_API_MODE=replay, fixture fallback until golden_run.json lands). Redeploy: `cd frontend && npx vercel deploy --prod --yes --build-env NEXT_PUBLIC_API_MODE=live --build-env NEXT_PUBLIC_API_BASE_URL=<backend>`
+- [~] B10 Vercel deployed: https://sherlock.vercel.app (NEXT_PUBLIC_API_MODE=replay, fixture fallback until golden_run.json lands). Redeploy: `cd frontend && npx vercel deploy --prod --yes --build-env NEXT_PUBLIC_API_MODE=live --build-env NEXT_PUBLIC_API_BASE_URL=<backend>`
 - [x] B11 Audit tab (actor filter) + Settings (policy, threshold, data-source switch live/replay/mock)
 - [ ] B12 Polish
 - [~] Extra: docs/submission.md drafted (numbers TODO); slides after CP2; Vercel deploy BLOCKED on login
 
 ## Decisions (assumptions, deviations from the PRD)
+- **Rename Auskunft -> Sherlock (approved contract change)**: brand renamed in all Track B paths (UI, metadata, n8n workflow names and webhook paths `sherlock-approved` / `sherlock-dsar-intake`, docs). Contract strings: BenchmarkSystemId `sherlock` / `sherlock_no_agent`; localStorage key `sherlock.apiMode`; JSON download `sherlock_<case>.json`. German legal text (Auskunftsersuchen, "Recht auf Auskunft", "Ihre Auskunft nach Art. 15") is kept verbatim, so span offsets are unchanged. The GitHub repo URL `NishankKS-Auskunft` is kept (renaming the repo is the owner's call). No `AUSKUNFT_*` env vars existed on the frontend.
 - `create-next-app@latest` installed **Next.js 16.4** (PRD says 15). Kept it; disabled `cacheComponents`/`partialPrefetching` (the whole UI is client-rendered against an external API).
 - shadcn style `radix-nova` (Tailwind v4). Theme tokens (zinc + indigo-600 accent, semantic success/warning/danger, redaction pill, requester highlight) all live in `app/globals.css`. Light only.
 - Toasts use `sonner` directly (shadcn's wrapper depends on next-themes).
 - Mock and replay share one in-memory engine (`lib/mock/engine.ts`). Replay loads `/golden/golden_run.json` and falls back to the fixture if it is missing.
-- Runtime mode override: `localStorage["auskunft.apiMode"]` (set by the "Switch to replay" button in the backend-unreachable banner), so stage can fall back to replay without a redeploy.
+- Runtime mode override: `localStorage["sherlock.apiMode"]` (set by the "Switch to replay" button in the backend-unreachable banner), so stage can fall back to replay without a redeploy.
 - Repo root `.gitignore` ignores `.env.*`, so `frontend/.env.example` is force-added (`git add -f`). `frontend/.gitignore` has `!.env.example`.
 - Model + region label shown in the sidebar footer, read from `GET /api/health` (never hard-coded).
 - Fixture self-check: `npx tsx scripts/check-fixture.ts` (span offsets, BMP, reserved domains, H7 offsets = PRD §10.5).
@@ -37,7 +38,7 @@ Last updated: 10:50 (Berlin)
 - In live mode the browser calls `NEXT_PUBLIC_API_BASE_URL` directly, so CORS must allow the Vercel origin too (add it to `CORS_ORIGINS` when we deploy).
 
 ## Requests to the other track
-- Please add `https://auskunft.vercel.app` to `CORS_ORIGINS` on the hosted backend.
+- Please add `https://sherlock.vercel.app` to `CORS_ORIGINS` on the hosted backend.
 - For the stage demo the backend must be publicly reachable (not localhost). Please post the public backend URL here.
 
 ## Blockers
