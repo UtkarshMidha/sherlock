@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T10:25:11Z",
+ "generated_at": "2026-12-02T10:32:26Z",
  "measured": true,
  "dataset": {
   "subjects": 12,
@@ -61,6 +61,24 @@
    "latency_p50_s": 0.3,
    "cost_per_request_usd": 0.0,
    "notes": "What a DPO does by hand today"
+  },
+  {
+   "id": "open_large",
+   "label": "Same pipeline on gpt-oss-120b",
+   "model": "openai/gpt-oss-120b",
+   "provider": "Nebius Token Factory",
+   "item_recall": 1.0,
+   "item_precision": 0.7151,
+   "item_f1": 0.8339,
+   "wrong_person_items": 8,
+   "redaction_recall": 1.0,
+   "redaction_precision": 0.9948,
+   "redaction_f1": 0.9974,
+   "leaks": 0,
+   "over_redactions": 0,
+   "latency_p50_s": 47.18,
+   "cost_per_request_usd": 0.021458,
+   "notes": "Larger open model as the agent"
   }
  ]
 }
