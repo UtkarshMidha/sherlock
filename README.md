@@ -28,9 +28,9 @@ blacks out other people and drafts the full response for a human to approve.
 
 ## 🎬 Demo video
 
-[![Watch the 2-minute Sherlock demo](docs/media/poster.png)](docs/media/sherlock-demo.mp4)
+https://github.com/user-attachments/assets/b91daf10-fa70-4872-8412-f77ddfdc0ca0
 
-**[▶ Watch the demo (2:13, with voiceover)](docs/media/sherlock-demo.mp4)** · [Google Drive mirror](https://drive.google.com/file/d/1p14_ULm70mOiAkDd9-G20l-KiClQI2Ou/view)
+*2:13 with voiceover · [Google Drive mirror](https://drive.google.com/file/d/1p14_ULm70mOiAkDd9-G20l-KiClQI2Ou/view)*
 
 ## 📊 Results
 
