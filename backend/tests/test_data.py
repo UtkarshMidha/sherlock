@@ -60,3 +60,11 @@ def test_subjects():
     for c in ["email_E0131", "crm_C-20931", "order_A-77990", "email_E0140"]:
         assert c in s01["confusable_items"]
     assert sum(1 for s in subs if s["confusable_items"]) >= 6
+
+
+def test_company_mailboxes_never_redacted():
+    from types import SimpleNamespace as P
+
+    from app.pipeline.redact import plausible
+    assert not plausible(P(text="logistik@kesselberg-home.example", kind="email"))
+    assert plausible(P(text="k.becker@example.net", kind="email"))

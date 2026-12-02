@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T10:32:26Z",
+ "generated_at": "2026-12-02T10:43:50Z",
  "measured": true,
  "dataset": {
   "subjects": 12,
@@ -13,17 +13,17 @@
    "label": "Auskunft (Nemotron 3.5 Lightning)",
    "model": "nvidia/Nemotron-3_5-Lightning",
    "provider": "Nebius Token Factory",
-   "item_recall": 0.985,
+   "item_recall": 1.0,
    "item_precision": 1.0,
-   "item_f1": 0.9924,
+   "item_f1": 1.0,
    "wrong_person_items": 0,
    "redaction_recall": 1.0,
-   "redaction_precision": 0.8182,
-   "redaction_f1": 0.9,
+   "redaction_precision": 0.8827,
+   "redaction_f1": 0.9377,
    "leaks": 0,
    "over_redactions": 0,
-   "latency_p50_s": 49.6,
-   "cost_per_request_usd": 0.003766,
+   "latency_p50_s": 24.3,
+   "cost_per_request_usd": 0.003893,
    "notes": null
   },
   {

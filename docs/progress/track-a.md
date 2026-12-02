@@ -1,5 +1,5 @@
 # Track A progress
-Last updated: 11:50
+Last updated: 12:25
 
 ## Tasks
 - [x] A0 Bootstrap & Nebius check (09:20) - how to run: `cd backend && uv sync && uv run python -m scripts.smoke_nebius`; `uv run uvicorn app.main:app --port 8000` then `curl :8000/api/health`
@@ -25,17 +25,19 @@ thinking toggle: `chat_template_kwargs.enable_thinking=false` accepted; with thi
 embed dims: 4096
 latency (thinking off): chat ~0.3-0.5 s, embeddings ~0.6 s, gpt-oss ~0.5 s
 
-## Measured results (quote these exactly; source: backend/eval/results/latest.json, 2026-12-02T10:32:26Z)
+## Measured results (quote these exactly; source: backend/eval/results/latest.json, 2026-12-02T10:43:50Z)
 Dataset: 12 synthetic requesters, 650 records, 133 gold items, 191 labelled third-party spans (seed 42). Metrics: PRD §13.2, micro-averaged.
 
 | System | Item recall | Item precision | Different-person items | Redaction recall | Redaction F1 | Leaks | Over-redactions | Median s/request | $ / request |
 |---|---|---|---|---|---|---|---|---|---|
-| Auskunft (Nemotron 3.5 Lightning) | 0.98 | 1.00 | 0 | 1.00 | 0.90 | 0 | 0 | 49.6 | 0.0038 |
-| Auskunft without search agent | 0.91 | 1.00 | 0 | 1.00 | 0.93 | 0 | 0 | 11.9 | 0.0016 |
-| Keyword search + Presidio | 0.78 | 0.90 | 12 | 0.35 | 0.31 | 113 | 123 | 0.3 | 0.0000 |
-| Same pipeline on gpt-oss-120b | 1.00 | 0.72 | 8 | 1.00 | 1.00 | 0 | 0 | 47.2 | 0.0215 |
+| Auskunft (Nemotron 3.5 Lightning) | 1.000 | 1.000 | 0 | 1.000 | 0.938 | 0 | 0 | 24.3 | 0.0039 |
+| Auskunft without search agent | 0.910 | 1.000 | 0 | 1.000 | 0.929 | 0 | 0 | 11.9 | 0.0016 |
+| Keyword search + Presidio | 0.782 | 0.897 | 12 | 0.351 | 0.312 | 113 | 123 | 0.3 | 0.0000 |
+| Same pipeline on gpt-oss-120b | 1.000 | 0.715 | 8 | 1.000 | 0.997 | 0 | 0 | 47.2 | 0.0215 |
 
 Latency is wall time per request with the LLM cache off; cost is the ledger cost (tokens x Nebius list price). Keyword baseline runs locally (no model cost).
+
+Auskunft row re-measured at 12:20 with the final code (agent query sanitising): item recall 1.000, precision 1.000, 0 different-person records, 0 leaks, median 24.3 s, $0.0039/request. The other rows are unchanged from 11:25/11:32.
 
 Key facts for the submission:
 - Search agent ablation: item recall 0.98 with the agent vs 0.91 without (+7 points): the agent found 10 of the 12 description-only records ("Blender-Dame aus Altona" style) that contain no name or identifier.
@@ -56,6 +58,7 @@ Key facts for the submission:
 - Eval harness forces `LLM_CACHE=off` so latency is honest; a subject that fails twice (e.g. venue Wi-Fi DNS drop) scores as all-miss and is excluded from latency/cost.
 - `closed_model` is skipped: no BASELINE_API_KEY in .env (cut-list item 6). keyword_presidio uses real Presidio + spaCy de_core_news_md (dev dependency group only; not in the Docker image).
 - Agent-only finds need a verbatim anchor (the requester's district) and must not name another customer; otherwise the code excludes them (Lightning sometimes hallucinates the anchor in its rationale). The agent prompt forbids names/ids in queries and gets one nudge if it stops before 4 calls.
+- The LLM may never redact the company's own mailboxes (kesselberg-home.example, paketdienst.example): `plausible()` rejects them. Found as a QA leak-check fail on a demo run at 12:15 (the same address also appeared unredacted in a header).
 - Agent queries are sanitised in code: the requester's name, email and ids are stripped before the search runs (the sweep already covers them); an identifier-only query returns an error telling the agent to describe the person.
 - Hosting: Render web service, Docker (`backend/Dockerfile`), root dir `backend`, region Frankfurt (same region as Supabase).
 - Local dev DB: `docker run pgvector/pgvector:pg16` (container `auskunft-pg`) until the Supabase Session pooler string is in `backend/.env`.
@@ -79,6 +82,7 @@ Key facts for the submission:
 - Benchmark: `GET /api/benchmark` serves measured results; same table in `docs/eval/results.md`.
 
 ## Requests to the other track
+- (12:25) `backend/eval/results/golden_run.json` re-exported from the final code (run_357ddafc, 148 events, 15/15 records, QA passed, 20 s). Please copy it to `frontend/public/golden/` again for replay mode.
 - (11:50, from a live click-through of Track B's UI against the real backend) The Run tab completion banner says "leak check pending" although QA passed: the package query probably ran (404, retry 0) before the run finished. Please invalidate/refetch `getPackage` (and findings/case) on `run_completed`.
 - Benchmark page: the "Quality by system" bar chart renders with no bars in headless Chrome 1440x900 with live data (axes and legend show). Please check it with `latest.json` (values are 0-1 fractions).
 - Item recall is 0.985: the KPI tile shows 99% and the table 0.98. Both are rounding; for slides quote 0.985 (98.5%).

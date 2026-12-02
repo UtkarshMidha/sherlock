@@ -61,7 +61,7 @@ def plausible(p: "Proposal") -> bool:
         return False
     if p.kind in ("other_identifier", "customer_id", "iban", "phone") and not any(ch.isdigit() for ch in t):
         return False
-    if p.kind == "email" and "@" not in t:
+    if p.kind == "email" and ("@" not in t or t.lower().endswith(COMPANY_DOMAINS)):
         return False
     if p.kind in ("third_party_person", "employee") and (not t[0].isupper() or any(ch.isdigit() for ch in t)):
         return False
