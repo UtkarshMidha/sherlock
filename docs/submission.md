@@ -3,8 +3,8 @@
 > Working draft. Every number marked **TODO** is filled in from Track A's measured eval (`backend/eval/results/latest.md`). Do not submit a TODO. Numbers marked *(verify)* come from desk research and must be checked against the source before they go on a slide.
 
 **Links**
-- Live product: https://sherlock-gdpr.vercel.app (live backend URL: TODO)
-- Replay fallback (works with the backend off): https://sherlock-gdpr.vercel.app, Settings → Replay
+- Live product: https://sherlock-gdpr.vercel.app (backend API: https://sherlock-ynnh.onrender.com)
+- Replay fallback (works with the backend off): https://sherlock-gdpr.vercel.app/settings → Data source → Replay
 - Pitch slides: TODO
 - Repo: https://github.com/NishankKS/NishankKS-Auskunft
 - Eval table: `docs/eval/results.md`
@@ -45,14 +45,14 @@ Dataset: 12 synthetic requesters, 650 records across 7 systems, 133 gold items, 
 
 | System | Item recall | Item precision | Different-person records | Third-party leaks | Redaction F1 | $ per request | Median s |
 |---|---|---|---|---|---|---|---|
-| **Sherlock (Nemotron 3.5 Lightning)** | **1.00** | **1.00** | **0** | **0** | 0.94 | **$0.0039** | **24.3** |
-| Without the search agent (ablation) | 0.91 | 1.00 | 0 | 0 | 0.93 | $0.0016 | 11.9 |
-| Keyword search + Presidio (today's practice) | 0.78 | 0.90 | 12 | 113 | 0.31 | $0 | 0.3 |
-| Same pipeline on gpt-oss-120b (larger open model) | 1.00 | 0.72 | 8 | 0 | 1.00 | $0.0215 | 47.2 |
+| **Sherlock (Nemotron 3.5 Lightning)** | **1.000** | **1.000** | **0** | **0** | 0.938 | **$0.0039** | **24.3** |
+| Without the search agent (ablation) | 0.910 | 1.000 | 0 | 0 | 0.929 | $0.0016 | 11.9 |
+| Keyword search + Presidio (today's practice) | 0.782 | 0.897 | 12 | 113 | 0.312 | $0 | 0.3 |
+| Same pipeline on gpt-oss-120b (larger open model) | 1.000 | 0.715 | 8 | 0 | 0.997 | $0.0215 | 47.2 |
 
-- **vs today's practice**: recall 1.00 vs 0.78; 0 vs 12 records of a different person; 0 vs 113 third-party leaks.
-- **What the agent adds**: +9 points of recall (0.91 → 1.00): without the agent about 12 of 133 gold records are missed; with it, none. The agent finds records that mention the requester only by description ("die Blender-Dame aus Altona"), with no name or identifier.
-- **vs a 4x larger model**: gpt-oss-120b as the agent gets recall 1.00 but includes 8 other people's records (precision 0.72), at 5.5x the cost. (Prompts were tuned on Nemotron.)
+- **vs today's practice**: recall 1.000 vs 0.782; 0 vs 12 records of a different person; 0 vs 113 third-party leaks.
+- **What the agent adds**: +9 points of recall (0.910 → 1.000): without the agent about 12 of 133 gold records are missed; with it, none. The agent finds records that mention the requester only by description ("die Blender-Dame aus Altona"), with no name or identifier.
+- **vs a 4x larger model**: gpt-oss-120b as the agent gets recall 1.000 but includes 8 other people's records (precision 0.715), at 5.5x the cost. (Prompts were tuned on Nemotron.)
 - **Cost and latency**: $0.0039 per request at Nebius list prices, about 60–90 model calls per request; median 24.3 s per request.
 
 Full table: `docs/eval/results.md` (source `backend/eval/results/latest.json`). Live demo case (Anna, S01): 15 of 15 records found, 0 wrong-person records, 69 redactions, 0 leaks, QA passed.
@@ -78,7 +78,7 @@ NVIDIA Nemotron 3.5 Lightning is the agent brain of Sherlock. It:
 
 **Why it matters.** An access request is dozens to hundreds of short, structured decisions. A 3B-active MoE makes per-record triage affordable ($0.0039 per request) and fast (24.3 s median per request), so a DPO can check every decision instead of skimming.
 
-**How we get the most out of it**: strict JSON schemas (thinking off), a bounded tool loop with state kept in code, parallel per-record calls, verbatim-evidence checks, deterministic validators and an automated leak check around the model, gpt-oss-120b as an independent judge, and an ablation that shows the search agent adds +9 points of recall (0.91 to 1.00) by finding the description-only records that keyword and identifier search miss.
+**How we get the most out of it**: strict JSON schemas (thinking off), a bounded tool loop with state kept in code, parallel per-record calls, verbatim-evidence checks, deterministic validators and an automated leak check around the model, gpt-oss-120b as an independent judge, and an ablation that shows the search agent adds +9 points of recall (0.910 to 1.000) by finding the description-only records that keyword and identifier search miss.
 
 ## 6. Pitch slides
 
