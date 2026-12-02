@@ -91,8 +91,10 @@ async function loadEngine(): Promise<Api> {
   let golden: GoldenRun = fixture;
   if (getApiMode() === "replay") {
     try {
-      const res = await fetch("/golden/golden_run.json", { cache: "no-store" });
-      if (res.ok) golden = await res.json();
+      const [run, bench] = await Promise.all(["golden_run", "benchmark"].map((f) => fetch(`/golden/${f}.json`, { cache: "no-store" })));
+      if (run.ok) golden = await run.json();
+      // the latest measured benchmark (all systems + vision), newer than the one inside the recorded run
+      if (bench.ok) golden = { ...golden, benchmark: await bench.json() };
     } catch {}
   }
   return new MockEngine(golden, config.replaySpeed);

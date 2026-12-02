@@ -9,9 +9,9 @@ export const STEPS: { id: StepId; label: string }[] = [
   { id: "resolve", label: "Identifying the requester" },
   { id: "search", label: "Searching all systems" },
   { id: "classify", label: "Checking every record" },
-  { id: "redact", label: "Protecting third parties" },
-  { id: "compose", label: "Drafting the Art. 15 response" },
-  { id: "verify", label: "Quality and leak checks" },
+  { id: "redact", label: "Blacking out other people" },
+  { id: "compose", label: "Drafting the response" },
+  { id: "verify", label: "Final quality checks" },
 ];
 
 export interface StepState {

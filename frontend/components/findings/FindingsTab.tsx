@@ -8,7 +8,8 @@ import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { qk, useFindings } from "@/lib/hooks/queries";
 import type { CaseDetail, Finding, FindingPatch } from "@/lib/types";
-import { CATEGORY_LABEL, fmtDate } from "@/lib/format";
+import { motion } from "framer-motion";
+import { CATEGORY_LABEL, fmtDate, itemRef } from "@/lib/format";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -60,7 +61,7 @@ export function FindingsTab({ c }: { c: CaseDetail }) {
   const needle = q.trim().toLowerCase();
   const rows = data
     .filter(FILTERS.find((f) => f.id === filter)!.test)
-    .filter((f) => !needle || `${f.title} ${f.item_id} ${f.rationale}`.toLowerCase().includes(needle))
+    .filter((f) => !needle || `${f.title} ${itemRef(f.item_id)} ${f.rationale}`.toLowerCase().includes(needle))
     .sort((a, b) => Number(b.included) - Number(a.included) || Number(b.needs_review) - Number(a.needs_review) || b.timestamp.localeCompare(a.timestamp));
 
   return (
@@ -71,31 +72,36 @@ export function FindingsTab({ c }: { c: CaseDetail }) {
           <Button size="sm" variant="outline" onClick={() => setFilter("review")}>Review now</Button>
         </div>
       )}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-1.5">
-          {FILTERS.map((f) => (
-            <button
-              key={f.id}
-              onClick={() => setFilter(f.id)}
-              aria-pressed={filter === f.id}
-              className={cn(
-                "rounded-full border px-3 py-1 text-xs transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-                filter === f.id ? "border-primary bg-info-soft text-primary" : "text-muted-foreground hover:bg-surface",
-              )}
-            >
-              {f.label} <span className="ml-1 font-mono tabular">{data.filter(f.test).length}</span>
-            </button>
-          ))}
+      <div className="overflow-x-auto rounded-2xl border bg-card shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
+          <div role="tablist" aria-label="Filter findings" className="flex flex-wrap gap-1">
+            {FILTERS.map((f) => {
+              const active = filter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setFilter(f.id)}
+                  className={cn(
+                    "relative rounded-lg px-3 py-1.5 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                    active ? "font-medium text-primary" : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {active && <motion.span layoutId="findings-filter" className="absolute inset-0 rounded-lg bg-info-soft ring-1 ring-primary/20" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+                  <span className="relative">{f.label}</span>
+                  <span className={cn("relative ml-1.5 rounded-full px-1.5 py-px text-[11px] tabular", active ? "bg-primary text-primary-foreground" : "bg-muted")}>{data.filter(f.test).length}</span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="relative w-60">
+            <Search className="absolute top-2.5 left-2.5 size-4 text-muted-foreground" />
+            <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search findings" className="pl-8" aria-label="Search findings" />
+          </div>
         </div>
-        <div className="relative w-64">
-          <Search className="absolute top-2 left-2.5 size-4 text-muted-foreground" />
-          <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search findings" className="pl-8" aria-label="Search findings" />
-        </div>
-      </div>
-
-      <div className="overflow-x-auto rounded-xl border bg-card shadow-sm">
         <table className="w-full text-sm">
-          <thead className="bg-surface text-left text-xs text-muted-foreground">
+          <thead className="text-left text-xs text-muted-foreground">
             <tr>
               <th className="px-3 py-2.5 font-medium">Record</th>
               <th className="px-3 py-2.5 font-medium">Date</th>
@@ -127,7 +133,7 @@ export function FindingsTab({ c }: { c: CaseDetail }) {
                     {f.needs_review && f.included && <span className="shrink-0 rounded-md bg-warning-soft px-1.5 py-0.5 text-[11px] font-medium text-warning-strong">Review</span>}
                     {f.reviewer_override && <span className="shrink-0 text-[11px] text-muted-foreground">edited</span>}
                   </div>
-                  <div className="ml-6 font-mono text-[11px] text-muted-foreground">{f.item_id}</div>
+                  <div className="ml-6 text-xs text-muted-foreground">{itemRef(f.item_id)}</div>
                 </td>
                 <td className="px-3 py-2.5 whitespace-nowrap">{fmtDate(f.timestamp)}</td>
                 <td className="px-3 py-2.5"><RelationBadge relation={f.relation} /></td>
@@ -142,7 +148,7 @@ export function FindingsTab({ c }: { c: CaseDetail }) {
                     ))}
                   </div>
                 </td>
-                <td className="px-3 py-2.5 text-right font-mono tabular">{f.redaction_count || "–"}</td>
+                <td className="px-3 py-2.5 text-right tabular">{f.redaction_count || "–"}</td>
                 <td className="px-3 py-2.5 text-right" onClick={(e) => e.stopPropagation()}>
                   <Switch
                     checked={f.included}

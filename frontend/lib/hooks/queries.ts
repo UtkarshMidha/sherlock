@@ -27,8 +27,8 @@ export const useCase = (id: string) =>
   useQuery({
     queryKey: qk.case(id),
     queryFn: () => api.getCase(id),
-    // poll while a run is in progress so status/stats update on any tab
-    refetchInterval: (q) => (q.state.data?.status === "running" ? 3_000 : false),
+    // poll fast while a run is in progress; slowly otherwise, so a reset of the shared demo inbox shows up
+    refetchInterval: (q) => (q.state.data?.status === "running" ? 3_000 : getApiMode() === "live" ? 10_000 : false),
   });
 
 export const useFindings = (id: string, enabled = true) =>

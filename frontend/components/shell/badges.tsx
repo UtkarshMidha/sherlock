@@ -55,10 +55,16 @@ export function SourceIcon({ source, className }: { source: SourceType; classNam
   return <Icon className={cn("size-4 text-muted-foreground", className)} strokeWidth={1.75} aria-label={SOURCE_LABEL[source]} />;
 }
 
-export function Avatar({ name }: { name: string }) {
+export function Avatar({ name, size = "md" }: { name: string; size?: "md" | "lg" }) {
   const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
   return (
-    <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-full bg-info-soft text-xs font-semibold text-primary">
+    <span
+      aria-hidden
+      className={cn(
+        "flex shrink-0 items-center justify-center rounded-full bg-info-soft font-semibold text-primary",
+        size === "lg" ? "size-16 text-xl ring-4 ring-card" : "size-8 text-xs",
+      )}
+    >
       {initials}
     </span>
   );

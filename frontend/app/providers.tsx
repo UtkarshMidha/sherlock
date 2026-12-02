@@ -4,6 +4,7 @@ import { QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-qu
 import { ApiRequestError } from "@/lib/api-types";
 import { useState } from "react";
 import { Toaster } from "sonner";
+import { MotionConfig } from "framer-motion";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -23,10 +24,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
   });
   return (
     <QueryClientProvider client={client}>
-      <TooltipProvider delayDuration={200}>
-        {children}
-        <Toaster position="bottom-right" richColors closeButton />
-      </TooltipProvider>
+      <MotionConfig reducedMotion="user">
+        <TooltipProvider delayDuration={200}>
+          {children}
+          <Toaster position="bottom-right" richColors closeButton />
+        </TooltipProvider>
+      </MotionConfig>
     </QueryClientProvider>
   );
 }

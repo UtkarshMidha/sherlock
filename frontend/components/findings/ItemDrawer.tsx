@@ -6,7 +6,9 @@ import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { qk } from "@/lib/hooks/queries";
 import type { ItemDetail, Span } from "@/lib/types";
-import { CATEGORY_LABEL, fmtDateTime, SOURCE_LABEL } from "@/lib/format";
+import { CATEGORY_LABEL, fmtDateTime, humanize, itemRef } from "@/lib/format";
+
+const FOUND_BY = { identifier: "Known identifier", thread: "Same conversation", agent_search: "Search agent" } as const;
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -53,13 +55,13 @@ export function ItemDrawer({ caseId, itemId, onClose }: { caseId: string; itemId
           <>
             <SheetHeader className="border-b p-6">
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <SourceIcon source={item.source} /> {SOURCE_LABEL[item.source]} · <span className="font-mono">{item.item_id}</span> · {fmtDateTime(item.timestamp)}
+                <SourceIcon source={item.source} /> {itemRef(item.item_id)} · {fmtDateTime(item.timestamp)}
               </div>
               <SheetTitle className="text-base">{item.title}</SheetTitle>
               <SheetDescription asChild>
                 <div className="flex flex-wrap gap-1.5">
                   {f && <RelationBadge relation={f.relation} />}
-                  {Object.entries(item.metadata).map(([k, v]) => <Chip key={k}>{k}: {v}</Chip>)}
+                  {Object.entries(item.metadata).map(([k, v]) => <Chip key={k}>{humanize(k)}: {v}</Chip>)}
                 </div>
               </SheetDescription>
             </SheetHeader>
@@ -84,10 +86,10 @@ export function ItemDrawer({ caseId, itemId, onClose }: { caseId: string; itemId
                     )}
                   </blockquote>
                   <dl className="grid grid-cols-[130px_1fr] gap-y-1.5 text-sm">
-                    <dt className="text-muted-foreground">Confidence</dt><dd className="font-mono tabular">{f.confidence.toFixed(2)}</dd>
+                    <dt className="text-muted-foreground">Confidence</dt><dd className="tabular">{Math.round(f.confidence * 100)}%</dd>
                     <dt className="text-muted-foreground">Categories</dt><dd className="flex flex-wrap gap-1">{f.categories.map((c) => <Chip key={c}>{CATEGORY_LABEL[c]}</Chip>)}</dd>
-                    <dt className="text-muted-foreground">Processing activity</dt><dd className="font-mono text-xs leading-5">{f.processing_activity_id ?? "–"}</dd>
-                    <dt className="text-muted-foreground">Found by</dt><dd>{f.found_by.join(", ")}</dd>
+                    <dt className="text-muted-foreground">Processing activity</dt><dd>{f.processing_activity_id ?? "–"}</dd>
+                    <dt className="text-muted-foreground">Found by</dt><dd>{f.found_by.map((b) => FOUND_BY[b]).join(", ")}</dd>
                   </dl>
                 </div>
               )}

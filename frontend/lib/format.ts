@@ -45,5 +45,34 @@ export const SPAN_KIND_LABEL: Record<SpanKind, string> = {
   phone: "Phone", iban: "IBAN", address: "Address", customer_id: "Customer no.", other_identifier: "Other identifier",
 };
 
-export const modelShortName = (id: string) =>
-  id.includes("Nemotron") ? "Nemotron 3.5 Lightning" : id.split("/").pop() ?? id;
+const MODEL_NAMES: Record<string, string> = {
+  "nvidia/Nemotron-3_5-Lightning": "Nemotron 3.5 Lightning",
+  "nvidia/Nemotron-3.5-Super-VL": "Nemotron 3.5 Super VL",
+  "nvidia/nemotron-3-super-120b-a12b": "Nemotron 3 Super 120B",
+  "openai/gpt-oss-120b": "gpt-oss-120b",
+  "Qwen/Qwen3-Embedding-8B": "Qwen3 Embedding 8B",
+  "claude-haiku-5-5": "Claude Haiku 5.5",
+  "claude-sonnet-5-5": "Claude Sonnet 5.5",
+  "gpt-5.4-mini": "GPT-5.4 mini",
+};
+export const modelShortName = (id: string) => MODEL_NAMES[id] ?? id.split("/").pop() ?? id;
+
+/** "processing_activity" -> "Processing activity" */
+export const humanize = (s: string) => {
+  const t = s.replace(/[_-]+/g, " ").trim();
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
+
+/** Record ids read as names, not variables: "chat_M0010" -> "Chat M0010". */
+export const itemRef = (id: string) => {
+  const i = id.indexOf("_");
+  if (i < 0) return id;
+  const src = id.slice(0, i);
+  return `${SOURCE_LABEL[src as SourceType] ?? humanize(src)} ${id.slice(i + 1)}`;
+};
+
+/** Greeting for the signed-in user's local time of day. */
+export const greetingFor = (d: Date) => {
+  const h = d.getHours();
+  return h < 5 ? "Good evening" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+};

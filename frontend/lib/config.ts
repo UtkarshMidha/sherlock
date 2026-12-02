@@ -13,6 +13,17 @@ export const config = {
   },
 };
 
+/** The demo workspace: a fictional customer company and its signed-in DPO. */
+export const WORKSPACE = {
+  company: "Kesselberg Home",
+  legalName: "Kesselberg Home GmbH",
+  address: "Beispielallee 1, 22765 Hamburg",
+  privacyEmail: "datenschutz@kesselberg-home.example",
+  plan: "Starter",
+  planLimit: 10, // requests per month on Starter (components/pricing/plans.ts)
+  user: { name: "Julia Brandt", first: "Julia", role: "Data Protection Officer" },
+};
+
 /** Runtime override (?mode=replay) so stage can fall back to replay in one click without a redeploy. */
 export function getApiMode(): ApiMode {
   if (typeof window !== "undefined") {

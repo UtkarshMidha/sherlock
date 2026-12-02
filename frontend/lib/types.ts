@@ -18,13 +18,14 @@ export type StepId = "intake" | "resolve" | "search" | "classify" | "redact" | "
 export type FoundBy = "identifier" | "thread" | "agent_search";
 export type QACheckId = "leak_check" | "completeness" | "deadline" | "review_resolved" | "judge";
 export type QAStatus = "pass" | "warn" | "fail" | "skipped";
-export type BenchmarkSystemId = "sherlock" | "sherlock_no_agent" | "keyword_presidio" | "closed_model" | "open_large";
+export type BenchmarkSystemId = "sherlock" | "sherlock_no_agent" | "keyword_presidio" | "closed_model" | "open_large"
+  | "closed_haiku" | "closed_openai" | "closed_sonnet" | "nemotron_super"; // last four: ADDITIVE (Track A, eval baselines)
 
 export interface Health {
   status: "ok";
   pipeline_mode: "real" | "stub";   // "stub" = scripted dev run, UI shows a STUB badge
   provider: string;                 // "Nebius Token Factory"
-  models: { agent: string; embed: string; judge: string | null };
+  models: { agent: string; embed: string; judge: string | null; vision?: string }; // vision: ADDITIVE (Track B proposal)
   endpoint_label: string;           // e.g. "serverless" or "dedicated · eu-north1"
   data_residency: string;           // honest label from config, e.g. "Global (serverless)"
   zdr_enabled: boolean;             // mirrors the console setting
@@ -232,7 +233,24 @@ export interface BenchmarkResult {
   measured: boolean;                // false = illustrative fixture. Never show on stage.
   dataset: { subjects: number; items: number; gold_items: number; gold_third_party_spans: number };
   systems: BenchmarkSystem[];
+  vision?: VisionBenchmark | null;  // ADDITIVE (Track A): image-reading benchmark
 }
+
+export interface VisionModelResult {
+  model: string;
+  label: string;
+  transcription_accuracy: number;
+  names_fully_hidden: number;
+  names_total: number;
+  mean_coverage: number;
+  overshoot_ratio: number;
+  latency_transcribe_p50_s: number;
+  latency_locate_p50_s: number;
+  cost_usd_per_image: number;
+  errors: number;
+}
+
+export interface VisionBenchmark { generated_at: string; images: number; repeats: number; models: VisionModelResult[] }
 
 export interface EventBase { seq: number; ts: string; run_id: string }
 export type RunEvent = EventBase & (
