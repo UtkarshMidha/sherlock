@@ -1,7 +1,9 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { toast } from "sonner";
+import { ApiRequestError } from "@/lib/api";
 import { useCase, useFindings } from "@/lib/hooks/queries";
 import { CaseHeader } from "@/components/case/CaseHeader";
 import { OverviewTab } from "@/components/case/OverviewTab";
@@ -33,8 +35,15 @@ function CaseView() {
   const { data: c, isLoading, isError, error, refetch } = useCase(id);
   const hasRun = !!c?.latest_run_id;
   const { data: findings } = useFindings(id, hasRun && c?.status !== "running");
+  const gone = error instanceof ApiRequestError && error.status === 404;
 
-  if (isLoading) return <div className="space-y-4"><Skeleton className="h-16 w-full" /><Skeleton className="h-64 w-full" /></div>;
+  useEffect(() => {
+    if (!gone) return;
+    toast.info("This request no longer exists (demo was reset)", { id: "case-gone" });
+    router.replace("/");
+  }, [gone, router]);
+
+  if (isLoading || gone) return <div className="space-y-4"><Skeleton className="h-16 w-full" /><Skeleton className="h-64 w-full" /></div>;
   if (isError || !c)
     return (
       <p className="text-sm text-muted-foreground">
