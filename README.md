@@ -2,7 +2,7 @@
 
 > Every trace, every case. GDPR access requests answered completely, on open models.
 
-**Built by [Utkarsh Midha (@UtkarshMidha)](https://github.com/UtkarshMidha) and [Nishank Satish (@NishankKS)](https://github.com/NishankKS)** · 💻 **Finalist, Accel AI Innovate Berlin Hackathon** (team Orange Whiskey, 2 December 2026)
+**Built by [Utkarsh Midha (@UtkarshMidha)](https://github.com/UtkarshMidha) and [Nishank Satish (@NishankKS)](https://github.com/NishankKS)** · ✨ **Finalist, Accel AI Innovate Berlin Hackathon** (team Orange Whiskey, 2 December 2026)
 
 **[▶ Live app](https://sherlock-gdpr.vercel.app)** (for the recorded replay: **Settings → Data source → Replay**) · **[🖥️ Pitch slides](https://sherlock-gdpr.vercel.app/pitch.html)** · **[🎬 Demo video](#-demo-video)** · **[📸 Walkthrough](WALKTHROUGH.md)**
 
