@@ -1,0 +1,7 @@
+# Fictional company (synthetic demo data)
+name: Kesselberg Home GmbH
+address: Beispielallee 1, 22765 Hamburg
+dpo_email: datenschutz@kesselberg-home.example
+dpo_name: Datenschutzbeauftragte:r der Kesselberg Home GmbH
+supervisory_authority: "Der Hamburgische Beauftragte für Datenschutz und Informationsfreiheit (HmbBfDI)"
+supervisory_authority_en: "The Hamburg Commissioner for Data Protection and Freedom of Information (HmbBfDI)"

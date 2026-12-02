@@ -1,0 +1,76 @@
+controller:
+  name: Kesselberg Home GmbH
+  address: Beispielallee 1, 22765 Hamburg          # fictional
+  dpo_email: datenschutz@kesselberg-home.example
+  supervisory_authority: "Der Hamburgische Beauftragte für Datenschutz und Informationsfreiheit (HmbBfDI)"
+activities:
+  - id: PA-01
+    name: Kundenkonto & Stammdaten
+    purpose: Verwaltung des Kundenkontos und Durchführung des Kaufvertrags
+    legal_basis: Art. 6 Abs. 1 lit. b DSGVO
+    categories: [identity, contact, address]
+    recipients:
+      - {name: "Hosting-Dienstleister (EU)", role: Auftragsverarbeiter, country: DE, safeguard: null}
+    retention: 3 Jahre nach der letzten Bestellung (regelmäßige Verjährung, § 195 BGB)
+    source: Angaben der betroffenen Person
+    automated_decision: null
+  - id: PA-02
+    name: Bestellabwicklung & Versand
+    purpose: Abwicklung, Bezahlung und Versand von Bestellungen
+    legal_basis: Art. 6 Abs. 1 lit. b DSGVO
+    categories: [order_history, payment, address]
+    recipients:
+      - {name: "DHL Group", role: Versanddienstleister, country: DE, safeguard: null}
+      - {name: "Stripe Payments Europe Ltd.", role: Zahlungsabwicklung, country: IE, safeguard: null}
+    retention: Siehe PA-06 (steuer- und handelsrechtliche Aufbewahrung)
+    source: Angaben der betroffenen Person; Versanddienstleister (Zustellstatus)
+    automated_decision: null
+  - id: PA-03
+    name: Kundenservice
+    purpose: Bearbeitung von Anfragen, Reklamationen und Gewährleistungsfällen
+    legal_basis: Art. 6 Abs. 1 lit. b und f DSGVO
+    categories: [support_case, communication, voice_call]
+    recipients:
+      - {name: "Ticket-System-Anbieter", role: Auftragsverarbeiter, country: US, safeguard: "EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO)"}
+    retention: 3 Jahre nach Abschluss des Vorgangs
+    source: Angaben der betroffenen Person
+    automated_decision: null
+  - id: PA-04
+    name: Newsletter
+    purpose: Versand des Newsletters und Nachweis der Einwilligung
+    legal_basis: Art. 6 Abs. 1 lit. a DSGVO (Einwilligung)
+    categories: [marketing_consent, technical_identifiers]
+    recipients:
+      - {name: "Newsletter-Dienstleister (EU)", role: Auftragsverarbeiter, country: DE, safeguard: null}
+    retention: Bis zum Widerruf der Einwilligung; Nachweis der Einwilligung 3 Jahre darüber hinaus
+    source: Angaben der betroffenen Person (Double-Opt-in)
+    automated_decision: null
+  - id: PA-05
+    name: Betrugsprävention
+    purpose: Verhinderung von Zahlungsausfällen und Betrug
+    legal_basis: Art. 6 Abs. 1 lit. f DSGVO
+    categories: [payment]
+    recipients:
+      - {name: "Stripe Payments Europe Ltd.", role: Zahlungsdienstleister, country: IE, safeguard: null}
+    retention: 1 Jahr nach der Transaktion
+    source: Zahlungsdienstleister
+    automated_decision: "Automatisierte Risikobewertung durch den Zahlungsdienstleister; keine ausschließlich automatisierte Entscheidung mit rechtlicher Wirkung (Art. 22 DSGVO); manuelle Prüfung bei Auffälligkeiten."
+  - id: PA-06
+    name: Buchhaltung & steuerliche Aufbewahrung
+    purpose: Erfüllung steuer- und handelsrechtlicher Aufbewahrungspflichten
+    legal_basis: Art. 6 Abs. 1 lit. c DSGVO i.V.m. § 147 AO, § 257 HGB
+    categories: [payment, order_history]
+    recipients:
+      - {name: "Steuerberatungsgesellschaft (DE)", role: Empfänger (Berufsgeheimnisträger), country: DE, safeguard: null}
+    retention: 8 bis 10 Jahre je nach Unterlage
+    source: Angaben der betroffenen Person; eigene Buchhaltung
+    automated_decision: null
+  - id: PA-07
+    name: Interne Kommunikation & Qualitätssicherung
+    purpose: Abstimmung im Team und Sicherung der Servicequalität
+    legal_basis: Art. 6 Abs. 1 lit. f DSGVO
+    categories: [internal_note, communication]
+    recipients: []
+    retention: 2 Jahre
+    source: Eigene Mitarbeitende
+    automated_decision: null

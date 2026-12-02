@@ -1,0 +1,422 @@
+[
+ {
+  "id": "M0042",
+  "channel": "kundenservice",
+  "date": "2026-10-07T09:41:00Z",
+  "author": "Jonas Weber",
+  "text": "Kann bitte jemand nochmal nach der Blender-Dame aus Altona schauen? Die schreibt jetzt zum dritten Mal wegen dem kaputten Mixer."
+ },
+ {
+  "id": "M0057",
+  "channel": "marketing",
+  "date": "2026-11-02T15:20:00Z",
+  "author": "Nina Krämer",
+  "text": "Segment 'Top-Kundinnen Hamburg' für die Winter-Kampagne exportiert: anna.schmidt@example.org, j.krause@example.com, m.okafor@example.net, l.nguyen@example.org"
+ },
+ {
+  "id": "M0001",
+  "channel": "kundenservice",
+  "date": "2026-09-18T08:07:00Z",
+  "author": "Sven Richter",
+  "text": "Der Herr aus Kreuzberg mit dem gesprungenen Gusseisentopf hat schon wieder angerufen. Kann das bitte heute jemand übernehmen?"
+ },
+ {
+  "id": "M0002",
+  "channel": "kundenservice",
+  "date": "2026-10-02T11:04:00Z",
+  "author": "Lea Hoffmann",
+  "text": "Die Kundin aus Eimsbüttel mit dem undichten Espressokocher wartet seit zwei Wochen auf Rückmeldung - bitte priorisieren."
+ },
+ {
+  "id": "M0003",
+  "channel": "kundenservice",
+  "date": "2026-09-17T13:47:00Z",
+  "author": "Sven Richter",
+  "text": "Kurze Info: Der Toaster-Herr aus Ehrenfeld droht mit einer schlechten Bewertung, wenn bis Freitag nichts passiert."
+ },
+ {
+  "id": "M0004",
+  "channel": "kundenservice",
+  "date": "2026-08-28T18:15:00Z",
+  "author": "Sven Richter",
+  "text": "Die Dame aus Plagwitz mit dem qualmenden Handrührgerät hat sich sehr freundlich bedankt. Bitte Gutschein rausschicken."
+ },
+ {
+  "id": "M0005",
+  "channel": "kundenservice",
+  "date": "2026-08-23T10:10:00Z",
+  "author": "Jonas Weber",
+  "text": "Die Brotbackautomat-Kundin aus Wilhelmsburg hat Fotos geschickt, die Knethaken sind abgebrochen. Ersatz freigeben?"
+ },
+ {
+  "id": "M0006",
+  "channel": "kundenservice",
+  "date": "2026-09-12T19:46:00Z",
+  "author": "Jonas Weber",
+  "text": "Der Herr aus dem Prenzlauer Berg mit dem Reiskocher, der nicht abschaltet - Teamleitung bitte einmal draufschauen."
+ },
+ {
+  "id": "M0007",
+  "channel": "kundenservice",
+  "date": "2026-10-02T15:37:00Z",
+  "author": "Sven Richter",
+  "text": "Die englischsprachige Kundin aus St. Pauli mit dem Milchaufschäumer braucht die Antwort bitte auf Englisch."
+ },
+ {
+  "id": "M0008",
+  "channel": "kundenservice",
+  "date": "2026-09-17T13:39:00Z",
+  "author": "Jonas Weber",
+  "text": "Der Kunde aus Linden mit dem verzogenen Pfannenset möchte lieber das Geld zurück statt Ersatz."
+ },
+ {
+  "id": "M0009",
+  "channel": "kundenservice",
+  "date": "2026-09-27T19:53:00Z",
+  "author": "Sven Richter",
+  "text": "Die Kundin aus Bilk mit der gesprungenen Teekanne schreibt auf Englisch, bitte die Vorlage EN-Reklamation nehmen."
+ },
+ {
+  "id": "M0010",
+  "channel": "marketing",
+  "date": "2026-11-09T11:05:00Z",
+  "author": "Felix Bauer",
+  "text": "Segment 'Reklamation mit Gutschein' für die Black Week exportiert: thomas.mueller@example.net, klara.zimmermann@example.net, dominik.dietz@example.net, gesche.heidrich@example.net"
+ },
+ {
+  "id": "M0011",
+  "channel": "marketing",
+  "date": "2024-03-14T16:57:00Z",
+  "author": "Felix Bauer",
+  "text": "Die Produktfotos für den Thermoskanne Polar sind online."
+ },
+ {
+  "id": "M0012",
+  "channel": "kundenservice",
+  "date": "2026-11-01T18:31:00Z",
+  "author": "Sven Richter",
+  "text": "Evi Knappe hat sich über die schnelle Lösung gefreut, Ticket kann zu."
+ },
+ {
+  "id": "M0013",
+  "channel": "kundenservice",
+  "date": "2024-08-04T09:36:00Z",
+  "author": "Martin Seidel",
+  "text": "Die Vorlage für Lieferverzögerungen ist aktualisiert, bitte ab sofort nutzen."
+ },
+ {
+  "id": "M0014",
+  "channel": "logistik",
+  "date": "2024-10-04T10:14:00Z",
+  "author": "Katrin Vogel",
+  "text": "Wir haben wieder Kartons in Größe M, Engpass vorbei."
+ },
+ {
+  "id": "M0015",
+  "channel": "allgemein",
+  "date": "2026-09-30T11:42:00Z",
+  "author": "Martin Seidel",
+  "text": "Kaffeemaschine im 2. OG ist repariert."
+ },
+ {
+  "id": "M0016",
+  "channel": "marketing",
+  "date": "2026-05-01T10:22:00Z",
+  "author": "Sarah Koch",
+  "text": "Die Produktfotos für den Glasbehälter-Set Clara sind online."
+ },
+ {
+  "id": "M0017",
+  "channel": "kundenservice",
+  "date": "2025-10-21T08:51:00Z",
+  "author": "Mehmet Arslan",
+  "text": "Bitte bei Reklamationen zum Messerset Kiri immer ein Foto anfordern."
+ },
+ {
+  "id": "M0018",
+  "channel": "kundenservice",
+  "date": "2025-07-05T09:57:00Z",
+  "author": "Paula Lange",
+  "text": "Wer übernimmt heute die Spätschicht im Chat?"
+ },
+ {
+  "id": "M0019",
+  "channel": "marketing",
+  "date": "2024-11-24T19:20:00Z",
+  "author": "Birgit Schuster",
+  "text": "Die Produktfotos für den Wasserkocher Lumo sind online."
+ },
+ {
+  "id": "M0020",
+  "channel": "kundenservice",
+  "date": "2025-04-12T10:58:00Z",
+  "author": "Jonas Weber",
+  "text": "Die Vorlage für Lieferverzögerungen ist aktualisiert, bitte ab sofort nutzen."
+ },
+ {
+  "id": "M0021",
+  "channel": "logistik",
+  "date": "2026-04-18T19:27:00Z",
+  "author": "Paula Lange",
+  "text": "Paketdienst holt heute erst um 17 Uhr ab."
+ },
+ {
+  "id": "M0022",
+  "channel": "allgemein",
+  "date": "2026-06-14T16:14:00Z",
+  "author": "Sven Richter",
+  "text": "Erinnerung: Teammeeting morgen um 10 Uhr."
+ },
+ {
+  "id": "M0023",
+  "channel": "kundenservice",
+  "date": "2025-01-10T19:45:00Z",
+  "author": "Sven Richter",
+  "text": "Die Vorlage für Lieferverzögerungen ist aktualisiert, bitte ab sofort nutzen."
+ },
+ {
+  "id": "M0024",
+  "channel": "allgemein",
+  "date": "2024-06-11T11:56:00Z",
+  "author": "Sarah Koch",
+  "text": "Erinnerung: Teammeeting morgen um 10 Uhr."
+ },
+ {
+  "id": "M0025",
+  "channel": "kundenservice",
+  "date": "2026-01-04T08:43:00Z",
+  "author": "Birgit Schuster",
+  "text": "Bitte bei Reklamationen zum Glasbehälter-Set Clara immer ein Foto anfordern."
+ },
+ {
+  "id": "M0026",
+  "channel": "kundenservice",
+  "date": "2024-09-30T18:37:00Z",
+  "author": "Jonas Weber",
+  "text": "Die Vorlage für Lieferverzögerungen ist aktualisiert, bitte ab sofort nutzen."
+ },
+ {
+  "id": "M0027",
+  "channel": "marketing",
+  "date": "2025-04-07T09:25:00Z",
+  "author": "Dennis Brandt",
+  "text": "Die Produktfotos für den Glasbehälter-Set Clara sind online."
+ },
+ {
+  "id": "M0028",
+  "channel": "kundenservice",
+  "date": "2025-12-27T11:22:00Z",
+  "author": "Oliver Hahn",
+  "text": "Wer übernimmt heute die Spätschicht im Chat?"
+ },
+ {
+  "id": "M0029",
+  "channel": "allgemein",
+  "date": "2026-04-10T14:43:00Z",
+  "author": "Oliver Hahn",
+  "text": "Erinnerung: Teammeeting morgen um 10 Uhr."
+ },
+ {
+  "id": "M0030",
+  "channel": "allgemein",
+  "date": "2025-09-23T09:23:00Z",
+  "author": "Katrin Vogel",
+  "text": "Kaffeemaschine im 2. OG ist repariert."
+ },
+ {
+  "id": "M0031",
+  "channel": "kundenservice",
+  "date": "2024-03-04T07:45:00Z",
+  "author": "Claudia Frank",
+  "text": "Auguste Wulff hat sich über die schnelle Lösung gefreut, Ticket kann zu."
+ },
+ {
+  "id": "M0032",
+  "channel": "marketing",
+  "date": "2025-10-16T09:30:00Z",
+  "author": "Sven Richter",
+  "text": "Newsletter für \"Neu: BlendPro 900\" ist im Entwurf, Feedback bis morgen bitte."
+ },
+ {
+  "id": "M0033",
+  "channel": "logistik",
+  "date": "2025-12-07T18:10:00Z",
+  "author": "Dennis Brandt",
+  "text": "Retoure von Antoinette Vollbrecht ist angekommen, Messerset Kiri ist unbeschädigt."
+ },
+ {
+  "id": "M0034",
+  "channel": "logistik",
+  "date": "2026-04-19T17:26:00Z",
+  "author": "Tobias Engel",
+  "text": "Retoure von Raimund Dietz ist angekommen, Salatschleuder Vento ist unbeschädigt."
+ },
+ {
+  "id": "M0035",
+  "channel": "marketing",
+  "date": "2025-11-13T08:33:00Z",
+  "author": "Tobias Engel",
+  "text": "Die Produktfotos für den Glasbehälter-Set Clara sind online."
+ },
+ {
+  "id": "M0036",
+  "channel": "logistik",
+  "date": "2026-07-08T14:44:00Z",
+  "author": "Jonas Weber",
+  "text": "Retoure von Sigismund Karge ist angekommen, Schneidebrett Eiche ist unbeschädigt."
+ },
+ {
+  "id": "M0037",
+  "channel": "allgemein",
+  "date": "2025-06-16T18:33:00Z",
+  "author": "Nina Krämer",
+  "text": "Kaffeemaschine im 2. OG ist repariert."
+ },
+ {
+  "id": "M0038",
+  "channel": "allgemein",
+  "date": "2024-12-29T18:52:00Z",
+  "author": "Tobias Engel",
+  "text": "Kaffeemaschine im 2. OG ist repariert."
+ },
+ {
+  "id": "M0039",
+  "channel": "logistik",
+  "date": "2025-02-25T15:47:00Z",
+  "author": "Dennis Brandt",
+  "text": "Wir haben wieder Kartons in Größe M, Engpass vorbei."
+ },
+ {
+  "id": "M0040",
+  "channel": "allgemein",
+  "date": "2025-06-21T08:49:00Z",
+  "author": "Mehmet Arslan",
+  "text": "Erinnerung: Teammeeting morgen um 10 Uhr."
+ },
+ {
+  "id": "M0041",
+  "channel": "kundenservice",
+  "date": "2025-05-09T08:38:00Z",
+  "author": "Jonas Weber",
+  "text": "Wer übernimmt heute die Spätschicht im Chat?"
+ },
+ {
+  "id": "M0043",
+  "channel": "marketing",
+  "date": "2024-07-10T16:23:00Z",
+  "author": "Lea Hoffmann",
+  "text": "Newsletter für \"Herbst-Sale 2026\" ist im Entwurf, Feedback bis morgen bitte."
+ },
+ {
+  "id": "M0044",
+  "channel": "allgemein",
+  "date": "2024-06-05T13:04:00Z",
+  "author": "Felix Bauer",
+  "text": "Kaffeemaschine im 2. OG ist repariert."
+ },
+ {
+  "id": "M0045",
+  "channel": "logistik",
+  "date": "2025-07-03T19:23:00Z",
+  "author": "Paula Lange",
+  "text": "Paketdienst holt heute erst um 17 Uhr ab."
+ },
+ {
+  "id": "M0046",
+  "channel": "logistik",
+  "date": "2024-06-25T10:32:00Z",
+  "author": "Sven Richter",
+  "text": "Paketdienst holt heute erst um 17 Uhr ab."
+ },
+ {
+  "id": "M0047",
+  "channel": "kundenservice",
+  "date": "2026-02-22T12:47:00Z",
+  "author": "Paula Lange",
+  "text": "Kann jemand bei Sylvio Franke zurückrufen? Es geht um Bestellung A-64445."
+ },
+ {
+  "id": "M0048",
+  "channel": "marketing",
+  "date": "2026-02-18T11:48:00Z",
+  "author": "Claudia Frank",
+  "text": "Newsletter für \"Neu: BlendPro 900\" ist im Entwurf, Feedback bis morgen bitte."
+ },
+ {
+  "id": "M0049",
+  "channel": "allgemein",
+  "date": "2026-09-24T07:44:00Z",
+  "author": "Mehmet Arslan",
+  "text": "Erinnerung: Teammeeting morgen um 10 Uhr."
+ },
+ {
+  "id": "M0050",
+  "channel": "kundenservice",
+  "date": "2025-09-04T13:03:00Z",
+  "author": "Oliver Hahn",
+  "text": "Antoinette Vollbrecht hat sich über die schnelle Lösung gefreut, Ticket kann zu."
+ },
+ {
+  "id": "M0051",
+  "channel": "kundenservice",
+  "date": "2025-11-19T14:50:00Z",
+  "author": "Oliver Hahn",
+  "text": "Kann jemand bei Michael Okafor zurückrufen? Es geht um Bestellung A-68959."
+ },
+ {
+  "id": "M0052",
+  "channel": "kundenservice",
+  "date": "2024-10-04T08:51:00Z",
+  "author": "Jonas Weber",
+  "text": "Die Vorlage für Lieferverzögerungen ist aktualisiert, bitte ab sofort nutzen."
+ },
+ {
+  "id": "M0053",
+  "channel": "kundenservice",
+  "date": "2025-11-13T12:46:00Z",
+  "author": "Felix Bauer",
+  "text": "Bitte bei Reklamationen zum Glasbehälter-Set Clara immer ein Foto anfordern."
+ },
+ {
+  "id": "M0054",
+  "channel": "kundenservice",
+  "date": "2025-01-02T17:40:00Z",
+  "author": "Birgit Schuster",
+  "text": "Wer übernimmt heute die Spätschicht im Chat?"
+ },
+ {
+  "id": "M0055",
+  "channel": "kundenservice",
+  "date": "2026-02-15T07:08:00Z",
+  "author": "Sven Richter",
+  "text": "Die Vorlage für Lieferverzögerungen ist aktualisiert, bitte ab sofort nutzen."
+ },
+ {
+  "id": "M0056",
+  "channel": "kundenservice",
+  "date": "2025-12-23T09:11:00Z",
+  "author": "Dennis Brandt",
+  "text": "Wer übernimmt heute die Spätschicht im Chat?"
+ },
+ {
+  "id": "M0058",
+  "channel": "logistik",
+  "date": "2024-10-17T07:22:00Z",
+  "author": "Nina Krämer",
+  "text": "Paketdienst holt heute erst um 17 Uhr ab."
+ },
+ {
+  "id": "M0059",
+  "channel": "logistik",
+  "date": "2026-07-04T14:09:00Z",
+  "author": "Jonas Weber",
+  "text": "Wir haben wieder Kartons in Größe M, Engpass vorbei."
+ },
+ {
+  "id": "M0060",
+  "channel": "kundenservice",
+  "date": "2025-01-04T17:19:00Z",
+  "author": "Tobias Engel",
+  "text": "Kann jemand bei Theresa Atzler zurückrufen? Es geht um Bestellung A-68135."
+ }
+]

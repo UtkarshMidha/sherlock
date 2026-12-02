@@ -1,0 +1,1334 @@
+[
+ {
+  "id": "T-5531",
+  "channel": "Kontaktformular",
+  "date": "2026-09-28T08:12:00Z",
+  "customer_id": "C-10482",
+  "subject": "Standmixer BlendPro 900 defekt",
+  "messages": [
+   [
+    "2026-09-28T08:12:00Z",
+    "Anna Schmidt",
+    "Kundin",
+    "Der Mixer macht seit gestern ein lautes Geräusch und riecht verbrannt. Bestellung A-77812."
+   ],
+   [
+    "2026-09-28T10:31:00Z",
+    "Jonas Weber",
+    "Kundenservice",
+    "Guten Tag Frau Schmidt, das tut uns leid. Bitte senden Sie uns ein Foto des Geräts."
+   ],
+   [
+    "2026-09-30T14:05:00Z",
+    "Lea Hoffmann",
+    "Kundenservice",
+    "Ein Ersatzgerät ist unterwegs."
+   ]
+  ]
+ },
+ {
+  "id": "T-5573",
+  "channel": "Telefon",
+  "date": "2026-09-08T07:07:00Z",
+  "customer_id": "C-13070",
+  "subject": "Gusseisentopf Ferro 24 defekt",
+  "messages": [
+   [
+    "2026-09-08T07:07:00Z",
+    "Murat Yılmaz",
+    "Kunde",
+    "Mein Gusseisentopf Ferro 24 ist nach wenigen Wochen kaputt. Bestellung A-87838."
+   ],
+   [
+    "2026-09-08T10:07:00Z",
+    "Mehmet Arslan",
+    "Kundenservice",
+    "Guten Tag Herr Yılmaz, das tut uns leid. Können Sie uns ein Foto schicken?"
+   ],
+   [
+    "2026-09-10T07:07:00Z",
+    "Lea Hoffmann",
+    "Kundenservice",
+    "Ein Ersatz ist unterwegs."
+   ]
+  ]
+ },
+ {
+  "id": "T-5838",
+  "channel": "Kontaktformular",
+  "date": "2026-09-22T10:04:00Z",
+  "customer_id": "C-36523",
+  "subject": "Espressokocher Moka 6 defekt",
+  "messages": [
+   [
+    "2026-09-22T10:04:00Z",
+    "Sabine Wagner",
+    "Kundin",
+    "Mein Espressokocher Moka 6 ist nach wenigen Wochen kaputt. Bestellung A-71626."
+   ],
+   [
+    "2026-09-22T13:04:00Z",
+    "Mehmet Arslan",
+    "Kundenservice",
+    "Guten Tag Frau Wagner, das tut uns leid. Können Sie uns ein Foto schicken?"
+   ],
+   [
+    "2026-09-24T10:04:00Z",
+    "Lea Hoffmann",
+    "Kundenservice",
+    "Ein Ersatz ist unterwegs."
+   ]
+  ]
+ },
+ {
+  "id": "T-5946",
+  "channel": "Kontaktformular",
+  "date": "2026-09-07T12:47:00Z",
+  "customer_id": "C-13169",
+  "subject": "Toaster Duo defekt",
+  "messages": [
+   [
+    "2026-09-07T12:47:00Z",
+    "Thomas Müller",
+    "Kunde",
+    "Mein Toaster Duo ist nach wenigen Wochen kaputt. Bestellung A-83031."
+   ],
+   [
+    "2026-09-07T15:47:00Z",
+    "Jonas Weber",
+    "Kundenservice",
+    "Guten Tag Herr Müller, das tut uns leid. Können Sie uns ein Foto schicken?"
+   ],
+   [
+    "2026-09-09T12:47:00Z",
+    "Lea Hoffmann",
+    "Kundenservice",
+    "Ein Ersatz ist unterwegs."
+   ]
+  ]
+ },
+ {
+  "id": "T-5277",
+  "channel": "Telefon",
+  "date": "2026-08-18T17:15:00Z",
+  "customer_id": "C-37177",
+  "subject": "Handrührgerät Vita defekt",
+  "messages": [
+   [
+    "2026-08-18T17:15:00Z",
+    "Jana Novak",
+    "Kundin",
+    "Mein Handrührgerät Vita ist nach wenigen Wochen kaputt. Bestellung A-88457."
+   ],
+   [
+    "2026-08-18T20:15:00Z",
+    "Lea Hoffmann",
+    "Kundenservice",
+    "Guten Tag Frau Novak, das tut uns leid. Können Sie uns ein Foto schicken?"
+   ],
+   [
+    "2026-08-20T17:15:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Ein Ersatz ist unterwegs."
+   ]
+  ]
+ },
+ {
+  "id": "T-5758",
+  "channel": "Telefon",
+  "date": "2026-08-17T08:50:00Z",
+  "customer_id": "C-11501",
+  "subject": "Vakuumierer Fresko defekt",
+  "messages": [
+   [
+    "2026-08-17T08:50:00Z",
+    "Lukas Fischer",
+    "Kunde",
+    "Mein Vakuumierer Fresko ist nach wenigen Wochen kaputt. Bestellung A-73130."
+   ],
+   [
+    "2026-08-17T11:50:00Z",
+    "Jonas Weber",
+    "Kundenservice",
+    "Guten Tag Herr Fischer, das tut uns leid. Können Sie uns ein Foto schicken?"
+   ],
+   [
+    "2026-08-19T08:50:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Ein Ersatz ist unterwegs."
+   ]
+  ]
+ },
+ {
+  "id": "T-5238",
+  "channel": "E-Mail",
+  "date": "2026-08-13T09:10:00Z",
+  "customer_id": "C-15329",
+  "subject": "Brotbackautomat Kruste defekt",
+  "messages": [
+   [
+    "2026-08-13T09:10:00Z",
+    "Fatma Demir",
+    "Kundin",
+    "Mein Brotbackautomat Kruste ist nach wenigen Wochen kaputt. Bestellung A-67859."
+   ],
+   [
+    "2026-08-13T12:10:00Z",
+    "Lea Hoffmann",
+    "Kundenservice",
+    "Guten Tag Frau Demir, das tut uns leid. Können Sie uns ein Foto schicken?"
+   ],
+   [
+    "2026-08-15T09:10:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Ein Ersatz ist unterwegs."
+   ]
+  ]
+ },
+ {
+  "id": "T-5697",
+  "channel": "E-Mail",
+  "date": "2026-09-02T18:46:00Z",
+  "customer_id": "C-32997",
+  "subject": "Reiskocher Kome defekt",
+  "messages": [
+   [
+    "2026-09-02T18:46:00Z",
+    "Peter Schulz",
+    "Kunde",
+    "Mein Reiskocher Kome ist nach wenigen Wochen kaputt. Bestellung A-88167."
+   ],
+   [
+    "2026-09-02T21:46:00Z",
+    "Mehmet Arslan",
+    "Kundenservice",
+    "Guten Tag Herr Schulz, das tut uns leid. Können Sie uns ein Foto schicken?"
+   ],
+   [
+    "2026-09-04T18:46:00Z",
+    "Jonas Weber",
+    "Kundenservice",
+    "Ein Ersatz ist unterwegs."
+   ]
+  ]
+ },
+ {
+  "id": "T-5666",
+  "channel": "E-Mail",
+  "date": "2026-09-22T14:37:00Z",
+  "customer_id": "C-32433",
+  "subject": "Milchaufschäumer Nube defekt",
+  "messages": [
+   [
+    "2026-09-22T14:37:00Z",
+    "Emily Carter",
+    "Customer",
+    "My Milchaufschäumer Nube is broken after a few uses. Order A-62635."
+   ],
+   [
+    "2026-09-22T17:37:00Z",
+    "Mehmet Arslan",
+    "Kundenservice",
+    "Dear Ms Carter, we are sorry. Could you send us a photo?"
+   ],
+   [
+    "2026-09-24T14:37:00Z",
+    "Lea Hoffmann",
+    "Kundenservice",
+    "A replacement is on its way."
+   ]
+  ]
+ },
+ {
+  "id": "T-5060",
+  "channel": "E-Mail",
+  "date": "2026-08-09T19:44:00Z",
+  "customer_id": "C-36379",
+  "subject": "Küchenwaage Libra defekt",
+  "messages": [
+   [
+    "2026-08-09T19:44:00Z",
+    "Klara Zimmermann",
+    "Kundin",
+    "Mein Küchenwaage Libra ist nach wenigen Wochen kaputt. Bestellung A-84781."
+   ],
+   [
+    "2026-08-09T22:44:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Guten Tag Frau Zimmermann, das tut uns leid. Können Sie uns ein Foto schicken?"
+   ],
+   [
+    "2026-08-11T19:44:00Z",
+    "Mehmet Arslan",
+    "Kundenservice",
+    "Ein Ersatz ist unterwegs."
+   ]
+  ]
+ },
+ {
+  "id": "T-5756",
+  "channel": "Telefon",
+  "date": "2026-09-07T12:39:00Z",
+  "customer_id": "C-39921",
+  "subject": "Pfannenset Alto defekt",
+  "messages": [
+   [
+    "2026-09-07T12:39:00Z",
+    "Jörg Krüger",
+    "Kunde",
+    "Mein Pfannenset Alto ist nach wenigen Wochen kaputt. Bestellung A-81958."
+   ],
+   [
+    "2026-09-07T15:39:00Z",
+    "Lea Hoffmann",
+    "Kundenservice",
+    "Guten Tag Herr Krüger, das tut uns leid. Können Sie uns ein Foto schicken?"
+   ],
+   [
+    "2026-09-09T12:39:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Ein Ersatz ist unterwegs."
+   ]
+  ]
+ },
+ {
+  "id": "T-5190",
+  "channel": "Telefon",
+  "date": "2026-09-17T18:53:00Z",
+  "customer_id": "C-34411",
+  "subject": "Teekanne Yuki defekt",
+  "messages": [
+   [
+    "2026-09-17T18:53:00Z",
+    "Mia Wolff",
+    "Customer",
+    "My Teekanne Yuki is broken after a few uses. Order A-75883."
+   ],
+   [
+    "2026-09-17T21:53:00Z",
+    "Mehmet Arslan",
+    "Kundenservice",
+    "Dear Ms Wolff, we are sorry. Could you send us a photo?"
+   ],
+   [
+    "2026-09-19T18:53:00Z",
+    "Lea Hoffmann",
+    "Kundenservice",
+    "A replacement is on its way."
+   ]
+  ]
+ },
+ {
+  "id": "T-5328",
+  "channel": "Telefon",
+  "date": "2026-09-10T09:34:00Z",
+  "customer_id": "C-32009",
+  "subject": "Lieferung Auflaufform Terra",
+  "messages": [
+   [
+    "2026-09-10T09:34:00Z",
+    "Stanislaw Säuberlich",
+    "Kunde",
+    "Ich habe eine Frage zum Auflaufform Terra, Bestellung A-64306."
+   ],
+   [
+    "2026-09-10T13:34:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Hallo Stanislaw Säuberlich, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5298",
+  "channel": "Telefon",
+  "date": "2024-12-01T13:47:00Z",
+  "customer_id": "C-10812",
+  "subject": "Lieferung Kochlöffel-Set Holm",
+  "messages": [
+   [
+    "2024-12-01T13:47:00Z",
+    "Siglinde Döring",
+    "Kunde",
+    "Ich habe eine Frage zum Kochlöffel-Set Holm, Bestellung A-74699."
+   ],
+   [
+    "2024-12-01T17:47:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Hallo Siglinde Döring, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5836",
+  "channel": "Kontaktformular",
+  "date": "2025-07-20T13:55:00Z",
+  "customer_id": "C-20819",
+  "subject": "Schneidebrett Eiche beschädigt",
+  "messages": [
+   [
+    "2025-07-20T13:55:00Z",
+    "Trude Rogner",
+    "Kunde",
+    "Ich habe eine Frage zum Schneidebrett Eiche, Bestellung A-84433."
+   ],
+   [
+    "2025-07-20T17:55:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Hallo Trude Rogner, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5698",
+  "channel": "Telefon",
+  "date": "2026-09-06T15:49:00Z",
+  "customer_id": "C-20819",
+  "subject": "Frage zu Schneidebrett Eiche",
+  "messages": [
+   [
+    "2026-09-06T15:49:00Z",
+    "Trude Rogner",
+    "Kunde",
+    "Ich habe eine Frage zum Schneidebrett Eiche, Bestellung A-78409."
+   ],
+   [
+    "2026-09-06T19:49:00Z",
+    "Lea Hoffmann",
+    "Kundenservice",
+    "Hallo Trude Rogner, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5851",
+  "channel": "Telefon",
+  "date": "2026-01-11T19:47:00Z",
+  "customer_id": "C-13368",
+  "subject": "Frage zu Schneidebrett Eiche",
+  "messages": [
+   [
+    "2026-01-11T19:47:00Z",
+    "Pauline Tschentscher",
+    "Kunde",
+    "Ich habe eine Frage zum Schneidebrett Eiche, Bestellung A-87263."
+   ],
+   [
+    "2026-01-11T23:47:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Hallo Pauline Tschentscher, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5247",
+  "channel": "Kontaktformular",
+  "date": "2024-10-03T17:58:00Z",
+  "customer_id": "C-36349",
+  "subject": "Lieferung Thermoskanne Polar",
+  "messages": [
+   [
+    "2024-10-03T17:58:00Z",
+    "Heinz Reuter",
+    "Kunde",
+    "Ich habe eine Frage zum Thermoskanne Polar, Bestellung A-79591."
+   ],
+   [
+    "2024-10-03T21:58:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Hallo Heinz Reuter, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5612",
+  "channel": "Kontaktformular",
+  "date": "2025-10-07T08:14:00Z",
+  "customer_id": "C-39399",
+  "subject": "Lieferung Auflaufform Terra",
+  "messages": [
+   [
+    "2025-10-07T08:14:00Z",
+    "Dominik Dietz",
+    "Kunde",
+    "Ich habe eine Frage zum Auflaufform Terra, Bestellung A-82944."
+   ],
+   [
+    "2025-10-07T12:14:00Z",
+    "Mehmet Arslan",
+    "Kundenservice",
+    "Hallo Dominik Dietz, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5718",
+  "channel": "Telefon",
+  "date": "2026-06-23T07:33:00Z",
+  "customer_id": "C-13552",
+  "subject": "Lieferung Auflaufform Terra",
+  "messages": [
+   [
+    "2026-06-23T07:33:00Z",
+    "Bogdan Hendriks",
+    "Kunde",
+    "Ich habe eine Frage zum Auflaufform Terra, Bestellung A-63602."
+   ],
+   [
+    "2026-06-23T11:33:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Hallo Bogdan Hendriks, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5576",
+  "channel": "Telefon",
+  "date": "2025-09-03T09:41:00Z",
+  "customer_id": "C-10638",
+  "subject": "Lieferung Schneidebrett Eiche",
+  "messages": [
+   [
+    "2025-09-03T09:41:00Z",
+    "Vanessa Wiek",
+    "Kunde",
+    "Ich habe eine Frage zum Schneidebrett Eiche, Bestellung A-62623."
+   ],
+   [
+    "2025-09-03T13:41:00Z",
+    "Jonas Weber",
+    "Kundenservice",
+    "Hallo Vanessa Wiek, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5100",
+  "channel": "Kontaktformular",
+  "date": "2025-12-29T08:32:00Z",
+  "customer_id": "C-25267",
+  "subject": "Frage zu Kochlöffel-Set Holm",
+  "messages": [
+   [
+    "2025-12-29T08:32:00Z",
+    "Luka Dörr",
+    "Kunde",
+    "Ich habe eine Frage zum Kochlöffel-Set Holm, Bestellung A-78017."
+   ],
+   [
+    "2025-12-29T12:32:00Z",
+    "Jonas Weber",
+    "Kundenservice",
+    "Hallo Luka Dörr, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5474",
+  "channel": "Telefon",
+  "date": "2026-01-22T12:49:00Z",
+  "customer_id": "C-14534",
+  "subject": "Lieferung Schneidebrett Eiche",
+  "messages": [
+   [
+    "2026-01-22T12:49:00Z",
+    "Eckard Bolander",
+    "Kunde",
+    "Ich habe eine Frage zum Schneidebrett Eiche, Bestellung A-86451."
+   ],
+   [
+    "2026-01-22T16:49:00Z",
+    "Mehmet Arslan",
+    "Kundenservice",
+    "Hallo Eckard Bolander, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5425",
+  "channel": "E-Mail",
+  "date": "2026-03-20T08:00:00Z",
+  "customer_id": "C-12400",
+  "subject": "Frage zu Wasserkocher Lumo",
+  "messages": [
+   [
+    "2026-03-20T08:00:00Z",
+    "Frederik Pechel",
+    "Customer",
+    "Question about my Wasserkocher Lumo, order A-85772."
+   ],
+   [
+    "2026-03-20T12:00:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Hello Frederik Pechel, thanks, we will check."
+   ]
+  ]
+ },
+ {
+  "id": "T-5533",
+  "channel": "Kontaktformular",
+  "date": "2025-08-15T14:27:00Z",
+  "customer_id": "C-12400",
+  "subject": "Glasbehälter-Set Clara beschädigt",
+  "messages": [
+   [
+    "2025-08-15T14:27:00Z",
+    "Frederik Pechel",
+    "Customer",
+    "Question about my Glasbehälter-Set Clara, order A-61594."
+   ],
+   [
+    "2025-08-15T18:27:00Z",
+    "Lea Hoffmann",
+    "Kundenservice",
+    "Hello Frederik Pechel, thanks, we will check."
+   ]
+  ]
+ },
+ {
+  "id": "T-5307",
+  "channel": "E-Mail",
+  "date": "2026-02-01T12:27:00Z",
+  "customer_id": "C-10638",
+  "subject": "Lieferung Thermoskanne Polar",
+  "messages": [
+   [
+    "2026-02-01T12:27:00Z",
+    "Vanessa Wiek",
+    "Kunde",
+    "Ich habe eine Frage zum Thermoskanne Polar, Bestellung A-85965."
+   ],
+   [
+    "2026-02-01T16:27:00Z",
+    "Jonas Weber",
+    "Kundenservice",
+    "Hallo Vanessa Wiek, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5952",
+  "channel": "Telefon",
+  "date": "2024-08-17T17:20:00Z",
+  "customer_id": "C-26171",
+  "subject": "Frage zu Kochlöffel-Set Holm",
+  "messages": [
+   [
+    "2024-08-17T17:20:00Z",
+    "Michael Okafor",
+    "Kunde",
+    "Ich habe eine Frage zum Kochlöffel-Set Holm, Bestellung A-68959."
+   ],
+   [
+    "2024-08-17T21:20:00Z",
+    "Lea Hoffmann",
+    "Kundenservice",
+    "Hallo Michael Okafor, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5981",
+  "channel": "Kontaktformular",
+  "date": "2025-07-28T15:11:00Z",
+  "customer_id": "C-18346",
+  "subject": "Frage zu Salatschleuder Vento",
+  "messages": [
+   [
+    "2025-07-28T15:11:00Z",
+    "Margita Bohnbach",
+    "Customer",
+    "Question about my Salatschleuder Vento, order A-71980."
+   ],
+   [
+    "2025-07-28T19:11:00Z",
+    "Mehmet Arslan",
+    "Kundenservice",
+    "Hello Margita Bohnbach, thanks, we will check."
+   ]
+  ]
+ },
+ {
+  "id": "T-5405",
+  "channel": "E-Mail",
+  "date": "2024-12-15T17:00:00Z",
+  "customer_id": "C-31753",
+  "subject": "Lieferung Salatschleuder Vento",
+  "messages": [
+   [
+    "2024-12-15T17:00:00Z",
+    "Birte Hein",
+    "Kunde",
+    "Ich habe eine Frage zum Salatschleuder Vento, Bestellung A-86014."
+   ],
+   [
+    "2024-12-15T21:00:00Z",
+    "Mehmet Arslan",
+    "Kundenservice",
+    "Hallo Birte Hein, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5210",
+  "channel": "Kontaktformular",
+  "date": "2025-10-26T07:50:00Z",
+  "customer_id": "C-14176",
+  "subject": "Lieferung Auflaufform Terra",
+  "messages": [
+   [
+    "2025-10-26T07:50:00Z",
+    "Sylvio Franke",
+    "Kunde",
+    "Ich habe eine Frage zum Auflaufform Terra, Bestellung A-64445."
+   ],
+   [
+    "2025-10-26T11:50:00Z",
+    "Lea Hoffmann",
+    "Kundenservice",
+    "Hallo Sylvio Franke, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5333",
+  "channel": "E-Mail",
+  "date": "2026-06-13T09:40:00Z",
+  "customer_id": "C-20819",
+  "subject": "Messerset Kiri beschädigt",
+  "messages": [
+   [
+    "2026-06-13T09:40:00Z",
+    "Trude Rogner",
+    "Kunde",
+    "Ich habe eine Frage zum Messerset Kiri, Bestellung A-84433."
+   ],
+   [
+    "2026-06-13T13:40:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Hallo Trude Rogner, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5611",
+  "channel": "Kontaktformular",
+  "date": "2026-05-29T17:38:00Z",
+  "customer_id": "C-17004",
+  "subject": "Lieferung Thermoskanne Polar",
+  "messages": [
+   [
+    "2026-05-29T17:38:00Z",
+    "Juri Schwital",
+    "Kunde",
+    "Ich habe eine Frage zum Thermoskanne Polar, Bestellung A-66432."
+   ],
+   [
+    "2026-05-29T21:38:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Hallo Juri Schwital, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5632",
+  "channel": "E-Mail",
+  "date": "2025-08-23T12:34:00Z",
+  "customer_id": "C-23185",
+  "subject": "Lieferung Messerset Kiri",
+  "messages": [
+   [
+    "2025-08-23T12:34:00Z",
+    "Sigmar Hahn",
+    "Kunde",
+    "Ich habe eine Frage zum Messerset Kiri, Bestellung A-74811."
+   ],
+   [
+    "2025-08-23T16:34:00Z",
+    "Mehmet Arslan",
+    "Kundenservice",
+    "Hallo Sigmar Hahn, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5244",
+  "channel": "Kontaktformular",
+  "date": "2024-09-25T12:56:00Z",
+  "customer_id": "C-29674",
+  "subject": "Frage zu Messerset Kiri",
+  "messages": [
+   [
+    "2024-09-25T12:56:00Z",
+    "Alma Radisch",
+    "Kunde",
+    "Ich habe eine Frage zum Messerset Kiri, Bestellung A-73252."
+   ],
+   [
+    "2024-09-25T16:56:00Z",
+    "Jonas Weber",
+    "Kundenservice",
+    "Hallo Alma Radisch, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5610",
+  "channel": "E-Mail",
+  "date": "2026-05-03T13:55:00Z",
+  "customer_id": "C-15169",
+  "subject": "Lieferung Salatschleuder Vento",
+  "messages": [
+   [
+    "2026-05-03T13:55:00Z",
+    "Bekir Dörschner",
+    "Kunde",
+    "Ich habe eine Frage zum Salatschleuder Vento, Bestellung A-70120."
+   ],
+   [
+    "2026-05-03T17:55:00Z",
+    "Mehmet Arslan",
+    "Kundenservice",
+    "Hallo Bekir Dörschner, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5568",
+  "channel": "E-Mail",
+  "date": "2026-03-27T17:22:00Z",
+  "customer_id": "C-10316",
+  "subject": "Salatschleuder Vento beschädigt",
+  "messages": [
+   [
+    "2026-03-27T17:22:00Z",
+    "Kristine Segebahn",
+    "Kunde",
+    "Ich habe eine Frage zum Salatschleuder Vento, Bestellung A-61485."
+   ],
+   [
+    "2026-03-27T21:22:00Z",
+    "Lea Hoffmann",
+    "Kundenservice",
+    "Hallo Kristine Segebahn, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5886",
+  "channel": "Kontaktformular",
+  "date": "2025-07-02T14:23:00Z",
+  "customer_id": "C-27671",
+  "subject": "Frage zu Salatschleuder Vento",
+  "messages": [
+   [
+    "2025-07-02T14:23:00Z",
+    "Josef Beyer",
+    "Kunde",
+    "Ich habe eine Frage zum Salatschleuder Vento, Bestellung A-73434."
+   ],
+   [
+    "2025-07-02T18:23:00Z",
+    "Jonas Weber",
+    "Kundenservice",
+    "Hallo Josef Beyer, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5418",
+  "channel": "Telefon",
+  "date": "2025-10-18T15:28:00Z",
+  "customer_id": "C-27671",
+  "subject": "Schneidebrett Eiche beschädigt",
+  "messages": [
+   [
+    "2025-10-18T15:28:00Z",
+    "Josef Beyer",
+    "Kunde",
+    "Ich habe eine Frage zum Schneidebrett Eiche, Bestellung A-73434."
+   ],
+   [
+    "2025-10-18T19:28:00Z",
+    "Mehmet Arslan",
+    "Kundenservice",
+    "Hallo Josef Beyer, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5578",
+  "channel": "E-Mail",
+  "date": "2026-03-30T09:02:00Z",
+  "customer_id": "C-39399",
+  "subject": "Frage zu Thermoskanne Polar",
+  "messages": [
+   [
+    "2026-03-30T09:02:00Z",
+    "Dominik Dietz",
+    "Kunde",
+    "Ich habe eine Frage zum Thermoskanne Polar, Bestellung A-82944."
+   ],
+   [
+    "2026-03-30T13:02:00Z",
+    "Jonas Weber",
+    "Kundenservice",
+    "Hallo Dominik Dietz, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5172",
+  "channel": "Kontaktformular",
+  "date": "2025-02-13T15:46:00Z",
+  "customer_id": "C-29543",
+  "subject": "Lieferung Glasbehälter-Set Clara",
+  "messages": [
+   [
+    "2025-02-13T15:46:00Z",
+    "Linh Nguyen",
+    "Kunde",
+    "Ich habe eine Frage zum Glasbehälter-Set Clara, Bestellung A-83816."
+   ],
+   [
+    "2025-02-13T19:46:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Hallo Linh Nguyen, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5793",
+  "channel": "Telefon",
+  "date": "2026-08-07T08:19:00Z",
+  "customer_id": "C-18346",
+  "subject": "Messerset Kiri beschädigt",
+  "messages": [
+   [
+    "2026-08-07T08:19:00Z",
+    "Margita Bohnbach",
+    "Customer",
+    "Question about my Messerset Kiri, order A-60517."
+   ],
+   [
+    "2026-08-07T12:19:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Hello Margita Bohnbach, thanks, we will check."
+   ]
+  ]
+ },
+ {
+  "id": "T-5104",
+  "channel": "Telefon",
+  "date": "2026-06-27T10:31:00Z",
+  "customer_id": "C-25267",
+  "subject": "Lieferung Thermoskanne Polar",
+  "messages": [
+   [
+    "2026-06-27T10:31:00Z",
+    "Luka Dörr",
+    "Kunde",
+    "Ich habe eine Frage zum Thermoskanne Polar, Bestellung A-84982."
+   ],
+   [
+    "2026-06-27T14:31:00Z",
+    "Mehmet Arslan",
+    "Kundenservice",
+    "Hallo Luka Dörr, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5882",
+  "channel": "E-Mail",
+  "date": "2026-01-28T11:14:00Z",
+  "customer_id": "C-12226",
+  "subject": "Wasserkocher Lumo beschädigt",
+  "messages": [
+   [
+    "2026-01-28T11:14:00Z",
+    "Alice Kroker",
+    "Kunde",
+    "Ich habe eine Frage zum Wasserkocher Lumo, Bestellung A-67176."
+   ],
+   [
+    "2026-01-28T15:14:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Hallo Alice Kroker, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5881",
+  "channel": "Telefon",
+  "date": "2025-01-21T19:49:00Z",
+  "customer_id": "C-25629",
+  "subject": "Lieferung Schneidebrett Eiche",
+  "messages": [
+   [
+    "2025-01-21T19:49:00Z",
+    "Tobias Etzold",
+    "Kunde",
+    "Ich habe eine Frage zum Schneidebrett Eiche, Bestellung A-68529."
+   ],
+   [
+    "2025-01-21T23:49:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Hallo Tobias Etzold, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5583",
+  "channel": "Kontaktformular",
+  "date": "2025-01-15T10:20:00Z",
+  "customer_id": "C-33194",
+  "subject": "Lieferung Salatschleuder Vento",
+  "messages": [
+   [
+    "2025-01-15T10:20:00Z",
+    "Elli Klotz",
+    "Kunde",
+    "Ich habe eine Frage zum Salatschleuder Vento, Bestellung A-65925."
+   ],
+   [
+    "2025-01-15T14:20:00Z",
+    "Jonas Weber",
+    "Kundenservice",
+    "Hallo Elli Klotz, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5296",
+  "channel": "Telefon",
+  "date": "2025-07-16T18:40:00Z",
+  "customer_id": "C-28648",
+  "subject": "Salatschleuder Vento beschädigt",
+  "messages": [
+   [
+    "2025-07-16T18:40:00Z",
+    "Grit Seip",
+    "Kunde",
+    "Ich habe eine Frage zum Salatschleuder Vento, Bestellung A-61993."
+   ],
+   [
+    "2025-07-16T22:40:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Hallo Grit Seip, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5135",
+  "channel": "E-Mail",
+  "date": "2024-06-01T11:20:00Z",
+  "customer_id": "C-27671",
+  "subject": "Frage zu Auflaufform Terra",
+  "messages": [
+   [
+    "2024-06-01T11:20:00Z",
+    "Josef Beyer",
+    "Kunde",
+    "Ich habe eine Frage zum Auflaufform Terra, Bestellung A-73434."
+   ],
+   [
+    "2024-06-01T15:20:00Z",
+    "Lea Hoffmann",
+    "Kundenservice",
+    "Hallo Josef Beyer, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5591",
+  "channel": "Telefon",
+  "date": "2025-11-01T14:56:00Z",
+  "customer_id": "C-34943",
+  "subject": "Schneidebrett Eiche beschädigt",
+  "messages": [
+   [
+    "2025-11-01T14:56:00Z",
+    "Nina Kühnert",
+    "Kunde",
+    "Ich habe eine Frage zum Schneidebrett Eiche, Bestellung A-63729."
+   ],
+   [
+    "2025-11-01T18:56:00Z",
+    "Lea Hoffmann",
+    "Kundenservice",
+    "Hallo Nina Kühnert, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5412",
+  "channel": "Telefon",
+  "date": "2024-06-26T17:27:00Z",
+  "customer_id": "C-31737",
+  "subject": "Lieferung Thermoskanne Polar",
+  "messages": [
+   [
+    "2024-06-26T17:27:00Z",
+    "Sigfried Schenk",
+    "Customer",
+    "Question about my Thermoskanne Polar, order A-71985."
+   ],
+   [
+    "2024-06-26T21:27:00Z",
+    "Jonas Weber",
+    "Kundenservice",
+    "Hello Sigfried Schenk, thanks, we will check."
+   ]
+  ]
+ },
+ {
+  "id": "T-5595",
+  "channel": "E-Mail",
+  "date": "2026-02-05T14:16:00Z",
+  "customer_id": "C-27404",
+  "subject": "Lieferung Kochlöffel-Set Holm",
+  "messages": [
+   [
+    "2026-02-05T14:16:00Z",
+    "Wilfried Henk",
+    "Kunde",
+    "Ich habe eine Frage zum Kochlöffel-Set Holm, Bestellung A-84208."
+   ],
+   [
+    "2026-02-05T18:16:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Hallo Wilfried Henk, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5870",
+  "channel": "E-Mail",
+  "date": "2026-11-12T17:34:00Z",
+  "customer_id": "C-30537",
+  "subject": "Lieferung Thermoskanne Polar",
+  "messages": [
+   [
+    "2026-11-12T17:34:00Z",
+    "Salvatore Mosemann",
+    "Kunde",
+    "Ich habe eine Frage zum Thermoskanne Polar, Bestellung A-88205."
+   ],
+   [
+    "2026-11-12T21:34:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Hallo Salvatore Mosemann, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5330",
+  "channel": "Kontaktformular",
+  "date": "2025-01-24T14:23:00Z",
+  "customer_id": "C-31412",
+  "subject": "Auflaufform Terra beschädigt",
+  "messages": [
+   [
+    "2025-01-24T14:23:00Z",
+    "Evi Knappe",
+    "Kunde",
+    "Ich habe eine Frage zum Auflaufform Terra, Bestellung A-74112."
+   ],
+   [
+    "2025-01-24T18:23:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Hallo Evi Knappe, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5047",
+  "channel": "E-Mail",
+  "date": "2025-08-16T17:32:00Z",
+  "customer_id": "C-20819",
+  "subject": "Lieferung Thermoskanne Polar",
+  "messages": [
+   [
+    "2025-08-16T17:32:00Z",
+    "Trude Rogner",
+    "Kunde",
+    "Ich habe eine Frage zum Thermoskanne Polar, Bestellung A-74437."
+   ],
+   [
+    "2025-08-16T21:32:00Z",
+    "Jonas Weber",
+    "Kundenservice",
+    "Hallo Trude Rogner, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5000",
+  "channel": "Kontaktformular",
+  "date": "2024-11-01T14:03:00Z",
+  "customer_id": "C-26171",
+  "subject": "Frage zu Messerset Kiri",
+  "messages": [
+   [
+    "2024-11-01T14:03:00Z",
+    "Michael Okafor",
+    "Kunde",
+    "Ich habe eine Frage zum Messerset Kiri, Bestellung A-68959."
+   ],
+   [
+    "2024-11-01T18:03:00Z",
+    "Mehmet Arslan",
+    "Kundenservice",
+    "Hallo Michael Okafor, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5670",
+  "channel": "Kontaktformular",
+  "date": "2024-11-02T11:06:00Z",
+  "customer_id": "C-15498",
+  "subject": "Glasbehälter-Set Clara beschädigt",
+  "messages": [
+   [
+    "2024-11-02T11:06:00Z",
+    "Konrad Harloff",
+    "Kunde",
+    "Ich habe eine Frage zum Glasbehälter-Set Clara, Bestellung A-72458."
+   ],
+   [
+    "2024-11-02T15:06:00Z",
+    "Jonas Weber",
+    "Kundenservice",
+    "Hallo Konrad Harloff, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5743",
+  "channel": "Telefon",
+  "date": "2024-05-20T13:46:00Z",
+  "customer_id": "C-15169",
+  "subject": "Frage zu Salatschleuder Vento",
+  "messages": [
+   [
+    "2024-05-20T13:46:00Z",
+    "Bekir Dörschner",
+    "Kunde",
+    "Ich habe eine Frage zum Salatschleuder Vento, Bestellung A-70120."
+   ],
+   [
+    "2024-05-20T17:46:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Hallo Bekir Dörschner, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5488",
+  "channel": "E-Mail",
+  "date": "2024-07-26T07:42:00Z",
+  "customer_id": "C-11514",
+  "subject": "Frage zu Messerset Kiri",
+  "messages": [
+   [
+    "2024-07-26T07:42:00Z",
+    "Eva Bonbach",
+    "Kunde",
+    "Ich habe eine Frage zum Messerset Kiri, Bestellung A-63749."
+   ],
+   [
+    "2024-07-26T11:42:00Z",
+    "Lea Hoffmann",
+    "Kundenservice",
+    "Hallo Eva Bonbach, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5123",
+  "channel": "Kontaktformular",
+  "date": "2024-03-15T07:14:00Z",
+  "customer_id": "C-32266",
+  "subject": "Lieferung Thermoskanne Polar",
+  "messages": [
+   [
+    "2024-03-15T07:14:00Z",
+    "Ali Dowerg",
+    "Kunde",
+    "Ich habe eine Frage zum Thermoskanne Polar, Bestellung A-76710."
+   ],
+   [
+    "2024-03-15T11:14:00Z",
+    "Sven Richter",
+    "Kundenservice",
+    "Hallo Ali Dowerg, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5748",
+  "channel": "E-Mail",
+  "date": "2025-02-19T13:45:00Z",
+  "customer_id": "C-10812",
+  "subject": "Frage zu Messerset Kiri",
+  "messages": [
+   [
+    "2025-02-19T13:45:00Z",
+    "Siglinde Döring",
+    "Kunde",
+    "Ich habe eine Frage zum Messerset Kiri, Bestellung A-74699."
+   ],
+   [
+    "2025-02-19T17:45:00Z",
+    "Jonas Weber",
+    "Kundenservice",
+    "Hallo Siglinde Döring, danke, wir prüfen das."
+   ]
+  ]
+ },
+ {
+  "id": "T-5656",
+  "channel": "Telefon",
+  "date": "2024-09-30T13:33:00Z",
+  "customer_id": "C-15169",
+  "subject": "Frage zu Glasbehälter-Set Clara",
+  "messages": [
+   [
+    "2024-09-30T13:33:00Z",
+    "Bekir Dörschner",
+    "Kunde",
+    "Ich habe eine Frage zum Glasbehälter-Set Clara, Bestellung A-84463."
+   ],
+   [
+    "2024-09-30T17:33:00Z",
+    "Lea Hoffmann",
+    "Kundenservice",
+    "Hallo Bekir Dörschner, danke, wir prüfen das."
+   ]
+  ]
+ }
+]

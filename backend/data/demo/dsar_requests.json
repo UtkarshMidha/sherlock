@@ -1,0 +1,98 @@
+[
+ {
+  "subject_id": "S01",
+  "from": "Anna Schmidt <anna.schmidt@example.org>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Auskunftsersuchen nach Art. 15 DSGVO",
+  "body": "Sehr geehrte Damen und Herren, hiermit mache ich von meinem Recht auf Auskunft gemäß Art. 15 DSGVO Gebrauch. Bitte teilen Sie mir mit, welche personenbezogenen Daten Sie über mich verarbeiten, und stellen Sie mir eine Kopie dieser Daten zur Verfügung. Meine Kundennummer lautet C-10482. Mit freundlichen Grüßen, Anna Schmidt, Beispielweg 12, 22767 Hamburg",
+  "date": "2026-11-30T08:15:00Z"
+ },
+ {
+  "subject_id": "S02",
+  "from": "Murat Yılmaz <murat.yilmaz@example.com>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Auskunftsersuchen nach Art. 15 DSGVO",
+  "body": "Sehr geehrte Damen und Herren, gemäß Art. 15 DSGVO bitte ich um Auskunft über die zu meiner Person gespeicherten Daten sowie um eine Kopie. Meine Kundennummer lautet C-13070. Mit freundlichen Grüßen, Murat Yılmaz, Oranienstraße 41, 10997 Berlin",
+  "date": "2026-11-03T09:00:00Z"
+ },
+ {
+  "subject_id": "S03",
+  "from": "Sabine Wagner <sabine.wagner@example.org>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Auskunftsersuchen nach Art. 15 DSGVO",
+  "body": "Sehr geehrte Damen und Herren, gemäß Art. 15 DSGVO bitte ich um Auskunft über die zu meiner Person gespeicherten Daten sowie um eine Kopie. Mit freundlichen Grüßen, Sabine Wagner, Osterstraße 88, 20257 Hamburg",
+  "date": "2026-11-04T09:00:00Z"
+ },
+ {
+  "subject_id": "S04",
+  "from": "Thomas Müller <thomas.mueller@example.net>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Auskunftsersuchen nach Art. 15 DSGVO",
+  "body": "Sehr geehrte Damen und Herren, gemäß Art. 15 DSGVO bitte ich um Auskunft über die zu meiner Person gespeicherten Daten sowie um eine Kopie. Meine Kundennummer lautet C-13169. Mit freundlichen Grüßen, Thomas Müller, Venloer Straße 210, 50823 Köln",
+  "date": "2026-11-05T09:00:00Z"
+ },
+ {
+  "subject_id": "S05",
+  "from": "Jana Novak <jana.novak@example.com>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Auskunftsersuchen nach Art. 15 DSGVO",
+  "body": "Sehr geehrte Damen und Herren, gemäß Art. 15 DSGVO bitte ich um Auskunft über die zu meiner Person gespeicherten Daten sowie um eine Kopie. Mit freundlichen Grüßen, Jana Novak, Karl-Heine-Straße 55, 04229 Leipzig",
+  "date": "2026-11-06T09:00:00Z"
+ },
+ {
+  "subject_id": "S06",
+  "from": "Lukas Fischer <lukas.fischer@example.org>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Auskunftsersuchen nach Art. 15 DSGVO",
+  "body": "Sehr geehrte Damen und Herren, gemäß Art. 15 DSGVO bitte ich um Auskunft über die zu meiner Person gespeicherten Daten sowie um eine Kopie. Meine Kundennummer lautet C-11501. Mit freundlichen Grüßen, Lukas Fischer, Türkenstraße 19, 80799 München",
+  "date": "2026-11-07T09:00:00Z"
+ },
+ {
+  "subject_id": "S07",
+  "from": "Fatma Demir <fatma.demir@example.net>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Auskunftsersuchen nach Art. 15 DSGVO",
+  "body": "Sehr geehrte Damen und Herren, gemäß Art. 15 DSGVO bitte ich um Auskunft über die zu meiner Person gespeicherten Daten sowie um eine Kopie. Mit freundlichen Grüßen, Fatma Demir, Veringstraße 33, 21107 Hamburg",
+  "date": "2026-11-08T09:00:00Z"
+ },
+ {
+  "subject_id": "S08",
+  "from": "Peter Schulz <peter.schulz@example.com>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Auskunftsersuchen nach Art. 15 DSGVO",
+  "body": "Sehr geehrte Damen und Herren, gemäß Art. 15 DSGVO bitte ich um Auskunft über die zu meiner Person gespeicherten Daten sowie um eine Kopie. Meine Kundennummer lautet C-32997. Mit freundlichen Grüßen, Peter Schulz, Kastanienallee 12, 10437 Berlin",
+  "date": "2026-11-09T09:00:00Z"
+ },
+ {
+  "subject_id": "S09",
+  "from": "Emily Carter <emily.carter@example.org>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Subject access request (Art. 15 GDPR)",
+  "body": "Dear Sir or Madam, under Art. 15 GDPR I request access to the personal data you hold about me and a copy of it. Kind regards, Emily Carter, Hein-Hoyer-Straße 7, 20359 Hamburg",
+  "date": "2026-11-10T09:00:00Z"
+ },
+ {
+  "subject_id": "S10",
+  "from": "Klara Zimmermann <klara.zimmermann@example.net>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Auskunftsersuchen nach Art. 15 DSGVO",
+  "body": "Sehr geehrte Damen und Herren, gemäß Art. 15 DSGVO bitte ich um Auskunft über die zu meiner Person gespeicherten Daten sowie um eine Kopie. Meine Kundennummer lautet C-36379. Mit freundlichen Grüßen, Klara Zimmermann, Marktstraße 21, 70372 Stuttgart",
+  "date": "2026-11-11T09:00:00Z"
+ },
+ {
+  "subject_id": "S11",
+  "from": "Jörg Krüger <joerg.krueger@example.com>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Auskunftsersuchen nach Art. 15 DSGVO",
+  "body": "Sehr geehrte Damen und Herren, gemäß Art. 15 DSGVO bitte ich um Auskunft über die zu meiner Person gespeicherten Daten sowie um eine Kopie. Mit freundlichen Grüßen, Jörg Krüger, Limmerstraße 64, 30449 Hannover",
+  "date": "2026-11-12T09:00:00Z"
+ },
+ {
+  "subject_id": "S12",
+  "from": "Mia Wolff <mia.wolff@example.org>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Subject access request (Art. 15 GDPR)",
+  "body": "Dear Sir or Madam, under Art. 15 GDPR I request access to the personal data you hold about me and a copy of it. My customer number is C-34411. Kind regards, Mia Wolff, Bilker Allee 90, 40223 Düsseldorf",
+  "date": "2026-11-13T09:00:00Z"
+ }
+]

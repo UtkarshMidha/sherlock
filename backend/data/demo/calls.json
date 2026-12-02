@@ -1,0 +1,142 @@
+[
+ {
+  "id": "K0007",
+  "date": "2026-10-06T16:20:00Z",
+  "agent": "Lea Hoffmann",
+  "phone": "+49 40 0000 1234",
+  "text": "Kundin C-10482 fragt nach der Ersatzdichtung. Falls sie nicht da ist, nimmt ihr Mann Markus das Paket an."
+ },
+ {
+  "id": "K0001",
+  "date": "2026-09-26T10:04:00Z",
+  "agent": "Sven Richter",
+  "phone": "+49 40 0000 1106",
+  "text": "Kundin C-36523 fragt nach dem Stand der Reklamation zu A-71626. Rückruf zugesagt."
+ },
+ {
+  "id": "K0002",
+  "date": "2026-08-17T09:10:00Z",
+  "agent": "Mehmet Arslan",
+  "phone": "+49 40 0000 7065",
+  "text": "Kundin C-15329 fragt nach dem Stand der Reklamation zu A-67859. Rückruf zugesagt."
+ },
+ {
+  "id": "K0003",
+  "date": "2026-09-11T12:39:00Z",
+  "agent": "Lea Hoffmann",
+  "phone": "+49 511 0000 6155",
+  "text": "Kunde C-39921 fragt nach dem Stand der Reklamation zu A-81958. Rückruf zugesagt."
+ },
+ {
+  "id": "K0004",
+  "date": "2024-03-31T13:07:00Z",
+  "agent": "Sven Richter",
+  "phone": "+49 351 0000 4595",
+  "text": "Anrufer fragt nach Öffnungszeiten des Lagerverkaufs. Erledigt."
+ },
+ {
+  "id": "K0005",
+  "date": "2026-03-23T12:09:00Z",
+  "agent": "Sven Richter",
+  "phone": "+49 351 0000 4595",
+  "text": "Anruf von Vincenzo Hering, möchte die Zahlungsart ändern. Rückruf morgen."
+ },
+ {
+  "id": "K0006",
+  "date": "2024-04-10T12:41:00Z",
+  "agent": "Lea Hoffmann",
+  "phone": "+49 89 0000 4510",
+  "text": "Anruf von Gesche Heidrich, möchte die Zahlungsart ändern. Rückruf morgen."
+ },
+ {
+  "id": "K0008",
+  "date": "2026-03-03T15:40:00Z",
+  "agent": "Sven Richter",
+  "phone": "+49 351 0000 2876",
+  "text": "Kunde C-32291 fragt nach dem Lieferstatus von A-68754."
+ },
+ {
+  "id": "K0009",
+  "date": "2025-03-21T17:46:00Z",
+  "agent": "Lea Hoffmann",
+  "phone": "+49 221 0000 6947",
+  "text": "Anrufer fragt nach Öffnungszeiten des Lagerverkaufs. Erledigt."
+ },
+ {
+  "id": "K0010",
+  "date": "2024-05-26T19:25:00Z",
+  "agent": "Lea Hoffmann",
+  "phone": "+49 40 0000 3223",
+  "text": "Anruf von Guido Ladeck, möchte die Zahlungsart ändern. Rückruf morgen."
+ },
+ {
+  "id": "K0011",
+  "date": "2024-11-25T09:27:00Z",
+  "agent": "Lea Hoffmann",
+  "phone": "+49 221 0000 7211",
+  "text": "Anrufer fragt nach Öffnungszeiten des Lagerverkaufs. Erledigt."
+ },
+ {
+  "id": "K0012",
+  "date": "2025-09-09T16:24:00Z",
+  "agent": "Jonas Weber",
+  "phone": "+49 211 0000 6198",
+  "text": "Anrufer fragt nach Öffnungszeiten des Lagerverkaufs. Erledigt."
+ },
+ {
+  "id": "K0013",
+  "date": "2024-10-07T16:57:00Z",
+  "agent": "Lea Hoffmann",
+  "phone": "+49 40 0000 6143",
+  "text": "Anrufer fragt nach Öffnungszeiten des Lagerverkaufs. Erledigt."
+ },
+ {
+  "id": "K0014",
+  "date": "2024-11-28T14:13:00Z",
+  "agent": "Jonas Weber",
+  "phone": "+49 40 0000 4853",
+  "text": "Kunde C-12226 fragt nach dem Lieferstatus von A-67176."
+ },
+ {
+  "id": "K0015",
+  "date": "2026-09-21T10:36:00Z",
+  "agent": "Jonas Weber",
+  "phone": "+49 30 0000 7912",
+  "text": "Kunde C-24700 fragt nach dem Lieferstatus von A-79971."
+ },
+ {
+  "id": "K0016",
+  "date": "2026-10-11T10:36:00Z",
+  "agent": "Lea Hoffmann",
+  "phone": "+49 711 0000 5915",
+  "text": "Anrufer fragt nach Öffnungszeiten des Lagerverkaufs. Erledigt."
+ },
+ {
+  "id": "K0017",
+  "date": "2025-07-16T07:15:00Z",
+  "agent": "Jonas Weber",
+  "phone": "+49 89 0000 4510",
+  "text": "Anrufer fragt nach Öffnungszeiten des Lagerverkaufs. Erledigt."
+ },
+ {
+  "id": "K0018",
+  "date": "2024-10-07T19:11:00Z",
+  "agent": "Jonas Weber",
+  "phone": "+49 351 0000 8777",
+  "text": "Anruf von Dominik Dietz, möchte die Zahlungsart ändern. Rückruf morgen."
+ },
+ {
+  "id": "K0019",
+  "date": "2025-10-02T18:28:00Z",
+  "agent": "Mehmet Arslan",
+  "phone": "+49 511 0000 5315",
+  "text": "Anruf von Damaris Holsten, möchte die Zahlungsart ändern. Rückruf morgen."
+ },
+ {
+  "id": "K0020",
+  "date": "2025-07-15T09:31:00Z",
+  "agent": "Lea Hoffmann",
+  "phone": "+49 40 0000 4853",
+  "text": "Anrufer fragt nach Öffnungszeiten des Lagerverkaufs. Erledigt."
+ }
+]

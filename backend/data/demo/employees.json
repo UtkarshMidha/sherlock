@@ -1,0 +1,107 @@
+[
+ {
+  "employee_id": "E-01",
+  "name": "Jonas Weber",
+  "email": "jonas.weber@kesselberg-home.example",
+  "role": "Mitarbeiter:in Kundenservice",
+  "department": "Kundenservice"
+ },
+ {
+  "employee_id": "E-02",
+  "name": "Lea Hoffmann",
+  "email": "lea.hoffmann@kesselberg-home.example",
+  "role": "Mitarbeiter:in Kundenservice",
+  "department": "Kundenservice"
+ },
+ {
+  "employee_id": "E-03",
+  "name": "Sven Richter",
+  "email": "sven.richter@kesselberg-home.example",
+  "role": "Mitarbeiter:in Kundenservice",
+  "department": "Kundenservice"
+ },
+ {
+  "employee_id": "E-04",
+  "name": "Mehmet Arslan",
+  "email": "mehmet.arslan@kesselberg-home.example",
+  "role": "Mitarbeiter:in Kundenservice",
+  "department": "Kundenservice"
+ },
+ {
+  "employee_id": "E-05",
+  "name": "Katrin Vogel",
+  "email": "katrin.vogel@kesselberg-home.example",
+  "role": "Mitarbeiter:in Logistik",
+  "department": "Logistik"
+ },
+ {
+  "employee_id": "E-06",
+  "name": "Dennis Brandt",
+  "email": "dennis.brandt@kesselberg-home.example",
+  "role": "Mitarbeiter:in Logistik",
+  "department": "Logistik"
+ },
+ {
+  "employee_id": "E-07",
+  "name": "Paula Lange",
+  "email": "paula.lange@kesselberg-home.example",
+  "role": "Mitarbeiter:in Logistik",
+  "department": "Logistik"
+ },
+ {
+  "employee_id": "E-08",
+  "name": "Birgit Schuster",
+  "email": "birgit.schuster@kesselberg-home.example",
+  "role": "Mitarbeiter:in Finanzen",
+  "department": "Finanzen"
+ },
+ {
+  "employee_id": "E-09",
+  "name": "Oliver Hahn",
+  "email": "oliver.hahn@kesselberg-home.example",
+  "role": "Mitarbeiter:in Finanzen",
+  "department": "Finanzen"
+ },
+ {
+  "employee_id": "E-10",
+  "name": "Nina Krämer",
+  "email": "nina.kraemer@kesselberg-home.example",
+  "role": "Mitarbeiter:in Marketing",
+  "department": "Marketing"
+ },
+ {
+  "employee_id": "E-11",
+  "name": "Felix Bauer",
+  "email": "felix.bauer@kesselberg-home.example",
+  "role": "Mitarbeiter:in Marketing",
+  "department": "Marketing"
+ },
+ {
+  "employee_id": "E-12",
+  "name": "Sarah Koch",
+  "email": "sarah.koch@kesselberg-home.example",
+  "role": "Mitarbeiter:in Marketing",
+  "department": "Marketing"
+ },
+ {
+  "employee_id": "E-13",
+  "name": "Martin Seidel",
+  "email": "martin.seidel@kesselberg-home.example",
+  "role": "Mitarbeiter:in IT",
+  "department": "IT"
+ },
+ {
+  "employee_id": "E-14",
+  "name": "Claudia Frank",
+  "email": "claudia.frank@kesselberg-home.example",
+  "role": "Mitarbeiter:in Geschäftsführung",
+  "department": "Geschäftsführung"
+ },
+ {
+  "employee_id": "E-15",
+  "name": "Tobias Engel",
+  "email": "tobias.engel@kesselberg-home.example",
+  "role": "Mitarbeiter:in Datenschutz",
+  "department": "Datenschutz"
+ }
+]

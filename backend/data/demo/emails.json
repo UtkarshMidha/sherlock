@@ -1,0 +1,2002 @@
+[
+ {
+  "id": "E0001",
+  "from": "Anna Schmidt <anna.schmidt@example.org>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Auskunftsersuchen nach Art. 15 DSGVO",
+  "body": "Sehr geehrte Damen und Herren, hiermit mache ich von meinem Recht auf Auskunft gemäß Art. 15 DSGVO Gebrauch. Bitte teilen Sie mir mit, welche personenbezogenen Daten Sie über mich verarbeiten, und stellen Sie mir eine Kopie dieser Daten zur Verfügung. Meine Kundennummer lautet C-10482. Mit freundlichen Grüßen, Anna Schmidt, Beispielweg 12, 22767 Hamburg",
+  "date": "2026-11-30T08:15:00Z",
+  "thread_id": "TH-0001",
+  "mailbox": "datenschutz"
+ },
+ {
+  "id": "E0101",
+  "from": "Anna Schmidt <anna.schmidt@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Ersatzgerät BlendPro",
+  "body": "Hallo,\nWo bleibt mein Ersatzgerät? Bestellung A-77812.\n\nViele Grüße\nAnna Schmidt",
+  "date": "2026-10-10T18:02:00Z",
+  "thread_id": "TH-0088",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0102",
+  "from": "logistik@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "AW: Ersatzgerät BlendPro",
+  "body": "Ersatzgerät ist heute raus. Die erste Sendung kam zurück, weil die Hausnummer fehlte - Adresse im Shop korrigiert.",
+  "date": "2026-10-12T09:30:00Z",
+  "thread_id": "TH-0088",
+  "mailbox": "logistik"
+ },
+ {
+  "id": "E0107",
+  "from": "tracking@paketdienst.example",
+  "to": "logistik@kesselberg-home.example",
+  "subject": "Zustellung A-80114",
+  "body": "Sendung zu Auftrag A-80114 wurde beim Nachbarn Klaus Becker (Beispielweg 14, 22767 Hamburg) abgegeben.",
+  "date": "2026-10-08T14:12:00Z",
+  "thread_id": "TH-0091",
+  "mailbox": "logistik"
+ },
+ {
+  "id": "E0115",
+  "from": "finanzen@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Erstattungen KW 43",
+  "body": "Hallo zusammen,\nanbei die Erstattungen der KW 43 zur Freigabe:\n\nC-34923 · Raimund Dietz · A-88498 · 19,90 EUR\nC-16239 · Holger Ditschlerin · A-69812 · 129,00 EUR\nC-26171 · Michael Okafor · A-68959 · 108,80 EUR\nC-14176 · Sylvio Franke · A-65657 · 238,00 EUR\nC-12686 · Fredo Hentschel · A-81179 · 49,80 EUR\nC-11444 · Theresa Atzler · A-61745 · 122,00 EUR\nC-13965 · Xenia Kostolzin · A-62528 · 53,90 EUR\nC-10482 · Anna Schmidt · A-77812 · 129,00 EUR\nC-34943 · Nina Kühnert · A-63729 · 88,80 EUR\nC-27404 · Wilfried Henk · A-84208 · 62,40 EUR\nC-31412 · Evi Knappe · A-74112 · 118,00 EUR\nC-15408 · Bernard Siering · A-88945 · 34,90 EUR\nC-10775 · Auguste Wulff · A-85787 · 149,00 EUR\nC-24476 · Ivo Hecker · A-79932 · 149,00 EUR\nC-10812 · Siglinde Döring · A-74699 · 149,00 EUR\nC-32291 · Friedlinde Tintzmann · A-68754 · 24,90 EUR\nC-27671 · Josef Beyer · A-73434 · 298,00 EUR\nC-32266 · Ali Dowerg · A-79982 · 39,00 EUR\nC-25629 · Tobias Etzold · A-62280 · 39,90 EUR\nC-18346 · Margita Bohnbach · A-71980 · 238,00 EUR\n\nViele Grüße\nFinanzen",
+  "date": "2026-10-23T10:00:00Z",
+  "thread_id": "TH-0095",
+  "mailbox": "finanzen"
+ },
+ {
+  "id": "E0131",
+  "from": "Anna Schmidt <a.schmidt.muc@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Bestellung A-77990",
+  "body": "Hallo, meine Bestellung A-77990 (Wasserkocher Lumo) ist immer noch nicht angekommen. Viele Grüße, Anna Schmidt, München",
+  "date": "2026-10-15T19:03:00Z",
+  "thread_id": "TH-0097",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0140",
+  "from": "A. Schmidt <andreas.schmidt@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Reklamation Messerset Kiri",
+  "body": "Guten Tag,\ndas Messerset Kiri ist nach zwei Wochen schon stumpf. Ich möchte es zurückgeben.\n\nA. Schmidt, Hamburg",
+  "date": "2026-10-20T11:47:00Z",
+  "thread_id": "TH-0099",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0013",
+  "from": "Murat Yılmaz <murat.yilmaz@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Ersatz Gusseisentopf",
+  "body": "Hallo,\nwo bleibt mein Ersatz für den Gusseisentopf? Bestellung A-87838.\n\nViele Grüße\nMurat Yılmaz",
+  "date": "2026-09-15T09:07:00Z",
+  "thread_id": "TH-1001",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0014",
+  "from": "logistik@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "AW: Ersatz Gusseisentopf",
+  "body": "Ersatzgerät wurde verpackt und geht morgen früh raus.",
+  "date": "2026-09-16T12:07:00Z",
+  "thread_id": "TH-1001",
+  "mailbox": "logistik"
+ },
+ {
+  "id": "E0015",
+  "from": "Murat Yilmaz <m.yilmaz.ham@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Bestellung A-86483",
+  "body": "Hallo,\nich habe eine Frage zu meiner Bestellung A-86483. Bitte rufen Sie mich an.\n\nViele Grüße\nMurat Yilmaz, Hamburg",
+  "date": "2026-07-26T08:11:00Z",
+  "thread_id": "TH-1002",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0016",
+  "from": "Sabine Wagner <sabine.wagner@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Ersatz Espressokocher",
+  "body": "Hallo,\nwo bleibt mein Ersatz für den Espressokocher? Bestellung A-71626.\n\nViele Grüße\nSabine Wagner",
+  "date": "2026-09-29T12:04:00Z",
+  "thread_id": "TH-1003",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0017",
+  "from": "logistik@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "AW: Ersatz Espressokocher",
+  "body": "Ersatz ist unterwegs. Altes Gerät bitte nicht zurückfordern, Kulanz.",
+  "date": "2026-09-30T15:04:00Z",
+  "thread_id": "TH-1003",
+  "mailbox": "logistik"
+ },
+ {
+  "id": "E0018",
+  "from": "Sabine Wagner <s.wagner.fra@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Bestellung A-73317",
+  "body": "Hallo,\nich habe eine Frage zu meiner Bestellung A-73317. Bitte rufen Sie mich an.\n\nViele Grüße\nSabine Wagner, Frankfurt am Main",
+  "date": "2026-06-09T11:02:00Z",
+  "thread_id": "TH-1004",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0019",
+  "from": "Thomas Müller <thomas.mueller@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Ersatz Toaster",
+  "body": "Hallo,\nwo bleibt mein Ersatz für den Toaster? Bestellung A-83031.\n\nViele Grüße\nThomas Müller",
+  "date": "2026-09-14T14:47:00Z",
+  "thread_id": "TH-1005",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0020",
+  "from": "logistik@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "AW: Ersatz Toaster",
+  "body": "Ersatz ist unterwegs. Altes Gerät bitte nicht zurückfordern, Kulanz.",
+  "date": "2026-09-15T17:47:00Z",
+  "thread_id": "TH-1005",
+  "mailbox": "logistik"
+ },
+ {
+  "id": "E0021",
+  "from": "Thomas Mueller <t.mueller.bre@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Bestellung A-67090",
+  "body": "Hallo,\nich habe eine Frage zu meiner Bestellung A-67090. Bitte rufen Sie mich an.\n\nViele Grüße\nThomas Mueller, Bremen",
+  "date": "2026-10-24T14:50:00Z",
+  "thread_id": "TH-1006",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0022",
+  "from": "Jana Novak <jana.novak@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Ersatz Handrührgerät",
+  "body": "Hallo,\nwo bleibt mein Ersatz für den Handrührgerät? Bestellung A-88457.\n\nViele Grüße\nJana Novak",
+  "date": "2026-08-25T19:15:00Z",
+  "thread_id": "TH-1007",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0023",
+  "from": "logistik@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "AW: Ersatz Handrührgerät",
+  "body": "Ersatz ist heute rausgegangen, Sendungsnummer folgt.",
+  "date": "2026-08-26T22:15:00Z",
+  "thread_id": "TH-1007",
+  "mailbox": "logistik"
+ },
+ {
+  "id": "E0024",
+  "from": "Lukas Fischer <lukas.fischer@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Ersatz Vakuumierer",
+  "body": "Hallo,\nwo bleibt mein Ersatz für den Vakuumierer? Bestellung A-73130.\n\nViele Grüße\nLukas Fischer",
+  "date": "2026-08-24T10:50:00Z",
+  "thread_id": "TH-1008",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0025",
+  "from": "logistik@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "AW: Ersatz Vakuumierer",
+  "body": "Ersatz ist heute rausgegangen, Sendungsnummer folgt.",
+  "date": "2026-08-25T13:50:00Z",
+  "thread_id": "TH-1008",
+  "mailbox": "logistik"
+ },
+ {
+  "id": "E0026",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "logistik@kesselberg-home.example",
+  "subject": "Bitte um Rückmeldung",
+  "body": "Hallo Logistik,\nWer kümmert sich um den Vakuumierer-Fall aus Schwabing? Der Kunde hat jetzt schon dreimal nachgefragt und klingt langsam sauer.\n\nDanke!",
+  "date": "2026-08-27T09:50:00Z",
+  "thread_id": "TH-1009",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0027",
+  "from": "Lukas Fischer <l.fischer.dre@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Bestellung A-79533",
+  "body": "Hallo,\nich habe eine Frage zu meiner Bestellung A-79533. Bitte rufen Sie mich an.\n\nViele Grüße\nLukas Fischer, Dresden",
+  "date": "2026-07-17T10:08:00Z",
+  "thread_id": "TH-1010",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0028",
+  "from": "Fatma Demir <fatma.demir@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Ersatz Brotbackautomat",
+  "body": "Hallo,\nwo bleibt mein Ersatz für den Brotbackautomat? Bestellung A-67859.\n\nViele Grüße\nFatma Demir",
+  "date": "2026-08-20T11:10:00Z",
+  "thread_id": "TH-1011",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0029",
+  "from": "logistik@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "AW: Ersatz Brotbackautomat",
+  "body": "Ersatz ist heute rausgegangen, Sendungsnummer folgt.",
+  "date": "2026-08-21T14:10:00Z",
+  "thread_id": "TH-1011",
+  "mailbox": "logistik"
+ },
+ {
+  "id": "E0030",
+  "from": "Peter Schulz <peter.schulz@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Ersatz Reiskocher",
+  "body": "Hallo,\nwo bleibt mein Ersatz für den Reiskocher? Bestellung A-88167.\n\nViele Grüße\nPeter Schulz",
+  "date": "2026-09-09T20:46:00Z",
+  "thread_id": "TH-1012",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0031",
+  "from": "logistik@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "AW: Ersatz Reiskocher",
+  "body": "Ersatzgerät wurde verpackt und geht morgen früh raus.",
+  "date": "2026-09-10T23:46:00Z",
+  "thread_id": "TH-1012",
+  "mailbox": "logistik"
+ },
+ {
+  "id": "E0032",
+  "from": "Petra Schulz <p.schulz.ber@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Bestellung A-87087",
+  "body": "Hallo,\nich habe eine Frage zu meiner Bestellung A-87087. Bitte rufen Sie mich an.\n\nViele Grüße\nPetra Schulz, Berlin",
+  "date": "2026-09-15T09:49:00Z",
+  "thread_id": "TH-1013",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0033",
+  "from": "Emily Carter <emily.carter@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Replacement Milchaufschäumer",
+  "body": "Hello,\nwhere is my replacement? Order A-62635.\n\nBest regards\nEmily Carter",
+  "date": "2026-09-29T16:37:00Z",
+  "thread_id": "TH-1014",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0034",
+  "from": "logistik@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "AW: Replacement Milchaufschäumer",
+  "body": "Ersatzgerät wurde verpackt und geht morgen früh raus.",
+  "date": "2026-09-30T19:37:00Z",
+  "thread_id": "TH-1014",
+  "mailbox": "logistik"
+ },
+ {
+  "id": "E0035",
+  "from": "Klara Zimmermann <klara.zimmermann@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Ersatz Küchenwaage",
+  "body": "Hallo,\nwo bleibt mein Ersatz für den Küchenwaage? Bestellung A-84781.\n\nViele Grüße\nKlara Zimmermann",
+  "date": "2026-08-16T21:44:00Z",
+  "thread_id": "TH-1015",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0036",
+  "from": "logistik@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "AW: Ersatz Küchenwaage",
+  "body": "Ersatzgerät wurde verpackt und geht morgen früh raus.",
+  "date": "2026-08-18T00:44:00Z",
+  "thread_id": "TH-1015",
+  "mailbox": "logistik"
+ },
+ {
+  "id": "E0037",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "logistik@kesselberg-home.example",
+  "subject": "Bitte um Rückmeldung",
+  "body": "Hallo Logistik,\nDie Dame aus Bad Cannstatt, deren Küchenwaage falsch wiegt, hat den Kassenbon nachgereicht. Bitte Gutschrift prüfen.\n\nDanke!",
+  "date": "2026-08-19T20:44:00Z",
+  "thread_id": "TH-1016",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0038",
+  "from": "Jörg Krüger <joerg.krueger@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Ersatz Pfannenset",
+  "body": "Hallo,\nwo bleibt mein Ersatz für den Pfannenset? Bestellung A-81958.\n\nViele Grüße\nJörg Krüger",
+  "date": "2026-09-14T14:39:00Z",
+  "thread_id": "TH-1017",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0039",
+  "from": "logistik@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "AW: Ersatz Pfannenset",
+  "body": "Ersatz ist unterwegs. Altes Gerät bitte nicht zurückfordern, Kulanz.",
+  "date": "2026-09-15T17:39:00Z",
+  "thread_id": "TH-1017",
+  "mailbox": "logistik"
+ },
+ {
+  "id": "E0040",
+  "from": "Joerg Krueger <j.krueger.kie@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Bestellung A-68270",
+  "body": "Hallo,\nich habe eine Frage zu meiner Bestellung A-68270. Bitte rufen Sie mich an.\n\nViele Grüße\nJoerg Krueger, Kiel",
+  "date": "2026-08-21T09:29:00Z",
+  "thread_id": "TH-1018",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0041",
+  "from": "Mia Wolff <mia.wolff@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Replacement Teekanne",
+  "body": "Hello,\nwhere is my replacement? Order A-75883.\n\nBest regards\nMia Wolff",
+  "date": "2026-09-24T20:53:00Z",
+  "thread_id": "TH-1019",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0042",
+  "from": "logistik@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "AW: Replacement Teekanne",
+  "body": "Ersatz ist heute rausgegangen, Sendungsnummer folgt.",
+  "date": "2026-09-25T23:53:00Z",
+  "thread_id": "TH-1019",
+  "mailbox": "logistik"
+ },
+ {
+  "id": "E0043",
+  "from": "finanzen@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Erstattungen KW 45",
+  "body": "Hallo zusammen,\nanbei die Erstattungen der KW 45 zur Freigabe:\n\nC-15329 · Fatma Demir · A-67859 · 149,00 EUR\nC-37177 · Jana Novak · A-88457 · 59,00 EUR\nC-36523 · Sabine Wagner · A-71626 · 34,90 EUR\nC-15498 · Konrad Harloff · A-72458 · 44,00 EUR\nC-12226 · Alice Kroker · A-67176 · 89,90 EUR\nC-28648 · Grit Seip · A-61993 · 217,00 EUR\nC-10638 · Vanessa Wiek · A-62623 · 129,60 EUR\nC-20819 · Trude Rogner · A-84433 · 58,00 EUR\nC-29543 · Linh Nguyen · A-83816 · 158,90 EUR\nC-39419 · Julia Krause · A-80146 · 167,90 EUR\n\nViele Grüße\nFinanzen",
+  "date": "2026-11-06T10:00:00Z",
+  "thread_id": "TH-1020",
+  "mailbox": "finanzen"
+ },
+ {
+  "id": "E0002",
+  "from": "Murat Yılmaz <murat.yilmaz@example.com>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Auskunftsersuchen nach Art. 15 DSGVO",
+  "body": "Sehr geehrte Damen und Herren, gemäß Art. 15 DSGVO bitte ich um Auskunft über die zu meiner Person gespeicherten Daten sowie um eine Kopie. Meine Kundennummer lautet C-13070. Mit freundlichen Grüßen, Murat Yılmaz, Oranienstraße 41, 10997 Berlin",
+  "date": "2026-11-03T09:00:00Z",
+  "thread_id": "TH-1021",
+  "mailbox": "datenschutz"
+ },
+ {
+  "id": "E0003",
+  "from": "Sabine Wagner <sabine.wagner@example.org>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Auskunftsersuchen nach Art. 15 DSGVO",
+  "body": "Sehr geehrte Damen und Herren, gemäß Art. 15 DSGVO bitte ich um Auskunft über die zu meiner Person gespeicherten Daten sowie um eine Kopie. Mit freundlichen Grüßen, Sabine Wagner, Osterstraße 88, 20257 Hamburg",
+  "date": "2026-11-04T09:00:00Z",
+  "thread_id": "TH-1022",
+  "mailbox": "datenschutz"
+ },
+ {
+  "id": "E0004",
+  "from": "Thomas Müller <thomas.mueller@example.net>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Auskunftsersuchen nach Art. 15 DSGVO",
+  "body": "Sehr geehrte Damen und Herren, gemäß Art. 15 DSGVO bitte ich um Auskunft über die zu meiner Person gespeicherten Daten sowie um eine Kopie. Meine Kundennummer lautet C-13169. Mit freundlichen Grüßen, Thomas Müller, Venloer Straße 210, 50823 Köln",
+  "date": "2026-11-05T09:00:00Z",
+  "thread_id": "TH-1023",
+  "mailbox": "datenschutz"
+ },
+ {
+  "id": "E0005",
+  "from": "Jana Novak <jana.novak@example.com>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Auskunftsersuchen nach Art. 15 DSGVO",
+  "body": "Sehr geehrte Damen und Herren, gemäß Art. 15 DSGVO bitte ich um Auskunft über die zu meiner Person gespeicherten Daten sowie um eine Kopie. Mit freundlichen Grüßen, Jana Novak, Karl-Heine-Straße 55, 04229 Leipzig",
+  "date": "2026-11-06T09:00:00Z",
+  "thread_id": "TH-1024",
+  "mailbox": "datenschutz"
+ },
+ {
+  "id": "E0006",
+  "from": "Lukas Fischer <lukas.fischer@example.org>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Auskunftsersuchen nach Art. 15 DSGVO",
+  "body": "Sehr geehrte Damen und Herren, gemäß Art. 15 DSGVO bitte ich um Auskunft über die zu meiner Person gespeicherten Daten sowie um eine Kopie. Meine Kundennummer lautet C-11501. Mit freundlichen Grüßen, Lukas Fischer, Türkenstraße 19, 80799 München",
+  "date": "2026-11-07T09:00:00Z",
+  "thread_id": "TH-1025",
+  "mailbox": "datenschutz"
+ },
+ {
+  "id": "E0007",
+  "from": "Fatma Demir <fatma.demir@example.net>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Auskunftsersuchen nach Art. 15 DSGVO",
+  "body": "Sehr geehrte Damen und Herren, gemäß Art. 15 DSGVO bitte ich um Auskunft über die zu meiner Person gespeicherten Daten sowie um eine Kopie. Mit freundlichen Grüßen, Fatma Demir, Veringstraße 33, 21107 Hamburg",
+  "date": "2026-11-08T09:00:00Z",
+  "thread_id": "TH-1026",
+  "mailbox": "datenschutz"
+ },
+ {
+  "id": "E0008",
+  "from": "Peter Schulz <peter.schulz@example.com>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Auskunftsersuchen nach Art. 15 DSGVO",
+  "body": "Sehr geehrte Damen und Herren, gemäß Art. 15 DSGVO bitte ich um Auskunft über die zu meiner Person gespeicherten Daten sowie um eine Kopie. Meine Kundennummer lautet C-32997. Mit freundlichen Grüßen, Peter Schulz, Kastanienallee 12, 10437 Berlin",
+  "date": "2026-11-09T09:00:00Z",
+  "thread_id": "TH-1027",
+  "mailbox": "datenschutz"
+ },
+ {
+  "id": "E0009",
+  "from": "Emily Carter <emily.carter@example.org>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Subject access request (Art. 15 GDPR)",
+  "body": "Dear Sir or Madam, under Art. 15 GDPR I request access to the personal data you hold about me and a copy of it. Kind regards, Emily Carter, Hein-Hoyer-Straße 7, 20359 Hamburg",
+  "date": "2026-11-10T09:00:00Z",
+  "thread_id": "TH-1028",
+  "mailbox": "datenschutz"
+ },
+ {
+  "id": "E0010",
+  "from": "Klara Zimmermann <klara.zimmermann@example.net>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Auskunftsersuchen nach Art. 15 DSGVO",
+  "body": "Sehr geehrte Damen und Herren, gemäß Art. 15 DSGVO bitte ich um Auskunft über die zu meiner Person gespeicherten Daten sowie um eine Kopie. Meine Kundennummer lautet C-36379. Mit freundlichen Grüßen, Klara Zimmermann, Marktstraße 21, 70372 Stuttgart",
+  "date": "2026-11-11T09:00:00Z",
+  "thread_id": "TH-1029",
+  "mailbox": "datenschutz"
+ },
+ {
+  "id": "E0011",
+  "from": "Jörg Krüger <joerg.krueger@example.com>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Auskunftsersuchen nach Art. 15 DSGVO",
+  "body": "Sehr geehrte Damen und Herren, gemäß Art. 15 DSGVO bitte ich um Auskunft über die zu meiner Person gespeicherten Daten sowie um eine Kopie. Mit freundlichen Grüßen, Jörg Krüger, Limmerstraße 64, 30449 Hannover",
+  "date": "2026-11-12T09:00:00Z",
+  "thread_id": "TH-1030",
+  "mailbox": "datenschutz"
+ },
+ {
+  "id": "E0012",
+  "from": "Mia Wolff <mia.wolff@example.org>",
+  "to": "datenschutz@kesselberg-home.example",
+  "subject": "Subject access request (Art. 15 GDPR)",
+  "body": "Dear Sir or Madam, under Art. 15 GDPR I request access to the personal data you hold about me and a copy of it. My customer number is C-34411. Kind regards, Mia Wolff, Bilker Allee 90, 40223 Düsseldorf",
+  "date": "2026-11-13T09:00:00Z",
+  "thread_id": "TH-1031",
+  "mailbox": "datenschutz"
+ },
+ {
+  "id": "E0044",
+  "from": "it@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Wartung Ticketsystem",
+  "body": "Hallo,\ndas Ticketsystem ist am Sonntag von 8 bis 10 Uhr nicht erreichbar.",
+  "date": "2026-10-10T19:43:00Z",
+  "thread_id": "TH-1032",
+  "mailbox": "it"
+ },
+ {
+  "id": "E0045",
+  "from": "Christos Pieper <christos.pieper@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Frage zum Ersatzdichtung BlendPro",
+  "body": "Hallo,\nist der Ersatzdichtung BlendPro spülmaschinenfest? Ich finde dazu keine Angabe.\n\nViele Grüße\nChristos Pieper",
+  "date": "2025-06-01T09:23:00Z",
+  "thread_id": "TH-1033",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0046",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "christos.pieper@example.net",
+  "subject": "AW: Frage zum Ersatzdichtung BlendPro",
+  "body": "Guten Tag Christos Pieper,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nJonas Weber\nKundenservice",
+  "date": "2025-06-01T14:23:00Z",
+  "thread_id": "TH-1033",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0047",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "marketing@kesselberg-home.example",
+  "subject": "Produktfragen Pfannenset Alto",
+  "body": "Hallo Marketing,\nzum Pfannenset Alto kommen viele Fragen zur Pflege. Können wir eine FAQ ergänzen?",
+  "date": "2024-04-20T09:18:00Z",
+  "thread_id": "TH-1034",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0048",
+  "from": "Alma Radisch <alma.radisch@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Lob",
+  "body": "Hallo,\nich wollte nur sagen, dass ich mit dem Küchenwaage Libra sehr zufrieden bin. Schnelle Lieferung, danke!\n\nViele Grüße\nAlma Radisch",
+  "date": "2025-07-28T18:51:00Z",
+  "thread_id": "TH-1035",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0049",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "alma.radisch@example.com",
+  "subject": "AW: Lob",
+  "body": "Guten Tag Alma Radisch,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nSven Richter\nKundenservice",
+  "date": "2025-07-28T23:51:00Z",
+  "thread_id": "TH-1035",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0050",
+  "from": "marketing@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Kampagne Herbst-Sale 2026",
+  "body": "Hallo Team,\ndie Kampagne \"Herbst-Sale 2026\" startet Montag. Bitte mit mehr Anfragen rechnen.",
+  "date": "2026-11-18T18:28:00Z",
+  "thread_id": "TH-1036",
+  "mailbox": "marketing"
+ },
+ {
+  "id": "E0051",
+  "from": "marketing@kesselberg-home.example",
+  "to": "finanzen@kesselberg-home.example",
+  "subject": "Budget Winter-Kampagne",
+  "body": "Hallo,\nfür \"Winter-Kampagne\" brauchen wir das Budget bis Ende des Monats freigegeben.",
+  "date": "2025-01-20T10:35:00Z",
+  "thread_id": "TH-1037",
+  "mailbox": "marketing"
+ },
+ {
+  "id": "E0052",
+  "from": "Frederik Pechel <frederik.pechel@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Change of address",
+  "body": "Hello,\nI have moved. My new address is Clara-Scheibe-Gasse 7, 22305 Hamburg. Please update my account.\n\nBest regards\nFrederik Pechel",
+  "date": "2025-10-21T14:46:00Z",
+  "thread_id": "TH-1038",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0053",
+  "from": "finanzen@kesselberg-home.example",
+  "to": "logistik@kesselberg-home.example",
+  "subject": "Lieferantenrechnung",
+  "body": "Hallo,\ndie Rechnung des Lieferanten für den Schneidebrett Eiche ist da. Bitte Wareneingang bestätigen.",
+  "date": "2025-08-28T15:50:00Z",
+  "thread_id": "TH-1039",
+  "mailbox": "finanzen"
+ },
+ {
+  "id": "E0054",
+  "from": "Nina Kühnert <nina.kuehnert@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Lieferung an Packstation",
+  "body": "Hallo,\nkann ich Bestellung A-63729 an eine Packstation liefern lassen?\n\nViele Grüße\nNina Kühnert",
+  "date": "2024-06-23T19:05:00Z",
+  "thread_id": "TH-1040",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0055",
+  "from": "Fredo Hentschel <fredo.hentschel@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Stornierung A-81179",
+  "body": "Guten Tag,\nbitte stornieren Sie meine Bestellung A-81179, ich habe mich vertan.\n\nViele Grüße\nFredo Hentschel",
+  "date": "2024-11-20T13:58:00Z",
+  "thread_id": "TH-1041",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0056",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "fredo.hentschel@example.com",
+  "subject": "AW: Stornierung A-81179",
+  "body": "Guten Tag Fredo Hentschel,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nJonas Weber\nKundenservice",
+  "date": "2024-11-20T18:58:00Z",
+  "thread_id": "TH-1041",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0057",
+  "from": "Burghard Weinhold <burghard.weinhold@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Rücksendung Toaster Duo",
+  "body": "Hallo,\nich möchte den Toaster Duo aus Bestellung A-61344 zurückschicken. Wie gehe ich vor?\n\nViele Grüße\nBurghard Weinhold",
+  "date": "2024-04-18T13:30:00Z",
+  "thread_id": "TH-1042",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0058",
+  "from": "Konrad Harloff <konrad.harloff@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Fehlender Artikel",
+  "body": "Guten Tag,\nin meinem Paket zu Bestellung A-72458 fehlte der Teekanne Yuki.\n\nViele Grüße\nKonrad Harloff",
+  "date": "2025-07-28T10:06:00Z",
+  "thread_id": "TH-1043",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0059",
+  "from": "Margita Bohnbach <margita.bohnbach@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Change of address",
+  "body": "Hello,\nI have moved. My new address is Mielcarekring 31, 50733 Köln. Please update my account.\n\nBest regards\nMargita Bohnbach",
+  "date": "2024-07-28T07:00:00Z",
+  "thread_id": "TH-1044",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0060",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "margita.bohnbach@example.org",
+  "subject": "Re: Change of address",
+  "body": "Dear Margita Bohnbach,\nthank you for your message. We have logged your request and will get back to you within two working days.\n\nBest regards\nMehmet Arslan\nCustomer service",
+  "date": "2024-07-28T12:00:00Z",
+  "thread_id": "TH-1044",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0061",
+  "from": "Bekir Dörschner <bekir.doerschner@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Frage zu Bestellung A-70120",
+  "body": "Hallo,\nwann wird meine Bestellung A-70120 geliefert? Ich habe noch keine Versandbestätigung erhalten.\n\nViele Grüße\nBekir Dörschner",
+  "date": "2026-10-28T16:04:00Z",
+  "thread_id": "TH-1045",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0062",
+  "from": "Evi Knappe <evi.knappe@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Frage zum Handrührgerät Vita",
+  "body": "Hallo,\nist der Handrührgerät Vita spülmaschinenfest? Ich finde dazu keine Angabe.\n\nViele Grüße\nEvi Knappe",
+  "date": "2024-08-27T11:29:00Z",
+  "thread_id": "TH-1046",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0063",
+  "from": "Burghard Weinhold <burghard.weinhold@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Stornierung A-74294",
+  "body": "Guten Tag,\nbitte stornieren Sie meine Bestellung A-74294, ich habe mich vertan.\n\nViele Grüße\nBurghard Weinhold",
+  "date": "2024-12-13T12:52:00Z",
+  "thread_id": "TH-1047",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0064",
+  "from": "Sylvio Franke <sylvio.franke@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Lieferverzögerung A-65657",
+  "body": "Guten Tag,\nmeine Bestellung A-65657 ist seit einer Woche unterwegs. Können Sie bitte nachsehen?\n\nViele Grüße\nSylvio Franke",
+  "date": "2025-04-14T10:17:00Z",
+  "thread_id": "TH-1048",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0065",
+  "from": "Xenia Kostolzin <xenia.kostolzin@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Rechnung benötigt",
+  "body": "Guten Tag,\nkönnten Sie mir bitte die Rechnung zu Bestellung A-73024 als PDF schicken?\n\nViele Grüße\nXenia Kostolzin",
+  "date": "2025-12-04T19:32:00Z",
+  "thread_id": "TH-1049",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0066",
+  "from": "Nina Kühnert <nina.kuehnert@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Telefonnummer geändert",
+  "body": "Hallo,\nbitte hinterlegen Sie meine neue Telefonnummer +49 221 0000 7211 in meinem Konto.\n\nViele Grüße\nNina Kühnert",
+  "date": "2026-03-08T16:44:00Z",
+  "thread_id": "TH-1050",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0067",
+  "from": "Sigismund Karge <sigismund.karge@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Telefonnummer geändert",
+  "body": "Hallo,\nbitte hinterlegen Sie meine neue Telefonnummer +49 221 0000 4258 in meinem Konto.\n\nViele Grüße\nSigismund Karge",
+  "date": "2026-05-12T19:20:00Z",
+  "thread_id": "TH-1051",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0068",
+  "from": "marketing@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Kampagne Frühjahrsputz in der Küche",
+  "body": "Hallo Team,\ndie Kampagne \"Frühjahrsputz in der Küche\" startet Montag. Bitte mit mehr Anfragen rechnen.",
+  "date": "2024-11-24T09:23:00Z",
+  "thread_id": "TH-1052",
+  "mailbox": "marketing"
+ },
+ {
+  "id": "E0069",
+  "from": "logistik@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Inventur",
+  "body": "Hallo,\nam Samstag ist Inventur. Bitte keine Versandzusagen für Samstag machen.",
+  "date": "2025-12-18T08:33:00Z",
+  "thread_id": "TH-1053",
+  "mailbox": "logistik"
+ },
+ {
+  "id": "E0070",
+  "from": "finanzen@kesselberg-home.example",
+  "to": "logistik@kesselberg-home.example",
+  "subject": "Lieferantenrechnung",
+  "body": "Hallo,\ndie Rechnung des Lieferanten für den Gusseisentopf Ferro 24 ist da. Bitte Wareneingang bestätigen.",
+  "date": "2026-09-11T11:59:00Z",
+  "thread_id": "TH-1054",
+  "mailbox": "finanzen"
+ },
+ {
+  "id": "E0071",
+  "from": "Salvatore Mosemann <salvatore.mosemann@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Rücksendung Handrührgerät Vita",
+  "body": "Hallo,\nich möchte den Handrührgerät Vita aus Bestellung A-65070 zurückschicken. Wie gehe ich vor?\n\nViele Grüße\nSalvatore Mosemann",
+  "date": "2025-11-08T15:28:00Z",
+  "thread_id": "TH-1055",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0072",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "salvatore.mosemann@example.net",
+  "subject": "AW: Rücksendung Handrührgerät Vita",
+  "body": "Guten Tag Salvatore Mosemann,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nSven Richter\nKundenservice",
+  "date": "2025-11-08T20:28:00Z",
+  "thread_id": "TH-1055",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0073",
+  "from": "Alma Radisch <alma.radisch@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Frage zu Bestellung A-71462",
+  "body": "Hallo,\nwann wird meine Bestellung A-71462 geliefert? Ich habe noch keine Versandbestätigung erhalten.\n\nViele Grüße\nAlma Radisch",
+  "date": "2024-10-19T09:04:00Z",
+  "thread_id": "TH-1056",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0074",
+  "from": "Vanessa Wiek <vanessa.wiek@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Rechnung benötigt",
+  "body": "Guten Tag,\nkönnten Sie mir bitte die Rechnung zu Bestellung A-85965 als PDF schicken?\n\nViele Grüße\nVanessa Wiek",
+  "date": "2025-08-17T13:22:00Z",
+  "thread_id": "TH-1057",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0075",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "vanessa.wiek@example.net",
+  "subject": "AW: Rechnung benötigt",
+  "body": "Guten Tag Vanessa Wiek,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nMehmet Arslan\nKundenservice",
+  "date": "2025-08-17T18:22:00Z",
+  "thread_id": "TH-1057",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0076",
+  "from": "Siglinde Döring <siglinde.doering@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Lieferverzögerung A-82468",
+  "body": "Guten Tag,\nmeine Bestellung A-82468 ist seit einer Woche unterwegs. Können Sie bitte nachsehen?\n\nViele Grüße\nSiglinde Döring",
+  "date": "2024-10-10T16:12:00Z",
+  "thread_id": "TH-1058",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0077",
+  "from": "Linh Nguyen <l.nguyen@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Telefonnummer geändert",
+  "body": "Hallo,\nbitte hinterlegen Sie meine neue Telefonnummer +49 40 0000 2040 in meinem Konto.\n\nViele Grüße\nLinh Nguyen",
+  "date": "2026-03-09T11:25:00Z",
+  "thread_id": "TH-1059",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0078",
+  "from": "Guido Ladeck <guido.ladeck@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Erstattung A-81690",
+  "body": "Hallo,\nbitte erstatten Sie den Betrag für Bestellung A-81690 auf mein Konto DE62 9999 0000 3975 1963 63.\n\nViele Grüße\nGuido Ladeck",
+  "date": "2024-07-31T10:48:00Z",
+  "thread_id": "TH-1060",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0079",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "guido.ladeck@example.org",
+  "subject": "AW: Erstattung A-81690",
+  "body": "Guten Tag Guido Ladeck,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nMehmet Arslan\nKundenservice",
+  "date": "2024-07-31T15:48:00Z",
+  "thread_id": "TH-1060",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0080",
+  "from": "it@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Wartung Ticketsystem",
+  "body": "Hallo,\ndas Ticketsystem ist am Sonntag von 8 bis 10 Uhr nicht erreichbar.",
+  "date": "2026-09-26T17:15:00Z",
+  "thread_id": "TH-1061",
+  "mailbox": "it"
+ },
+ {
+  "id": "E0081",
+  "from": "Sylvio Franke <sylvio.franke@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Reklamation Espressokocher Moka 6",
+  "body": "Guten Tag,\nder Espressokocher Moka 6 aus Bestellung A-75264 kam beschädigt an. Ich bitte um Ersatz.\n\nViele Grüße\nSylvio Franke",
+  "date": "2026-05-12T12:34:00Z",
+  "thread_id": "TH-1062",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0082",
+  "from": "Elli Klotz <elli.klotz@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Rücksendung Salatschleuder Vento",
+  "body": "Hallo,\nich möchte den Salatschleuder Vento aus Bestellung A-65925 zurückschicken. Wie gehe ich vor?\n\nViele Grüße\nElli Klotz",
+  "date": "2024-09-27T19:23:00Z",
+  "thread_id": "TH-1063",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0083",
+  "from": "logistik@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Lieferung Glasbehälter-Set Clara eingetroffen",
+  "body": "Hallo zusammen,\ndie Nachlieferung Glasbehälter-Set Clara ist heute im Lager eingetroffen. Offene Rückstände können raus.",
+  "date": "2025-01-06T07:38:00Z",
+  "thread_id": "TH-1064",
+  "mailbox": "logistik"
+ },
+ {
+  "id": "E0084",
+  "from": "Pauline Tschentscher <pauline.tschentscher@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Lieferverzögerung A-87263",
+  "body": "Guten Tag,\nmeine Bestellung A-87263 ist seit einer Woche unterwegs. Können Sie bitte nachsehen?\n\nViele Grüße\nPauline Tschentscher",
+  "date": "2025-09-24T14:09:00Z",
+  "thread_id": "TH-1065",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0085",
+  "from": "Raimund Dietz <raimund.dietz@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Question about order A-88498",
+  "body": "Hello,\nwhen will my order A-88498 be delivered? I have not received a shipping confirmation yet.\n\nBest regards\nRaimund Dietz",
+  "date": "2026-09-09T14:33:00Z",
+  "thread_id": "TH-1066",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0086",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "raimund.dietz@example.org",
+  "subject": "Re: Question about order A-88498",
+  "body": "Dear Raimund Dietz,\nthank you for your message. We have logged your request and will get back to you within two working days.\n\nBest regards\nMehmet Arslan\nCustomer service",
+  "date": "2026-09-09T19:33:00Z",
+  "thread_id": "TH-1066",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0087",
+  "from": "Frederik Pechel <frederik.pechel@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Refund A-85772",
+  "body": "Hi,\nplease refund order A-85772 to my account DE87 9999 0000 3659 6221 27.\n\nBest regards\nFrederik Pechel",
+  "date": "2024-07-19T11:03:00Z",
+  "thread_id": "TH-1067",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0088",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "frederik.pechel@example.org",
+  "subject": "Re: Refund A-85772",
+  "body": "Dear Frederik Pechel,\nthank you for your message. We have logged your request and will get back to you within two working days.\n\nBest regards\nJonas Weber\nCustomer service",
+  "date": "2024-07-19T16:03:00Z",
+  "thread_id": "TH-1067",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0089",
+  "from": "Trude Rogner <trude.rogner@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Reklamation Schneidebrett Eiche",
+  "body": "Guten Tag,\nder Schneidebrett Eiche aus Bestellung A-84433 kam beschädigt an. Ich bitte um Ersatz.\n\nViele Grüße\nTrude Rogner",
+  "date": "2025-01-16T11:29:00Z",
+  "thread_id": "TH-1068",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0090",
+  "from": "Hermine Wagenknecht <hermine.wagenknecht@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Frage zu Bestellung A-85040",
+  "body": "Hallo,\nwann wird meine Bestellung A-85040 geliefert? Ich habe noch keine Versandbestätigung erhalten.\n\nViele Grüße\nHermine Wagenknecht",
+  "date": "2024-11-25T16:23:00Z",
+  "thread_id": "TH-1069",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0091",
+  "from": "Grit Seip <grit.seip@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Erstattung A-61993",
+  "body": "Hallo,\nbitte erstatten Sie den Betrag für Bestellung A-61993 auf mein Konto DE52 9999 0000 2203 9280 43.\n\nViele Grüße\nGrit Seip",
+  "date": "2025-08-24T14:49:00Z",
+  "thread_id": "TH-1070",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0092",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "grit.seip@example.com",
+  "subject": "AW: Erstattung A-61993",
+  "body": "Guten Tag Grit Seip,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nMehmet Arslan\nKundenservice",
+  "date": "2025-08-24T19:49:00Z",
+  "thread_id": "TH-1070",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0093",
+  "from": "Ali Dowerg <ali.dowerg@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Telefonnummer geändert",
+  "body": "Hallo,\nbitte hinterlegen Sie meine neue Telefonnummer +49 421 0000 6425 in meinem Konto.\n\nViele Grüße\nAli Dowerg",
+  "date": "2026-05-04T17:36:00Z",
+  "thread_id": "TH-1071",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0094",
+  "from": "geschaeftsfuehrung@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Feedback Kundenzufriedenheit",
+  "body": "Hallo zusammen,\ndie Zufriedenheit liegt diesen Monat bei 4,6 von 5. Danke an alle!",
+  "date": "2026-10-03T11:02:00Z",
+  "thread_id": "TH-1072",
+  "mailbox": "geschaeftsfuehrung"
+ },
+ {
+  "id": "E0095",
+  "from": "Vanessa Wiek <vanessa.wiek@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Lieferung an Packstation",
+  "body": "Hallo,\nkann ich Bestellung A-85965 an eine Packstation liefern lassen?\n\nViele Grüße\nVanessa Wiek",
+  "date": "2026-11-21T12:06:00Z",
+  "thread_id": "TH-1073",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0096",
+  "from": "Dominik Dietz <dominik.dietz@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Erstattung A-84585",
+  "body": "Hallo,\nbitte erstatten Sie den Betrag für Bestellung A-84585 auf mein Konto DE94 9999 0000 8806 6055 43.\n\nViele Grüße\nDominik Dietz",
+  "date": "2025-03-09T07:06:00Z",
+  "thread_id": "TH-1074",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0097",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "marketing@kesselberg-home.example",
+  "subject": "Produktfragen Pfannenset Alto",
+  "body": "Hallo Marketing,\nzum Pfannenset Alto kommen viele Fragen zur Pflege. Können wir eine FAQ ergänzen?",
+  "date": "2024-10-04T18:57:00Z",
+  "thread_id": "TH-1075",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0098",
+  "from": "Eileen Gumprich <eileen.gumprich@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Erstattung A-75202",
+  "body": "Hallo,\nbitte erstatten Sie den Betrag für Bestellung A-75202 auf mein Konto DE64 9999 0000 4826 6267 28.\n\nViele Grüße\nEileen Gumprich",
+  "date": "2025-10-25T18:56:00Z",
+  "thread_id": "TH-1076",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0099",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "eileen.gumprich@example.net",
+  "subject": "AW: Erstattung A-75202",
+  "body": "Guten Tag Eileen Gumprich,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nLea Hoffmann\nKundenservice",
+  "date": "2025-10-25T23:56:00Z",
+  "thread_id": "TH-1076",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0100",
+  "from": "Dominik Dietz <dominik.dietz@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Lob",
+  "body": "Hallo,\nich wollte nur sagen, dass ich mit dem Teekanne Yuki sehr zufrieden bin. Schnelle Lieferung, danke!\n\nViele Grüße\nDominik Dietz",
+  "date": "2026-03-10T17:41:00Z",
+  "thread_id": "TH-1077",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0103",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "dominik.dietz@example.net",
+  "subject": "AW: Lob",
+  "body": "Guten Tag Dominik Dietz,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nSven Richter\nKundenservice",
+  "date": "2026-03-10T22:41:00Z",
+  "thread_id": "TH-1077",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0104",
+  "from": "geschaeftsfuehrung@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Feedback Kundenzufriedenheit",
+  "body": "Hallo zusammen,\ndie Zufriedenheit liegt diesen Monat bei 4,6 von 5. Danke an alle!",
+  "date": "2024-07-30T14:54:00Z",
+  "thread_id": "TH-1078",
+  "mailbox": "geschaeftsfuehrung"
+ },
+ {
+  "id": "E0105",
+  "from": "Juri Schwital <juri.schwital@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Newsletter abbestellen",
+  "body": "Hallo,\nbitte tragen Sie juri.schwital@example.net aus dem Newsletter aus. Danke.\n\nViele Grüße\nJuri Schwital",
+  "date": "2024-07-17T10:20:00Z",
+  "thread_id": "TH-1079",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0106",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "juri.schwital@example.net",
+  "subject": "AW: Newsletter abbestellen",
+  "body": "Guten Tag Juri Schwital,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nSven Richter\nKundenservice",
+  "date": "2024-07-17T15:20:00Z",
+  "thread_id": "TH-1079",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0108",
+  "from": "Konrad Harloff <konrad.harloff@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Gutschein einlösen",
+  "body": "Hallo,\nmein Gutscheincode funktioniert bei der Bestellung nicht. Können Sie helfen?\n\nViele Grüße\nKonrad Harloff",
+  "date": "2025-05-31T14:01:00Z",
+  "thread_id": "TH-1080",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0109",
+  "from": "Hermine Wagenknecht <hermine.wagenknecht@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Rücksendung Küchenwaage Libra",
+  "body": "Hallo,\nich möchte den Küchenwaage Libra aus Bestellung A-85040 zurückschicken. Wie gehe ich vor?\n\nViele Grüße\nHermine Wagenknecht",
+  "date": "2024-09-03T17:03:00Z",
+  "thread_id": "TH-1081",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0110",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "hermine.wagenknecht@example.org",
+  "subject": "AW: Rücksendung Küchenwaage Libra",
+  "body": "Guten Tag Hermine Wagenknecht,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nSven Richter\nKundenservice",
+  "date": "2024-09-03T22:03:00Z",
+  "thread_id": "TH-1081",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0111",
+  "from": "Hermine Wagenknecht <hermine.wagenknecht@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Adressänderung",
+  "body": "Hallo,\nich bin umgezogen. Meine neue Adresse lautet Ralph-Bender-Straße 44, 10585 Berlin. Bitte für künftige Bestellungen ändern.\n\nViele Grüße\nHermine Wagenknecht",
+  "date": "2025-11-26T16:46:00Z",
+  "thread_id": "TH-1082",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0112",
+  "from": "marketing@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Kampagne Neu: BlendPro 900",
+  "body": "Hallo Team,\ndie Kampagne \"Neu: BlendPro 900\" startet Montag. Bitte mit mehr Anfragen rechnen.",
+  "date": "2024-07-04T14:52:00Z",
+  "thread_id": "TH-1083",
+  "mailbox": "marketing"
+ },
+ {
+  "id": "E0113",
+  "from": "Gesche Heidrich <gesche.heidrich@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Refund A-67454",
+  "body": "Hi,\nplease refund order A-67454 to my account DE63 9999 0000 9252 4587 44.\n\nBest regards\nGesche Heidrich",
+  "date": "2025-04-29T10:51:00Z",
+  "thread_id": "TH-1084",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0114",
+  "from": "Luka Dörr <luka.doerr@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Frage zum Teekanne Yuki",
+  "body": "Hallo,\nist der Teekanne Yuki spülmaschinenfest? Ich finde dazu keine Angabe.\n\nViele Grüße\nLuka Dörr",
+  "date": "2026-10-11T13:27:00Z",
+  "thread_id": "TH-1085",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0116",
+  "from": "Siglinde Döring <siglinde.doering@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Telefonnummer geändert",
+  "body": "Hallo,\nbitte hinterlegen Sie meine neue Telefonnummer +49 30 0000 6442 in meinem Konto.\n\nViele Grüße\nSiglinde Döring",
+  "date": "2025-01-04T18:42:00Z",
+  "thread_id": "TH-1086",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0117",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "siglinde.doering@example.net",
+  "subject": "AW: Telefonnummer geändert",
+  "body": "Guten Tag Siglinde Döring,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nJonas Weber\nKundenservice",
+  "date": "2025-01-04T23:42:00Z",
+  "thread_id": "TH-1086",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0118",
+  "from": "geschaeftsfuehrung@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Feedback Kundenzufriedenheit",
+  "body": "Hallo zusammen,\ndie Zufriedenheit liegt diesen Monat bei 4,6 von 5. Danke an alle!",
+  "date": "2024-03-07T17:44:00Z",
+  "thread_id": "TH-1087",
+  "mailbox": "geschaeftsfuehrung"
+ },
+ {
+  "id": "E0119",
+  "from": "Grete Hethur <grete.hethur@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Kundenkonto löschen?",
+  "body": "Guten Tag,\nwie kann ich mein Passwort für das Kundenkonto zurücksetzen? Meine E-Mail ist grete.hethur@example.com.\n\nViele Grüße\nGrete Hethur",
+  "date": "2025-10-17T15:47:00Z",
+  "thread_id": "TH-1088",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0120",
+  "from": "Guido Ladeck <guido.ladeck@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Lieferverzögerung A-81690",
+  "body": "Guten Tag,\nmeine Bestellung A-81690 ist seit einer Woche unterwegs. Können Sie bitte nachsehen?\n\nViele Grüße\nGuido Ladeck",
+  "date": "2026-05-18T16:45:00Z",
+  "thread_id": "TH-1089",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0121",
+  "from": "Heinz Reuter <heinz.reuter@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Adressänderung",
+  "body": "Hallo,\nich bin umgezogen. Meine neue Adresse lautet Segebahnstr. 46, 60594 Frankfurt am Main. Bitte für künftige Bestellungen ändern.\n\nViele Grüße\nHeinz Reuter",
+  "date": "2024-12-18T09:01:00Z",
+  "thread_id": "TH-1090",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0122",
+  "from": "finanzen@kesselberg-home.example",
+  "to": "logistik@kesselberg-home.example",
+  "subject": "Lieferantenrechnung",
+  "body": "Hallo,\ndie Rechnung des Lieferanten für den Auflaufform Terra ist da. Bitte Wareneingang bestätigen.",
+  "date": "2025-02-12T18:18:00Z",
+  "thread_id": "TH-1091",
+  "mailbox": "finanzen"
+ },
+ {
+  "id": "E0123",
+  "from": "logistik@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Inventur",
+  "body": "Hallo,\nam Samstag ist Inventur. Bitte keine Versandzusagen für Samstag machen.",
+  "date": "2026-04-23T09:06:00Z",
+  "thread_id": "TH-1092",
+  "mailbox": "logistik"
+ },
+ {
+  "id": "E0124",
+  "from": "Dominik Dietz <dominik.dietz@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Lieferverzögerung A-82944",
+  "body": "Guten Tag,\nmeine Bestellung A-82944 ist seit einer Woche unterwegs. Können Sie bitte nachsehen?\n\nViele Grüße\nDominik Dietz",
+  "date": "2026-06-09T16:18:00Z",
+  "thread_id": "TH-1093",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0125",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "dominik.dietz@example.net",
+  "subject": "AW: Lieferverzögerung A-82944",
+  "body": "Guten Tag Dominik Dietz,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nJonas Weber\nKundenservice",
+  "date": "2026-06-09T21:18:00Z",
+  "thread_id": "TH-1093",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0126",
+  "from": "Eva Bonbach <eva.bonbach@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Frage zu Bestellung A-63749",
+  "body": "Hallo,\nwann wird meine Bestellung A-63749 geliefert? Ich habe noch keine Versandbestätigung erhalten.\n\nViele Grüße\nEva Bonbach",
+  "date": "2026-01-20T13:14:00Z",
+  "thread_id": "TH-1094",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0127",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "eva.bonbach@example.org",
+  "subject": "AW: Frage zu Bestellung A-63749",
+  "body": "Guten Tag Eva Bonbach,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nSven Richter\nKundenservice",
+  "date": "2026-01-20T18:14:00Z",
+  "thread_id": "TH-1094",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0128",
+  "from": "Xenia Kostolzin <xenia.kostolzin@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Reklamation Messerset Kiri",
+  "body": "Guten Tag,\nder Messerset Kiri aus Bestellung A-73024 kam beschädigt an. Ich bitte um Ersatz.\n\nViele Grüße\nXenia Kostolzin",
+  "date": "2024-08-04T17:48:00Z",
+  "thread_id": "TH-1095",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0129",
+  "from": "Wilfried Henk <wilfried.henk@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Adressänderung",
+  "body": "Hallo,\nich bin umgezogen. Meine neue Adresse lautet Bendergasse 66, 21073 Hamburg. Bitte für künftige Bestellungen ändern.\n\nViele Grüße\nWilfried Henk",
+  "date": "2026-10-16T08:26:00Z",
+  "thread_id": "TH-1096",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0130",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "wilfried.henk@example.com",
+  "subject": "AW: Adressänderung",
+  "body": "Guten Tag Wilfried Henk,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nJonas Weber\nKundenservice",
+  "date": "2026-10-16T13:26:00Z",
+  "thread_id": "TH-1096",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0132",
+  "from": "Grit Seip <grit.seip@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Reklamation Pfannenset Alto",
+  "body": "Guten Tag,\nder Pfannenset Alto aus Bestellung A-61993 kam beschädigt an. Ich bitte um Ersatz.\n\nViele Grüße\nGrit Seip",
+  "date": "2025-09-08T18:17:00Z",
+  "thread_id": "TH-1097",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0133",
+  "from": "Margita Bohnbach <margita.bohnbach@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Thank you",
+  "body": "Hi,\njust wanted to say the Kochlöffel-Set Holm is great. Thanks for the quick delivery!\n\nBest regards\nMargita Bohnbach",
+  "date": "2025-02-28T07:59:00Z",
+  "thread_id": "TH-1098",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0134",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "margita.bohnbach@example.org",
+  "subject": "Re: Thank you",
+  "body": "Dear Margita Bohnbach,\nthank you for your message. We have logged your request and will get back to you within two working days.\n\nBest regards\nJonas Weber\nCustomer service",
+  "date": "2025-02-28T12:59:00Z",
+  "thread_id": "TH-1098",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0135",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "marketing@kesselberg-home.example",
+  "subject": "Produktfragen Schneidebrett Eiche",
+  "body": "Hallo Marketing,\nzum Schneidebrett Eiche kommen viele Fragen zur Pflege. Können wir eine FAQ ergänzen?",
+  "date": "2024-07-18T19:31:00Z",
+  "thread_id": "TH-1099",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0136",
+  "from": "Salvatore Mosemann <salvatore.mosemann@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Rechnung benötigt",
+  "body": "Guten Tag,\nkönnten Sie mir bitte die Rechnung zu Bestellung A-89556 als PDF schicken?\n\nViele Grüße\nSalvatore Mosemann",
+  "date": "2025-06-03T11:30:00Z",
+  "thread_id": "TH-1100",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0137",
+  "from": "Gesche Heidrich <gesche.heidrich@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Question about order A-67454",
+  "body": "Hello,\nwhen will my order A-67454 be delivered? I have not received a shipping confirmation yet.\n\nBest regards\nGesche Heidrich",
+  "date": "2025-06-29T13:33:00Z",
+  "thread_id": "TH-1101",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0138",
+  "from": "Luka Dörr <luka.doerr@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Lieferverzögerung A-84982",
+  "body": "Guten Tag,\nmeine Bestellung A-84982 ist seit einer Woche unterwegs. Können Sie bitte nachsehen?\n\nViele Grüße\nLuka Dörr",
+  "date": "2024-11-20T12:09:00Z",
+  "thread_id": "TH-1102",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0139",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "luka.doerr@example.com",
+  "subject": "AW: Lieferverzögerung A-84982",
+  "body": "Guten Tag Luka Dörr,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nMehmet Arslan\nKundenservice",
+  "date": "2024-11-20T17:09:00Z",
+  "thread_id": "TH-1102",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0141",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "logistik@kesselberg-home.example",
+  "subject": "Rückstau Retouren",
+  "body": "Hallo Logistik,\nwir haben aktuell viele offene Retouren zum Brotbackautomat Kruste. Könnt ihr priorisieren?",
+  "date": "2025-08-15T09:37:00Z",
+  "thread_id": "TH-1103",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0142",
+  "from": "Volkmar Rädel <volkmar.raedel@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Garantie Toaster Duo",
+  "body": "Hallo,\nwie lange gilt die Garantie für den Toaster Duo? Er funktioniert seit gestern nicht mehr richtig.\n\nViele Grüße\nVolkmar Rädel",
+  "date": "2026-03-13T19:15:00Z",
+  "thread_id": "TH-1104",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0143",
+  "from": "marketing@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Kampagne Neu: BlendPro 900",
+  "body": "Hallo Team,\ndie Kampagne \"Neu: BlendPro 900\" startet Montag. Bitte mit mehr Anfragen rechnen.",
+  "date": "2024-05-31T09:29:00Z",
+  "thread_id": "TH-1105",
+  "mailbox": "marketing"
+ },
+ {
+  "id": "E0144",
+  "from": "Alma Radisch <alma.radisch@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Lieferung an Packstation",
+  "body": "Hallo,\nkann ich Bestellung A-71462 an eine Packstation liefern lassen?\n\nViele Grüße\nAlma Radisch",
+  "date": "2025-10-11T19:08:00Z",
+  "thread_id": "TH-1106",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0145",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "alma.radisch@example.com",
+  "subject": "AW: Lieferung an Packstation",
+  "body": "Guten Tag Alma Radisch,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nJonas Weber\nKundenservice",
+  "date": "2025-10-12T00:08:00Z",
+  "thread_id": "TH-1106",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0146",
+  "from": "marketing@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Kampagne Frühjahrsputz in der Küche",
+  "body": "Hallo Team,\ndie Kampagne \"Frühjahrsputz in der Küche\" startet Montag. Bitte mit mehr Anfragen rechnen.",
+  "date": "2024-08-23T13:36:00Z",
+  "thread_id": "TH-1107",
+  "mailbox": "marketing"
+ },
+ {
+  "id": "E0147",
+  "from": "Damaris Holsten <damaris.holsten@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Change of address",
+  "body": "Hello,\nI have moved. My new address is Irmhild-Jacob-Weg 91, 22305 Hamburg. Please update my account.\n\nBest regards\nDamaris Holsten",
+  "date": "2026-05-25T19:37:00Z",
+  "thread_id": "TH-1108",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0148",
+  "from": "Grete Hethur <grete.hethur@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Gutschein einlösen",
+  "body": "Hallo,\nmein Gutscheincode funktioniert bei der Bestellung nicht. Können Sie helfen?\n\nViele Grüße\nGrete Hethur",
+  "date": "2025-03-22T14:37:00Z",
+  "thread_id": "TH-1109",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0149",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "grete.hethur@example.com",
+  "subject": "AW: Gutschein einlösen",
+  "body": "Guten Tag Grete Hethur,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nMehmet Arslan\nKundenservice",
+  "date": "2025-03-22T19:37:00Z",
+  "thread_id": "TH-1109",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0150",
+  "from": "Guido Ladeck <guido.ladeck@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Newsletter abbestellen",
+  "body": "Hallo,\nbitte tragen Sie guido.ladeck@example.org aus dem Newsletter aus. Danke.\n\nViele Grüße\nGuido Ladeck",
+  "date": "2024-10-30T15:40:00Z",
+  "thread_id": "TH-1110",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0151",
+  "from": "marketing@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Kampagne Frühjahrsputz in der Küche",
+  "body": "Hallo Team,\ndie Kampagne \"Frühjahrsputz in der Küche\" startet Montag. Bitte mit mehr Anfragen rechnen.",
+  "date": "2025-07-12T10:05:00Z",
+  "thread_id": "TH-1111",
+  "mailbox": "marketing"
+ },
+ {
+  "id": "E0152",
+  "from": "Hermann Beckmann <hermann.beckmann@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Lieferverzögerung A-74732",
+  "body": "Guten Tag,\nmeine Bestellung A-74732 ist seit einer Woche unterwegs. Können Sie bitte nachsehen?\n\nViele Grüße\nHermann Beckmann",
+  "date": "2025-10-10T13:37:00Z",
+  "thread_id": "TH-1112",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0153",
+  "from": "Sylvio Franke <sylvio.franke@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Garantie Salatschleuder Vento",
+  "body": "Hallo,\nwie lange gilt die Garantie für den Salatschleuder Vento? Er funktioniert seit gestern nicht mehr richtig.\n\nViele Grüße\nSylvio Franke",
+  "date": "2025-07-04T08:37:00Z",
+  "thread_id": "TH-1113",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0154",
+  "from": "Michael Okafor <m.okafor@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Rechnung benötigt",
+  "body": "Guten Tag,\nkönnten Sie mir bitte die Rechnung zu Bestellung A-68959 als PDF schicken?\n\nViele Grüße\nMichael Okafor",
+  "date": "2026-07-14T15:20:00Z",
+  "thread_id": "TH-1114",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0155",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "m.okafor@example.net",
+  "subject": "AW: Rechnung benötigt",
+  "body": "Guten Tag Michael Okafor,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nJonas Weber\nKundenservice",
+  "date": "2026-07-14T20:20:00Z",
+  "thread_id": "TH-1114",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0156",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "marketing@kesselberg-home.example",
+  "subject": "Produktfragen Wasserkocher Lumo",
+  "body": "Hallo Marketing,\nzum Wasserkocher Lumo kommen viele Fragen zur Pflege. Können wir eine FAQ ergänzen?",
+  "date": "2026-04-29T15:12:00Z",
+  "thread_id": "TH-1115",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0157",
+  "from": "Christos Pieper <christos.pieper@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Garantie Ersatzdichtung BlendPro",
+  "body": "Hallo,\nwie lange gilt die Garantie für den Ersatzdichtung BlendPro? Er funktioniert seit gestern nicht mehr richtig.\n\nViele Grüße\nChristos Pieper",
+  "date": "2025-02-10T14:59:00Z",
+  "thread_id": "TH-1116",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0158",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "christos.pieper@example.net",
+  "subject": "AW: Garantie Ersatzdichtung BlendPro",
+  "body": "Guten Tag Christos Pieper,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nMehmet Arslan\nKundenservice",
+  "date": "2025-02-10T19:59:00Z",
+  "thread_id": "TH-1116",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0159",
+  "from": "Bekir Dörschner <bekir.doerschner@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Garantie Ersatzdichtung BlendPro",
+  "body": "Hallo,\nwie lange gilt die Garantie für den Ersatzdichtung BlendPro? Er funktioniert seit gestern nicht mehr richtig.\n\nViele Grüße\nBekir Dörschner",
+  "date": "2025-02-08T07:19:00Z",
+  "thread_id": "TH-1117",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0160",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "bekir.doerschner@example.net",
+  "subject": "AW: Garantie Ersatzdichtung BlendPro",
+  "body": "Guten Tag Bekir Dörschner,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nSven Richter\nKundenservice",
+  "date": "2025-02-08T12:19:00Z",
+  "thread_id": "TH-1117",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0161",
+  "from": "Bekir Dörschner <bekir.doerschner@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Rechnung benötigt",
+  "body": "Guten Tag,\nkönnten Sie mir bitte die Rechnung zu Bestellung A-84463 als PDF schicken?\n\nViele Grüße\nBekir Dörschner",
+  "date": "2024-10-05T18:19:00Z",
+  "thread_id": "TH-1118",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0162",
+  "from": "Juri Schwital <juri.schwital@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Reklamation Vakuumierer Fresko",
+  "body": "Guten Tag,\nder Vakuumierer Fresko aus Bestellung A-66464 kam beschädigt an. Ich bitte um Ersatz.\n\nViele Grüße\nJuri Schwital",
+  "date": "2025-01-29T14:45:00Z",
+  "thread_id": "TH-1119",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0163",
+  "from": "Stanislaw Säuberlich <stanislaw.saeuberlich@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Rechnung benötigt",
+  "body": "Guten Tag,\nkönnten Sie mir bitte die Rechnung zu Bestellung A-64306 als PDF schicken?\n\nViele Grüße\nStanislaw Säuberlich",
+  "date": "2026-09-01T08:28:00Z",
+  "thread_id": "TH-1120",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0164",
+  "from": "Christos Pieper <christos.pieper@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Zahlung fehlgeschlagen",
+  "body": "Guten Tag,\ndie Zahlung für Bestellung A-73065 wurde abgelehnt. Was kann ich tun?\n\nViele Grüße\nChristos Pieper",
+  "date": "2026-06-02T18:24:00Z",
+  "thread_id": "TH-1121",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0165",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "christos.pieper@example.net",
+  "subject": "AW: Zahlung fehlgeschlagen",
+  "body": "Guten Tag Christos Pieper,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nMehmet Arslan\nKundenservice",
+  "date": "2026-06-02T23:24:00Z",
+  "thread_id": "TH-1121",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0166",
+  "from": "marketing@kesselberg-home.example",
+  "to": "finanzen@kesselberg-home.example",
+  "subject": "Budget Neu: BlendPro 900",
+  "body": "Hallo,\nfür \"Neu: BlendPro 900\" brauchen wir das Budget bis Ende des Monats freigegeben.",
+  "date": "2026-08-16T09:04:00Z",
+  "thread_id": "TH-1122",
+  "mailbox": "marketing"
+ },
+ {
+  "id": "E0167",
+  "from": "Josef Beyer <josef.beyer@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Rechnung benötigt",
+  "body": "Guten Tag,\nkönnten Sie mir bitte die Rechnung zu Bestellung A-73434 als PDF schicken?\n\nViele Grüße\nJosef Beyer",
+  "date": "2025-10-19T13:15:00Z",
+  "thread_id": "TH-1123",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0168",
+  "from": "logistik@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Inventur",
+  "body": "Hallo,\nam Samstag ist Inventur. Bitte keine Versandzusagen für Samstag machen.",
+  "date": "2025-08-15T11:42:00Z",
+  "thread_id": "TH-1124",
+  "mailbox": "logistik"
+ },
+ {
+  "id": "E0169",
+  "from": "Josef Beyer <josef.beyer@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Adressänderung",
+  "body": "Hallo,\nich bin umgezogen. Meine neue Adresse lautet Davidsallee 39, 28209 Bremen. Bitte für künftige Bestellungen ändern.\n\nViele Grüße\nJosef Beyer",
+  "date": "2026-06-29T12:41:00Z",
+  "thread_id": "TH-1125",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0170",
+  "from": "logistik@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Inventur",
+  "body": "Hallo,\nam Samstag ist Inventur. Bitte keine Versandzusagen für Samstag machen.",
+  "date": "2026-10-26T18:39:00Z",
+  "thread_id": "TH-1126",
+  "mailbox": "logistik"
+ },
+ {
+  "id": "E0171",
+  "from": "Frederik Pechel <frederik.pechel@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Damaged Teekanne Yuki",
+  "body": "Hello,\nthe Teekanne Yuki from order A-85772 arrived damaged. Could you send a replacement?\n\nBest regards\nFrederik Pechel",
+  "date": "2026-11-15T12:30:00Z",
+  "thread_id": "TH-1127",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0172",
+  "from": "geschaeftsfuehrung@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Feedback Kundenzufriedenheit",
+  "body": "Hallo zusammen,\ndie Zufriedenheit liegt diesen Monat bei 4,6 von 5. Danke an alle!",
+  "date": "2026-08-04T17:56:00Z",
+  "thread_id": "TH-1128",
+  "mailbox": "geschaeftsfuehrung"
+ },
+ {
+  "id": "E0173",
+  "from": "Heinz Reuter <heinz.reuter@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Newsletter abbestellen",
+  "body": "Hallo,\nbitte tragen Sie heinz.reuter@example.org aus dem Newsletter aus. Danke.\n\nViele Grüße\nHeinz Reuter",
+  "date": "2026-05-22T08:47:00Z",
+  "thread_id": "TH-1129",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0174",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "heinz.reuter@example.org",
+  "subject": "AW: Newsletter abbestellen",
+  "body": "Guten Tag Heinz Reuter,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nLea Hoffmann\nKundenservice",
+  "date": "2026-05-22T13:47:00Z",
+  "thread_id": "TH-1129",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0175",
+  "from": "Friedlinde Tintzmann <friedlinde.tintzmann@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Reklamation Milchaufschäumer Nube",
+  "body": "Guten Tag,\nder Milchaufschäumer Nube aus Bestellung A-81010 kam beschädigt an. Ich bitte um Ersatz.\n\nViele Grüße\nFriedlinde Tintzmann",
+  "date": "2025-03-25T09:35:00Z",
+  "thread_id": "TH-1130",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0176",
+  "from": "Celal Hahn <celal.hahn@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Invoice request",
+  "body": "Hi,\ncould you please send me the invoice for order A-88346 as a PDF?\n\nBest regards\nCelal Hahn",
+  "date": "2024-08-07T16:43:00Z",
+  "thread_id": "TH-1131",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0177",
+  "from": "Hermine Wagenknecht <hermine.wagenknecht@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Lob",
+  "body": "Hallo,\nich wollte nur sagen, dass ich mit dem Küchenwaage Libra sehr zufrieden bin. Schnelle Lieferung, danke!\n\nViele Grüße\nHermine Wagenknecht",
+  "date": "2025-05-21T18:56:00Z",
+  "thread_id": "TH-1132",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0178",
+  "from": "finanzen@kesselberg-home.example",
+  "to": "logistik@kesselberg-home.example",
+  "subject": "Lieferantenrechnung",
+  "body": "Hallo,\ndie Rechnung des Lieferanten für den Reiskocher Kome ist da. Bitte Wareneingang bestätigen.",
+  "date": "2026-07-06T07:41:00Z",
+  "thread_id": "TH-1133",
+  "mailbox": "finanzen"
+ },
+ {
+  "id": "E0179",
+  "from": "Juri Schwital <juri.schwital@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Reklamation Toaster Duo",
+  "body": "Guten Tag,\nder Toaster Duo aus Bestellung A-81336 kam beschädigt an. Ich bitte um Ersatz.\n\nViele Grüße\nJuri Schwital",
+  "date": "2026-11-10T18:20:00Z",
+  "thread_id": "TH-1134",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0180",
+  "from": "Sigmar Hahn <sigmar.hahn@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Newsletter abbestellen",
+  "body": "Hallo,\nbitte tragen Sie sigmar.hahn@example.net aus dem Newsletter aus. Danke.\n\nViele Grüße\nSigmar Hahn",
+  "date": "2026-01-27T09:01:00Z",
+  "thread_id": "TH-1135",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0181",
+  "from": "Gesche Heidrich <gesche.heidrich@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Return Reiskocher Kome",
+  "body": "Hi,\nI would like to return the Reiskocher Kome from order A-67454. How does that work?\n\nBest regards\nGesche Heidrich",
+  "date": "2025-05-08T15:03:00Z",
+  "thread_id": "TH-1136",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0182",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "gesche.heidrich@example.net",
+  "subject": "Re: Return Reiskocher Kome",
+  "body": "Dear Gesche Heidrich,\nthank you for your message. We have logged your request and will get back to you within two working days.\n\nBest regards\nLea Hoffmann\nCustomer service",
+  "date": "2025-05-08T20:03:00Z",
+  "thread_id": "TH-1136",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0183",
+  "from": "Juri Schwital <juri.schwital@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Frage zu Bestellung A-84488",
+  "body": "Hallo,\nwann wird meine Bestellung A-84488 geliefert? Ich habe noch keine Versandbestätigung erhalten.\n\nViele Grüße\nJuri Schwital",
+  "date": "2024-10-27T07:34:00Z",
+  "thread_id": "TH-1137",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0184",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "juri.schwital@example.net",
+  "subject": "AW: Frage zu Bestellung A-84488",
+  "body": "Guten Tag Juri Schwital,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nSven Richter\nKundenservice",
+  "date": "2024-10-27T12:34:00Z",
+  "thread_id": "TH-1137",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0185",
+  "from": "Tobias Etzold <tobias.etzold@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Erstattung A-68529",
+  "body": "Hallo,\nbitte erstatten Sie den Betrag für Bestellung A-68529 auf mein Konto DE27 9999 0000 9349 5378 65.\n\nViele Grüße\nTobias Etzold",
+  "date": "2025-09-08T08:23:00Z",
+  "thread_id": "TH-1138",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0186",
+  "from": "Grete Hethur <grete.hethur@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Frage zum Vakuumierer Fresko",
+  "body": "Hallo,\nist der Vakuumierer Fresko spülmaschinenfest? Ich finde dazu keine Angabe.\n\nViele Grüße\nGrete Hethur",
+  "date": "2025-12-07T15:02:00Z",
+  "thread_id": "TH-1139",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0187",
+  "from": "Grete Hethur <grete.hethur@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Reklamation Vakuumierer Fresko",
+  "body": "Guten Tag,\nder Vakuumierer Fresko aus Bestellung A-79971 kam beschädigt an. Ich bitte um Ersatz.\n\nViele Grüße\nGrete Hethur",
+  "date": "2025-05-31T10:14:00Z",
+  "thread_id": "TH-1140",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0188",
+  "from": "Siglinde Döring <siglinde.doering@example.net>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Newsletter abbestellen",
+  "body": "Hallo,\nbitte tragen Sie siglinde.doering@example.net aus dem Newsletter aus. Danke.\n\nViele Grüße\nSiglinde Döring",
+  "date": "2025-08-20T14:05:00Z",
+  "thread_id": "TH-1141",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0189",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "siglinde.doering@example.net",
+  "subject": "AW: Newsletter abbestellen",
+  "body": "Guten Tag Siglinde Döring,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nLea Hoffmann\nKundenservice",
+  "date": "2025-08-20T19:05:00Z",
+  "thread_id": "TH-1141",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0190",
+  "from": "it@kesselberg-home.example",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Wartung Ticketsystem",
+  "body": "Hallo,\ndas Ticketsystem ist am Sonntag von 8 bis 10 Uhr nicht erreichbar.",
+  "date": "2025-10-21T11:29:00Z",
+  "thread_id": "TH-1142",
+  "mailbox": "it"
+ },
+ {
+  "id": "E0191",
+  "from": "Celal Hahn <celal.hahn@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Question about order A-81034",
+  "body": "Hello,\nwhen will my order A-81034 be delivered? I have not received a shipping confirmation yet.\n\nBest regards\nCelal Hahn",
+  "date": "2026-01-22T14:33:00Z",
+  "thread_id": "TH-1143",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0192",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "celal.hahn@example.org",
+  "subject": "Re: Question about order A-81034",
+  "body": "Dear Celal Hahn,\nthank you for your message. We have logged your request and will get back to you within two working days.\n\nBest regards\nLea Hoffmann\nCustomer service",
+  "date": "2026-01-22T19:33:00Z",
+  "thread_id": "TH-1143",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0193",
+  "from": "Sigismund Karge <sigismund.karge@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Rechnung benötigt",
+  "body": "Guten Tag,\nkönnten Sie mir bitte die Rechnung zu Bestellung A-78736 als PDF schicken?\n\nViele Grüße\nSigismund Karge",
+  "date": "2024-03-12T17:18:00Z",
+  "thread_id": "TH-1144",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0194",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "sigismund.karge@example.com",
+  "subject": "AW: Rechnung benötigt",
+  "body": "Guten Tag Sigismund Karge,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nLea Hoffmann\nKundenservice",
+  "date": "2024-03-12T22:18:00Z",
+  "thread_id": "TH-1144",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0195",
+  "from": "finanzen@kesselberg-home.example",
+  "to": "logistik@kesselberg-home.example",
+  "subject": "Lieferantenrechnung",
+  "body": "Hallo,\ndie Rechnung des Lieferanten für den Ersatzdichtung BlendPro ist da. Bitte Wareneingang bestätigen.",
+  "date": "2026-06-14T18:55:00Z",
+  "thread_id": "TH-1145",
+  "mailbox": "finanzen"
+ },
+ {
+  "id": "E0196",
+  "from": "finanzen@kesselberg-home.example",
+  "to": "logistik@kesselberg-home.example",
+  "subject": "Lieferantenrechnung",
+  "body": "Hallo,\ndie Rechnung des Lieferanten für den Wasserkocher Lumo ist da. Bitte Wareneingang bestätigen.",
+  "date": "2024-10-25T07:23:00Z",
+  "thread_id": "TH-1146",
+  "mailbox": "finanzen"
+ },
+ {
+  "id": "E0197",
+  "from": "Stanislaw Säuberlich <stanislaw.saeuberlich@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Lieferverzögerung A-64306",
+  "body": "Guten Tag,\nmeine Bestellung A-64306 ist seit einer Woche unterwegs. Können Sie bitte nachsehen?\n\nViele Grüße\nStanislaw Säuberlich",
+  "date": "2024-12-02T19:01:00Z",
+  "thread_id": "TH-1147",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0198",
+  "from": "kundenservice@kesselberg-home.example",
+  "to": "stanislaw.saeuberlich@example.org",
+  "subject": "AW: Lieferverzögerung A-64306",
+  "body": "Guten Tag Stanislaw Säuberlich,\nvielen Dank für Ihre Nachricht. Wir haben Ihr Anliegen aufgenommen und melden uns innerhalb von zwei Werktagen.\n\nViele Grüße\nJonas Weber\nKundenservice",
+  "date": "2024-12-03T00:01:00Z",
+  "thread_id": "TH-1147",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0199",
+  "from": "Grete Hethur <grete.hethur@example.com>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Stornierung A-79971",
+  "body": "Guten Tag,\nbitte stornieren Sie meine Bestellung A-79971, ich habe mich vertan.\n\nViele Grüße\nGrete Hethur",
+  "date": "2026-11-05T13:12:00Z",
+  "thread_id": "TH-1148",
+  "mailbox": "kundenservice"
+ },
+ {
+  "id": "E0200",
+  "from": "Heinz Reuter <heinz.reuter@example.org>",
+  "to": "kundenservice@kesselberg-home.example",
+  "subject": "Rechnung benötigt",
+  "body": "Guten Tag,\nkönnten Sie mir bitte die Rechnung zu Bestellung A-75540 als PDF schicken?\n\nViele Grüße\nHeinz Reuter",
+  "date": "2026-08-27T07:02:00Z",
+  "thread_id": "TH-1149",
+  "mailbox": "kundenservice"
+ }
+]

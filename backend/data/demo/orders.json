@@ -1,0 +1,3997 @@
+[
+ {
+  "id": "A-65530",
+  "date": "2025-11-14T11:20:00Z",
+  "customer_id": "C-10482",
+  "first": "Anna",
+  "last": "Schmidt",
+  "lines": [
+   [
+    1,
+    "Messerset Kiri",
+    89.0
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "3000",
+  "street": "Beispielweg 12",
+  "zip": "22767",
+  "city": "Hamburg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-71207",
+  "date": "2026-03-02T09:05:00Z",
+  "customer_id": "C-10482",
+  "first": "Anna",
+  "last": "Schmidt",
+  "lines": [
+   [
+    1,
+    "Wasserkocher Lumo",
+    39.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Beispielweg 12",
+  "zip": "22767",
+  "city": "Hamburg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-77812",
+  "date": "2026-09-20T15:40:00Z",
+  "customer_id": "C-10482",
+  "first": "Anna",
+  "last": "Schmidt",
+  "lines": [
+   [
+    1,
+    "BlendPro 900 Standmixer",
+    129.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Beispielweg 12",
+  "zip": "22767",
+  "city": "Hamburg",
+  "status": "Reklamation"
+ },
+ {
+  "id": "A-80114",
+  "date": "2026-10-05T08:30:00Z",
+  "customer_id": "C-10482",
+  "first": "Anna",
+  "last": "Schmidt",
+  "lines": [
+   [
+    1,
+    "Ersatzdichtung BlendPro",
+    9.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Beispielweg 12",
+  "zip": "22767",
+  "city": "Hamburg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-77990",
+  "date": "2026-10-01T12:00:00Z",
+  "customer_id": "C-20931",
+  "first": "Anna",
+  "last": "Schmidt",
+  "lines": [
+   [
+    1,
+    "Wasserkocher Lumo",
+    39.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Hohenzollernstraße 5",
+  "zip": "80797",
+  "city": "München",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-81676",
+  "date": "2025-05-03T10:00:00Z",
+  "customer_id": "C-20931",
+  "first": "Anna",
+  "last": "Schmidt",
+  "lines": [
+   [
+    1,
+    "Pfannenset Alto",
+    79.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Hohenzollernstraße 5",
+  "zip": "80797",
+  "city": "München",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-72142",
+  "date": "2026-10-02T14:00:00Z",
+  "customer_id": "C-11250",
+  "first": "Andreas",
+  "last": "Schmidt",
+  "lines": [
+   [
+    1,
+    "Messerset Kiri",
+    89.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Fuhlsbüttler Straße 101",
+  "zip": "22305",
+  "city": "Hamburg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-62259",
+  "date": "2025-08-09T09:00:00Z",
+  "customer_id": "C-11250",
+  "first": "Andreas",
+  "last": "Schmidt",
+  "lines": [
+   [
+    1,
+    "Thermoskanne Polar",
+    27.5
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Fuhlsbüttler Straße 101",
+  "zip": "22305",
+  "city": "Hamburg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-76579",
+  "date": "2026-02-17T16:00:00Z",
+  "customer_id": "C-31007",
+  "first": "Anna",
+  "last": "Schmitt",
+  "lines": [
+   [
+    1,
+    "Toaster Duo",
+    49.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Deutzer Freiheit 70",
+  "zip": "50679",
+  "city": "Köln",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-81218",
+  "date": "2025-12-01T18:00:00Z",
+  "customer_id": "C-31007",
+  "first": "Anna",
+  "last": "Schmitt",
+  "lines": [
+   [
+    1,
+    "Teekanne Yuki",
+    44.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Deutzer Freiheit 70",
+  "zip": "50679",
+  "city": "Köln",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-87838",
+  "date": "2026-09-03T07:07:00Z",
+  "customer_id": "C-13070",
+  "first": "Murat",
+  "last": "Yılmaz",
+  "lines": [
+   [
+    1,
+    "Gusseisentopf Ferro 24",
+    119.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Oranienstraße 41",
+  "zip": "10997",
+  "city": "Berlin",
+  "status": "Reklamation"
+ },
+ {
+  "id": "A-71868",
+  "date": "2024-08-11T13:46:00Z",
+  "customer_id": "C-13070",
+  "first": "Murat",
+  "last": "Yılmaz",
+  "lines": [
+   [
+    1,
+    "Toaster Duo",
+    49.9
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Oranienstraße 41",
+  "zip": "10997",
+  "city": "Berlin",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-84045",
+  "date": "2026-01-06T09:08:00Z",
+  "customer_id": "C-13070",
+  "first": "Murat",
+  "last": "Yılmaz",
+  "lines": [
+   [
+    1,
+    "Handrührgerät Vita",
+    59.0
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "1434",
+  "street": "Oranienstraße 41",
+  "zip": "10997",
+  "city": "Berlin",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-86483",
+  "date": "2024-07-13T11:01:00Z",
+  "customer_id": "C-28390",
+  "first": "Murat",
+  "last": "Yilmaz",
+  "lines": [
+   [
+    1,
+    "Salatschleuder Vento",
+    19.9
+   ],
+   [
+    1,
+    "Reiskocher Kome",
+    69.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Andrei-Weihmann-Ring 26",
+  "zip": "21073",
+  "city": "Hamburg",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-67990",
+  "date": "2026-04-07T12:04:00Z",
+  "customer_id": "C-28390",
+  "first": "Murat",
+  "last": "Yilmaz",
+  "lines": [
+   [
+    2,
+    "Toaster Duo",
+    49.9
+   ],
+   [
+    1,
+    "Vakuumierer Fresko",
+    89.9
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Andrei-Weihmann-Ring 26",
+  "zip": "21073",
+  "city": "Hamburg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-71626",
+  "date": "2026-09-17T10:04:00Z",
+  "customer_id": "C-36523",
+  "first": "Sabine",
+  "last": "Wagner",
+  "lines": [
+   [
+    1,
+    "Espressokocher Moka 6",
+    34.9
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "6574",
+  "street": "Osterstraße 88",
+  "zip": "20257",
+  "city": "Hamburg",
+  "status": "Reklamation"
+ },
+ {
+  "id": "A-82976",
+  "date": "2025-05-09T16:25:00Z",
+  "customer_id": "C-36523",
+  "first": "Sabine",
+  "last": "Wagner",
+  "lines": [
+   [
+    1,
+    "Reiskocher Kome",
+    69.0
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "6574",
+  "street": "Osterstraße 88",
+  "zip": "20257",
+  "city": "Hamburg",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-62805",
+  "date": "2026-05-12T10:15:00Z",
+  "customer_id": "C-36523",
+  "first": "Sabine",
+  "last": "Wagner",
+  "lines": [
+   [
+    1,
+    "Auflaufform Terra",
+    32.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Osterstraße 88",
+  "zip": "20257",
+  "city": "Hamburg",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-73317",
+  "date": "2024-03-27T08:52:00Z",
+  "customer_id": "C-19105",
+  "first": "Sabine",
+  "last": "Wagner",
+  "lines": [
+   [
+    2,
+    "Thermoskanne Polar",
+    27.5
+   ],
+   [
+    2,
+    "Handrührgerät Vita",
+    59.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Hellmuth-Etzold-Allee 20",
+  "zip": "60385",
+  "city": "Frankfurt am Main",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-67261",
+  "date": "2025-12-21T18:55:00Z",
+  "customer_id": "C-19105",
+  "first": "Sabine",
+  "last": "Wagner",
+  "lines": [
+   [
+    1,
+    "Handrührgerät Vita",
+    59.0
+   ],
+   [
+    2,
+    "Küchenwaage Libra",
+    24.9
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "7224",
+  "street": "Hellmuth-Etzold-Allee 20",
+  "zip": "60385",
+  "city": "Frankfurt am Main",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-83031",
+  "date": "2026-09-02T12:47:00Z",
+  "customer_id": "C-13169",
+  "first": "Thomas",
+  "last": "Müller",
+  "lines": [
+   [
+    1,
+    "Toaster Duo",
+    49.9
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Venloer Straße 210",
+  "zip": "50823",
+  "city": "Köln",
+  "status": "Reklamation"
+ },
+ {
+  "id": "A-67554",
+  "date": "2025-06-20T11:44:00Z",
+  "customer_id": "C-13169",
+  "first": "Thomas",
+  "last": "Müller",
+  "lines": [
+   [
+    1,
+    "Messerset Kiri",
+    89.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Venloer Straße 210",
+  "zip": "50823",
+  "city": "Köln",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-84342",
+  "date": "2025-07-04T08:28:00Z",
+  "customer_id": "C-13169",
+  "first": "Thomas",
+  "last": "Müller",
+  "lines": [
+   [
+    1,
+    "Kochlöffel-Set Holm",
+    14.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Venloer Straße 210",
+  "zip": "50823",
+  "city": "Köln",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-67090",
+  "date": "2025-06-04T10:52:00Z",
+  "customer_id": "C-33911",
+  "first": "Thomas",
+  "last": "Mueller",
+  "lines": [
+   [
+    1,
+    "Kochlöffel-Set Holm",
+    14.9
+   ],
+   [
+    1,
+    "Toaster Duo",
+    49.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Gülay-Weihmann-Weg 59",
+  "zip": "28215",
+  "city": "Bremen",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-65879",
+  "date": "2024-05-24T15:52:00Z",
+  "customer_id": "C-33911",
+  "first": "Thomas",
+  "last": "Mueller",
+  "lines": [
+   [
+    1,
+    "Auflaufform Terra",
+    32.0
+   ],
+   [
+    1,
+    "Thermoskanne Polar",
+    27.5
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Gülay-Weihmann-Weg 59",
+  "zip": "28215",
+  "city": "Bremen",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-88457",
+  "date": "2026-08-13T17:15:00Z",
+  "customer_id": "C-37177",
+  "first": "Jana",
+  "last": "Novak",
+  "lines": [
+   [
+    1,
+    "Handrührgerät Vita",
+    59.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Karl-Heine-Straße 55",
+  "zip": "04229",
+  "city": "Leipzig",
+  "status": "Reklamation"
+ },
+ {
+  "id": "A-69317",
+  "date": "2024-03-20T16:17:00Z",
+  "customer_id": "C-37177",
+  "first": "Jana",
+  "last": "Novak",
+  "lines": [
+   [
+    1,
+    "Glasbehälter-Set Clara",
+    34.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Karl-Heine-Straße 55",
+  "zip": "04229",
+  "city": "Leipzig",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-61683",
+  "date": "2025-08-12T09:26:00Z",
+  "customer_id": "C-37177",
+  "first": "Jana",
+  "last": "Novak",
+  "lines": [
+   [
+    1,
+    "Thermoskanne Polar",
+    27.5
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "2139",
+  "street": "Karl-Heine-Straße 55",
+  "zip": "04229",
+  "city": "Leipzig",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-73130",
+  "date": "2026-08-12T08:50:00Z",
+  "customer_id": "C-11501",
+  "first": "Lukas",
+  "last": "Fischer",
+  "lines": [
+   [
+    1,
+    "Vakuumierer Fresko",
+    89.9
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Türkenstraße 19",
+  "zip": "80799",
+  "city": "München",
+  "status": "Reklamation"
+ },
+ {
+  "id": "A-64888",
+  "date": "2024-05-23T09:41:00Z",
+  "customer_id": "C-11501",
+  "first": "Lukas",
+  "last": "Fischer",
+  "lines": [
+   [
+    1,
+    "Espressokocher Moka 6",
+    34.9
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "4814",
+  "street": "Türkenstraße 19",
+  "zip": "80799",
+  "city": "München",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-85049",
+  "date": "2024-09-01T15:11:00Z",
+  "customer_id": "C-11501",
+  "first": "Lukas",
+  "last": "Fischer",
+  "lines": [
+   [
+    1,
+    "Küchenwaage Libra",
+    24.9
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Türkenstraße 19",
+  "zip": "80799",
+  "city": "München",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-79533",
+  "date": "2026-01-17T11:50:00Z",
+  "customer_id": "C-38392",
+  "first": "Lukas",
+  "last": "Fischer",
+  "lines": [
+   [
+    2,
+    "Teekanne Yuki",
+    44.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Daniela-Löchel-Gasse 13",
+  "zip": "01097",
+  "city": "Dresden",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-74051",
+  "date": "2026-10-28T10:53:00Z",
+  "customer_id": "C-38392",
+  "first": "Lukas",
+  "last": "Fischer",
+  "lines": [
+   [
+    1,
+    "Toaster Duo",
+    49.9
+   ],
+   [
+    1,
+    "Vakuumierer Fresko",
+    89.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Daniela-Löchel-Gasse 13",
+  "zip": "01097",
+  "city": "Dresden",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-67859",
+  "date": "2026-08-08T09:10:00Z",
+  "customer_id": "C-15329",
+  "first": "Fatma",
+  "last": "Demir",
+  "lines": [
+   [
+    1,
+    "Brotbackautomat Kruste",
+    149.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Veringstraße 33",
+  "zip": "21107",
+  "city": "Hamburg",
+  "status": "Reklamation"
+ },
+ {
+  "id": "A-60087",
+  "date": "2024-06-25T09:37:00Z",
+  "customer_id": "C-15329",
+  "first": "Fatma",
+  "last": "Demir",
+  "lines": [
+   [
+    1,
+    "Wasserkocher Lumo",
+    39.9
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Veringstraße 33",
+  "zip": "21107",
+  "city": "Hamburg",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-67585",
+  "date": "2025-05-27T07:56:00Z",
+  "customer_id": "C-15329",
+  "first": "Fatma",
+  "last": "Demir",
+  "lines": [
+   [
+    1,
+    "Toaster Duo",
+    49.9
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "5374",
+  "street": "Veringstraße 33",
+  "zip": "21107",
+  "city": "Hamburg",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-88167",
+  "date": "2026-08-28T18:46:00Z",
+  "customer_id": "C-32997",
+  "first": "Peter",
+  "last": "Schulz",
+  "lines": [
+   [
+    1,
+    "Reiskocher Kome",
+    69.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Kastanienallee 12",
+  "zip": "10437",
+  "city": "Berlin",
+  "status": "Reklamation"
+ },
+ {
+  "id": "A-85815",
+  "date": "2025-02-26T11:40:00Z",
+  "customer_id": "C-32997",
+  "first": "Peter",
+  "last": "Schulz",
+  "lines": [
+   [
+    1,
+    "Espressokocher Moka 6",
+    34.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Kastanienallee 12",
+  "zip": "10437",
+  "city": "Berlin",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-81221",
+  "date": "2026-06-24T10:45:00Z",
+  "customer_id": "C-32997",
+  "first": "Peter",
+  "last": "Schulz",
+  "lines": [
+   [
+    1,
+    "Glasbehälter-Set Clara",
+    34.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Kastanienallee 12",
+  "zip": "10437",
+  "city": "Berlin",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-87087",
+  "date": "2025-06-21T16:35:00Z",
+  "customer_id": "C-33892",
+  "first": "Petra",
+  "last": "Schulz",
+  "lines": [
+   [
+    1,
+    "Brotbackautomat Kruste",
+    149.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Domenico-Harloff-Platz 32",
+  "zip": "12043",
+  "city": "Berlin",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-87008",
+  "date": "2025-04-27T15:04:00Z",
+  "customer_id": "C-33892",
+  "first": "Petra",
+  "last": "Schulz",
+  "lines": [
+   [
+    2,
+    "Salatschleuder Vento",
+    19.9
+   ],
+   [
+    1,
+    "Ersatzdichtung BlendPro",
+    9.9
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Domenico-Harloff-Platz 32",
+  "zip": "12043",
+  "city": "Berlin",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-62635",
+  "date": "2026-09-17T14:37:00Z",
+  "customer_id": "C-32433",
+  "first": "Emily",
+  "last": "Carter",
+  "lines": [
+   [
+    1,
+    "Milchaufschäumer Nube",
+    39.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Hein-Hoyer-Straße 7",
+  "zip": "20359",
+  "city": "Hamburg",
+  "status": "Reklamation"
+ },
+ {
+  "id": "A-68204",
+  "date": "2025-07-14T16:01:00Z",
+  "customer_id": "C-32433",
+  "first": "Emily",
+  "last": "Carter",
+  "lines": [
+   [
+    1,
+    "Teekanne Yuki",
+    44.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Hein-Hoyer-Straße 7",
+  "zip": "20359",
+  "city": "Hamburg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-82029",
+  "date": "2024-04-02T19:26:00Z",
+  "customer_id": "C-32433",
+  "first": "Emily",
+  "last": "Carter",
+  "lines": [
+   [
+    1,
+    "Küchenwaage Libra",
+    24.9
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "1525",
+  "street": "Hein-Hoyer-Straße 7",
+  "zip": "20359",
+  "city": "Hamburg",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-84781",
+  "date": "2026-08-04T19:44:00Z",
+  "customer_id": "C-36379",
+  "first": "Klara",
+  "last": "Zimmermann",
+  "lines": [
+   [
+    1,
+    "Küchenwaage Libra",
+    24.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Marktstraße 21",
+  "zip": "70372",
+  "city": "Stuttgart",
+  "status": "Reklamation"
+ },
+ {
+  "id": "A-74490",
+  "date": "2026-05-16T17:22:00Z",
+  "customer_id": "C-36379",
+  "first": "Klara",
+  "last": "Zimmermann",
+  "lines": [
+   [
+    1,
+    "Toaster Duo",
+    49.9
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "4456",
+  "street": "Marktstraße 21",
+  "zip": "70372",
+  "city": "Stuttgart",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-75401",
+  "date": "2026-04-03T08:51:00Z",
+  "customer_id": "C-36379",
+  "first": "Klara",
+  "last": "Zimmermann",
+  "lines": [
+   [
+    1,
+    "Teekanne Yuki",
+    44.0
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "4456",
+  "street": "Marktstraße 21",
+  "zip": "70372",
+  "city": "Stuttgart",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-81958",
+  "date": "2026-09-02T12:39:00Z",
+  "customer_id": "C-39921",
+  "first": "Jörg",
+  "last": "Krüger",
+  "lines": [
+   [
+    1,
+    "Pfannenset Alto",
+    79.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Limmerstraße 64",
+  "zip": "30449",
+  "city": "Hannover",
+  "status": "Reklamation"
+ },
+ {
+  "id": "A-82730",
+  "date": "2025-07-26T13:58:00Z",
+  "customer_id": "C-39921",
+  "first": "Jörg",
+  "last": "Krüger",
+  "lines": [
+   [
+    1,
+    "Handrührgerät Vita",
+    59.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Limmerstraße 64",
+  "zip": "30449",
+  "city": "Hannover",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-74903",
+  "date": "2026-07-03T07:05:00Z",
+  "customer_id": "C-39921",
+  "first": "Jörg",
+  "last": "Krüger",
+  "lines": [
+   [
+    1,
+    "Schneidebrett Eiche",
+    29.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Limmerstraße 64",
+  "zip": "30449",
+  "city": "Hannover",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-68270",
+  "date": "2024-05-24T10:52:00Z",
+  "customer_id": "C-38989",
+  "first": "Joerg",
+  "last": "Krueger",
+  "lines": [
+   [
+    1,
+    "Ersatzdichtung BlendPro",
+    9.9
+   ],
+   [
+    2,
+    "Pfannenset Alto",
+    79.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Camilla-Gumprich-Allee 83",
+  "zip": "24143",
+  "city": "Kiel",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-71854",
+  "date": "2026-07-02T09:23:00Z",
+  "customer_id": "C-38989",
+  "first": "Joerg",
+  "last": "Krueger",
+  "lines": [
+   [
+    1,
+    "Wasserkocher Lumo",
+    39.9
+   ],
+   [
+    1,
+    "Salatschleuder Vento",
+    19.9
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "5040",
+  "street": "Camilla-Gumprich-Allee 83",
+  "zip": "24143",
+  "city": "Kiel",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-75883",
+  "date": "2026-09-12T18:53:00Z",
+  "customer_id": "C-34411",
+  "first": "Mia",
+  "last": "Wolff",
+  "lines": [
+   [
+    1,
+    "Teekanne Yuki",
+    44.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Bilker Allee 90",
+  "zip": "40223",
+  "city": "Düsseldorf",
+  "status": "Reklamation"
+ },
+ {
+  "id": "A-65189",
+  "date": "2025-03-07T18:39:00Z",
+  "customer_id": "C-34411",
+  "first": "Mia",
+  "last": "Wolff",
+  "lines": [
+   [
+    1,
+    "Auflaufform Terra",
+    32.0
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "8019",
+  "street": "Bilker Allee 90",
+  "zip": "40223",
+  "city": "Düsseldorf",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-63054",
+  "date": "2026-07-06T13:25:00Z",
+  "customer_id": "C-34411",
+  "first": "Mia",
+  "last": "Wolff",
+  "lines": [
+   [
+    1,
+    "Auflaufform Terra",
+    32.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Bilker Allee 90",
+  "zip": "40223",
+  "city": "Düsseldorf",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-75120",
+  "date": "2025-05-28T15:23:00Z",
+  "customer_id": "C-39419",
+  "first": "Julia",
+  "last": "Krause",
+  "lines": [
+   [
+    1,
+    "Wasserkocher Lumo",
+    39.9
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Mühlenkamp 8",
+  "zip": "22301",
+  "city": "Hamburg",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-68959",
+  "date": "2025-10-17T10:07:00Z",
+  "customer_id": "C-26171",
+  "first": "Michael",
+  "last": "Okafor",
+  "lines": [
+   [
+    1,
+    "Schneidebrett Eiche",
+    29.0
+   ],
+   [
+    2,
+    "Wasserkocher Lumo",
+    39.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Bahrenfelder Straße 52",
+  "zip": "22763",
+  "city": "Hamburg",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-76654",
+  "date": "2025-08-10T19:28:00Z",
+  "customer_id": "C-29543",
+  "first": "Linh",
+  "last": "Nguyen",
+  "lines": [
+   [
+    1,
+    "Brotbackautomat Kruste",
+    149.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Hufnerstraße 17",
+  "zip": "22305",
+  "city": "Hamburg",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-68754",
+  "date": "2024-10-17T14:02:00Z",
+  "customer_id": "C-32291",
+  "first": "Friedlinde",
+  "last": "Tintzmann",
+  "lines": [
+   [
+    1,
+    "Küchenwaage Libra",
+    24.9
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Hartmannstraße 93",
+  "zip": "01309",
+  "city": "Dresden",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-75870",
+  "date": "2024-12-19T18:28:00Z",
+  "customer_id": "C-24867",
+  "first": "Damaris",
+  "last": "Holsten",
+  "lines": [
+   [
+    2,
+    "Messerset Kiri",
+    89.0
+   ],
+   [
+    2,
+    "Thermoskanne Polar",
+    27.5
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "2743",
+  "street": "Katy-Freudenberger-Allee 1",
+  "zip": "30163",
+  "city": "Hannover",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-78736",
+  "date": "2025-10-14T13:19:00Z",
+  "customer_id": "C-26635",
+  "first": "Sigismund",
+  "last": "Karge",
+  "lines": [
+   [
+    1,
+    "Handrührgerät Vita",
+    59.0
+   ],
+   [
+    1,
+    "Reiskocher Kome",
+    69.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Försterplatz 78",
+  "zip": "50733",
+  "city": "Köln",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-85965",
+  "date": "2026-04-20T16:46:00Z",
+  "customer_id": "C-10638",
+  "first": "Vanessa",
+  "last": "Wiek",
+  "lines": [
+   [
+    1,
+    "Schneidebrett Eiche",
+    29.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Dobesgasse 15",
+  "zip": "50937",
+  "city": "Köln",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-88498",
+  "date": "2024-03-24T18:11:00Z",
+  "customer_id": "C-34923",
+  "first": "Raimund",
+  "last": "Dietz",
+  "lines": [
+   [
+    1,
+    "Salatschleuder Vento",
+    19.9
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Kaulstr. 69",
+  "zip": "60594",
+  "city": "Frankfurt am Main",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-73434",
+  "date": "2025-08-08T16:28:00Z",
+  "customer_id": "C-27671",
+  "first": "Josef",
+  "last": "Beyer",
+  "lines": [
+   [
+    2,
+    "Brotbackautomat Kruste",
+    149.0
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "7118",
+  "street": "Reisinggasse 97",
+  "zip": "30163",
+  "city": "Hannover",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-73024",
+  "date": "2026-10-30T18:46:00Z",
+  "customer_id": "C-13965",
+  "first": "Xenia",
+  "last": "Kostolzin",
+  "lines": [
+   [
+    2,
+    "Messerset Kiri",
+    89.0
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "4770",
+  "street": "Birgid-Hornig-Allee 32",
+  "zip": "28209",
+  "city": "Bremen",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-88586",
+  "date": "2026-11-06T17:23:00Z",
+  "customer_id": "C-33194",
+  "first": "Elli",
+  "last": "Klotz",
+  "lines": [
+   [
+    1,
+    "Vakuumierer Fresko",
+    89.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Ida-Bohnbach-Gasse 81",
+  "zip": "22305",
+  "city": "Hamburg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-67454",
+  "date": "2026-01-19T09:32:00Z",
+  "customer_id": "C-31921",
+  "first": "Gesche",
+  "last": "Heidrich",
+  "lines": [
+   [
+    1,
+    "Reiskocher Kome",
+    69.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Budigallee 63",
+  "zip": "81667",
+  "city": "München",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-69812",
+  "date": "2025-05-30T12:32:00Z",
+  "customer_id": "C-16239",
+  "first": "Holger",
+  "last": "Ditschlerin",
+  "lines": [
+   [
+    1,
+    "BlendPro 900 Standmixer",
+    129.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Holstenstraße 13",
+  "zip": "60594",
+  "city": "Frankfurt am Main",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-74112",
+  "date": "2024-11-20T09:26:00Z",
+  "customer_id": "C-31412",
+  "first": "Evi",
+  "last": "Knappe",
+  "lines": [
+   [
+    2,
+    "Handrührgerät Vita",
+    59.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Pavel-Klapp-Platz 83",
+  "zip": "22301",
+  "city": "Hamburg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-79971",
+  "date": "2026-02-15T17:54:00Z",
+  "customer_id": "C-24700",
+  "first": "Grete",
+  "last": "Hethur",
+  "lines": [
+   [
+    2,
+    "Vakuumierer Fresko",
+    89.9
+   ],
+   [
+    1,
+    "Handrührgerät Vita",
+    59.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Eileen-Schuster-Platz 18",
+  "zip": "10585",
+  "city": "Berlin",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-75059",
+  "date": "2026-01-16T12:52:00Z",
+  "customer_id": "C-11657",
+  "first": "Antoinette",
+  "last": "Vollbrecht",
+  "lines": [
+   [
+    1,
+    "Auflaufform Terra",
+    32.0
+   ],
+   [
+    1,
+    "Salatschleuder Vento",
+    19.9
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Gottlieb-Misicher-Straße 84",
+  "zip": "01309",
+  "city": "Dresden",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-69802",
+  "date": "2026-03-21T08:18:00Z",
+  "customer_id": "C-17004",
+  "first": "Juri",
+  "last": "Schwital",
+  "lines": [
+   [
+    1,
+    "Kochlöffel-Set Holm",
+    14.9
+   ],
+   [
+    1,
+    "Salatschleuder Vento",
+    19.9
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Hedy-Junk-Gasse 111",
+  "zip": "60594",
+  "city": "Frankfurt am Main",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-72496",
+  "date": "2025-05-01T07:22:00Z",
+  "customer_id": "C-23861",
+  "first": "Hermann",
+  "last": "Beckmann",
+  "lines": [
+   [
+    1,
+    "Toaster Duo",
+    49.9
+   ],
+   [
+    1,
+    "Küchenwaage Libra",
+    24.9
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Kühnertring 90",
+  "zip": "40479",
+  "city": "Düsseldorf",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-88346",
+  "date": "2025-02-21T16:26:00Z",
+  "customer_id": "C-11643",
+  "first": "Celal",
+  "last": "Hahn",
+  "lines": [
+   [
+    2,
+    "Vakuumierer Fresko",
+    89.9
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "2312",
+  "street": "Hahnweg 75",
+  "zip": "50937",
+  "city": "Köln",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-67176",
+  "date": "2026-11-01T08:47:00Z",
+  "customer_id": "C-12226",
+  "first": "Alice",
+  "last": "Kroker",
+  "lines": [
+   [
+    1,
+    "Vakuumierer Fresko",
+    89.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Fechnerring 87",
+  "zip": "22763",
+  "city": "Hamburg",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-81179",
+  "date": "2026-08-18T12:04:00Z",
+  "customer_id": "C-12686",
+  "first": "Fredo",
+  "last": "Hentschel",
+  "lines": [
+   [
+    2,
+    "Küchenwaage Libra",
+    24.9
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Weinholdstr. 54",
+  "zip": "22301",
+  "city": "Hamburg",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-64306",
+  "date": "2024-11-28T10:20:00Z",
+  "customer_id": "C-32009",
+  "first": "Stanislaw",
+  "last": "Säuberlich",
+  "lines": [
+   [
+    1,
+    "Küchenwaage Libra",
+    24.9
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Klotzplatz 83",
+  "zip": "70197",
+  "city": "Stuttgart",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-85772",
+  "date": "2026-03-19T19:35:00Z",
+  "customer_id": "C-12400",
+  "first": "Frederik",
+  "last": "Pechel",
+  "lines": [
+   [
+    1,
+    "Teekanne Yuki",
+    44.0
+   ],
+   [
+    1,
+    "Wasserkocher Lumo",
+    39.9
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "2127",
+  "street": "Conradiallee 69",
+  "zip": "90443",
+  "city": "Nürnberg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-84463",
+  "date": "2025-11-08T19:34:00Z",
+  "customer_id": "C-15169",
+  "first": "Bekir",
+  "last": "Dörschner",
+  "lines": [
+   [
+    1,
+    "Ersatzdichtung BlendPro",
+    9.9
+   ],
+   [
+    1,
+    "Salatschleuder Vento",
+    19.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Erna-Freudenberger-Allee 57",
+  "zip": "04277",
+  "city": "Leipzig",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-71985",
+  "date": "2026-06-12T08:51:00Z",
+  "customer_id": "C-31737",
+  "first": "Sigfried",
+  "last": "Schenk",
+  "lines": [
+   [
+    1,
+    "Pfannenset Alto",
+    79.0
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "3546",
+  "street": "Raymond-Kranz-Weg 14",
+  "zip": "01309",
+  "city": "Dresden",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-72077",
+  "date": "2026-03-03T07:55:00Z",
+  "customer_id": "C-21235",
+  "first": "Volkmar",
+  "last": "Rädel",
+  "lines": [
+   [
+    1,
+    "Toaster Duo",
+    49.9
+   ],
+   [
+    1,
+    "Pfannenset Alto",
+    79.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Röhrdanzallee 27",
+  "zip": "10585",
+  "city": "Berlin",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-88974",
+  "date": "2025-11-25T08:22:00Z",
+  "customer_id": "C-11444",
+  "first": "Theresa",
+  "last": "Atzler",
+  "lines": [
+   [
+    1,
+    "Vakuumierer Fresko",
+    89.9
+   ],
+   [
+    2,
+    "Handrührgerät Vita",
+    59.0
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "8239",
+  "street": "Hanny-Reising-Ring 1",
+  "zip": "30163",
+  "city": "Hannover",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-61485",
+  "date": "2024-07-29T10:34:00Z",
+  "customer_id": "C-10316",
+  "first": "Kristine",
+  "last": "Segebahn",
+  "lines": [
+   [
+    2,
+    "Küchenwaage Libra",
+    24.9
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Dowergring 15",
+  "zip": "30163",
+  "city": "Hannover",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-64445",
+  "date": "2024-08-01T14:47:00Z",
+  "customer_id": "C-14176",
+  "first": "Sylvio",
+  "last": "Franke",
+  "lines": [
+   [
+    2,
+    "Salatschleuder Vento",
+    19.9
+   ],
+   [
+    1,
+    "Milchaufschäumer Nube",
+    39.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Adlerweg 6",
+  "zip": "10245",
+  "city": "Berlin",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-73373",
+  "date": "2025-03-02T12:55:00Z",
+  "customer_id": "C-13368",
+  "first": "Pauline",
+  "last": "Tschentscher",
+  "lines": [
+   [
+    1,
+    "BlendPro 900 Standmixer",
+    129.0
+   ],
+   [
+    2,
+    "Milchaufschäumer Nube",
+    39.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Ottoallee 46",
+  "zip": "81667",
+  "city": "München",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-82468",
+  "date": "2024-12-20T08:34:00Z",
+  "customer_id": "C-10812",
+  "first": "Siglinde",
+  "last": "Döring",
+  "lines": [
+   [
+    1,
+    "Thermoskanne Polar",
+    27.5
+   ],
+   [
+    2,
+    "Milchaufschäumer Nube",
+    39.0
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "5065",
+  "street": "Schwitalstr. 23",
+  "zip": "12047",
+  "city": "Berlin",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-63003",
+  "date": "2025-08-01T10:07:00Z",
+  "customer_id": "C-38579",
+  "first": "Eileen",
+  "last": "Gumprich",
+  "lines": [
+   [
+    1,
+    "Wasserkocher Lumo",
+    39.9
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Peter-Michael-Wiek-Platz 5",
+  "zip": "21073",
+  "city": "Hamburg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-85787",
+  "date": "2025-02-25T12:49:00Z",
+  "customer_id": "C-10775",
+  "first": "Auguste",
+  "last": "Wulff",
+  "lines": [
+   [
+    1,
+    "Brotbackautomat Kruste",
+    149.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Dorina-Junitz-Straße 85",
+  "zip": "81667",
+  "city": "München",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-85842",
+  "date": "2026-06-18T11:41:00Z",
+  "customer_id": "C-32266",
+  "first": "Ali",
+  "last": "Dowerg",
+  "lines": [
+   [
+    1,
+    "Kochlöffel-Set Holm",
+    14.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Jäntschplatz 108",
+  "zip": "28209",
+  "city": "Bremen",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-63602",
+  "date": "2025-03-05T16:43:00Z",
+  "customer_id": "C-13552",
+  "first": "Bogdan",
+  "last": "Hendriks",
+  "lines": [
+   [
+    1,
+    "Espressokocher Moka 6",
+    34.9
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "9379",
+  "street": "Detlev-Wagenknecht-Straße 77",
+  "zip": "81369",
+  "city": "München",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-60517",
+  "date": "2025-12-14T15:32:00Z",
+  "customer_id": "C-18346",
+  "first": "Margita",
+  "last": "Bohnbach",
+  "lines": [
+   [
+    1,
+    "Kochlöffel-Set Holm",
+    14.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Fernando-Sorgatz-Straße 6",
+  "zip": "90443",
+  "city": "Nürnberg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-84433",
+  "date": "2026-05-07T16:53:00Z",
+  "customer_id": "C-20819",
+  "first": "Trude",
+  "last": "Rogner",
+  "lines": [
+   [
+    2,
+    "Schneidebrett Eiche",
+    29.0
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "9308",
+  "street": "Joseph-Rädel-Weg 80",
+  "zip": "22763",
+  "city": "Hamburg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-74811",
+  "date": "2026-02-10T17:03:00Z",
+  "customer_id": "C-23185",
+  "first": "Sigmar",
+  "last": "Hahn",
+  "lines": [
+   [
+    1,
+    "Vakuumierer Fresko",
+    89.9
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "7211",
+  "street": "Ingried-Jockel-Straße 90",
+  "zip": "30163",
+  "city": "Hannover",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-61993",
+  "date": "2024-06-23T08:55:00Z",
+  "customer_id": "C-28648",
+  "first": "Grit",
+  "last": "Seip",
+  "lines": [
+   [
+    1,
+    "Pfannenset Alto",
+    79.0
+   ],
+   [
+    2,
+    "Reiskocher Kome",
+    69.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Mangoldstr. 39",
+  "zip": "12047",
+  "city": "Berlin",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-79932",
+  "date": "2026-10-26T17:14:00Z",
+  "customer_id": "C-24476",
+  "first": "Ivo",
+  "last": "Hecker",
+  "lines": [
+   [
+    1,
+    "Brotbackautomat Kruste",
+    149.0
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "3780",
+  "street": "Mijo-Bärer-Weg 57",
+  "zip": "50937",
+  "city": "Köln",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-77968",
+  "date": "2024-08-02T19:38:00Z",
+  "customer_id": "C-31753",
+  "first": "Birte",
+  "last": "Hein",
+  "lines": [
+   [
+    1,
+    "Pfannenset Alto",
+    79.0
+   ],
+   [
+    2,
+    "Vakuumierer Fresko",
+    89.9
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Ahmed-Boucsein-Allee 82",
+  "zip": "50733",
+  "city": "Köln",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-63749",
+  "date": "2025-12-03T12:05:00Z",
+  "customer_id": "C-11514",
+  "first": "Eva",
+  "last": "Bonbach",
+  "lines": [
+   [
+    2,
+    "Reiskocher Kome",
+    69.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Cengiz-Beckmann-Ring 32",
+  "zip": "10245",
+  "city": "Berlin",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-73065",
+  "date": "2025-10-03T09:57:00Z",
+  "customer_id": "C-23095",
+  "first": "Christos",
+  "last": "Pieper",
+  "lines": [
+   [
+    2,
+    "Ersatzdichtung BlendPro",
+    9.9
+   ],
+   [
+    1,
+    "Messerset Kiri",
+    89.0
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "2746",
+  "street": "Karl-Heinrich-Staude-Straße 32",
+  "zip": "70197",
+  "city": "Stuttgart",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-75540",
+  "date": "2025-12-31T08:31:00Z",
+  "customer_id": "C-36349",
+  "first": "Heinz",
+  "last": "Reuter",
+  "lines": [
+   [
+    1,
+    "Brotbackautomat Kruste",
+    149.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Isabel-Rudolph-Weg 90",
+  "zip": "81667",
+  "city": "München",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-84208",
+  "date": "2025-11-29T12:03:00Z",
+  "customer_id": "C-27404",
+  "first": "Wilfried",
+  "last": "Henk",
+  "lines": [
+   [
+    1,
+    "Espressokocher Moka 6",
+    34.9
+   ],
+   [
+    1,
+    "Thermoskanne Polar",
+    27.5
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Ladeckplatz 72",
+  "zip": "40479",
+  "city": "Düsseldorf",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-84585",
+  "date": "2026-08-15T15:21:00Z",
+  "customer_id": "C-39399",
+  "first": "Dominik",
+  "last": "Dietz",
+  "lines": [
+   [
+    1,
+    "BlendPro 900 Standmixer",
+    129.0
+   ],
+   [
+    1,
+    "Küchenwaage Libra",
+    24.9
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Klappstraße 21",
+  "zip": "01309",
+  "city": "Dresden",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-65070",
+  "date": "2025-05-07T16:46:00Z",
+  "customer_id": "C-30537",
+  "first": "Salvatore",
+  "last": "Mosemann",
+  "lines": [
+   [
+    1,
+    "Handrührgerät Vita",
+    59.0
+   ],
+   [
+    1,
+    "Ersatzdichtung BlendPro",
+    9.9
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Gundel-Söding-Allee 31",
+  "zip": "28209",
+  "city": "Bremen",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-86451",
+  "date": "2024-12-06T11:23:00Z",
+  "customer_id": "C-14534",
+  "first": "Eckard",
+  "last": "Bolander",
+  "lines": [
+   [
+    1,
+    "Thermoskanne Polar",
+    27.5
+   ],
+   [
+    1,
+    "Vakuumierer Fresko",
+    89.9
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Vogtring 20",
+  "zip": "01309",
+  "city": "Dresden",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-84982",
+  "date": "2026-07-28T17:58:00Z",
+  "customer_id": "C-25267",
+  "first": "Luka",
+  "last": "Dörr",
+  "lines": [
+   [
+    1,
+    "Messerset Kiri",
+    89.0
+   ],
+   [
+    1,
+    "Milchaufschäumer Nube",
+    39.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Hans-Joachim-Grein Groth-Weg 54",
+  "zip": "50937",
+  "city": "Köln",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-62280",
+  "date": "2026-06-03T10:49:00Z",
+  "customer_id": "C-25629",
+  "first": "Tobias",
+  "last": "Etzold",
+  "lines": [
+   [
+    1,
+    "Wasserkocher Lumo",
+    39.9
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Gnatzring 1",
+  "zip": "90443",
+  "city": "Nürnberg",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-73757",
+  "date": "2026-07-30T16:25:00Z",
+  "customer_id": "C-17226",
+  "first": "Vincenzo",
+  "last": "Hering",
+  "lines": [
+   [
+    1,
+    "Messerset Kiri",
+    89.0
+   ],
+   [
+    1,
+    "Glasbehälter-Set Clara",
+    34.0
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "6507",
+  "street": "Thorsten-Rogner-Gasse 63",
+  "zip": "01309",
+  "city": "Dresden",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-88945",
+  "date": "2024-07-05T11:34:00Z",
+  "customer_id": "C-15408",
+  "first": "Bernard",
+  "last": "Siering",
+  "lines": [
+   [
+    1,
+    "Espressokocher Moka 6",
+    34.9
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Wenke-Davids-Platz 108",
+  "zip": "70197",
+  "city": "Stuttgart",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-81690",
+  "date": "2025-01-29T19:59:00Z",
+  "customer_id": "C-31061",
+  "first": "Guido",
+  "last": "Ladeck",
+  "lines": [
+   [
+    2,
+    "Schneidebrett Eiche",
+    29.0
+   ],
+   [
+    2,
+    "Vakuumierer Fresko",
+    89.9
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "6363",
+  "street": "Nergerplatz 55",
+  "zip": "22305",
+  "city": "Hamburg",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-63729",
+  "date": "2024-05-10T10:16:00Z",
+  "customer_id": "C-34943",
+  "first": "Nina",
+  "last": "Kühnert",
+  "lines": [
+   [
+    1,
+    "Reiskocher Kome",
+    69.0
+   ],
+   [
+    2,
+    "Ersatzdichtung BlendPro",
+    9.9
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "5133",
+  "street": "Grzegorz-Kramer-Gasse 113",
+  "zip": "50937",
+  "city": "Köln",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-79638",
+  "date": "2025-01-23T19:22:00Z",
+  "customer_id": "C-34544",
+  "first": "Reinhart",
+  "last": "Hettner",
+  "lines": [
+   [
+    1,
+    "Auflaufform Terra",
+    32.0
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "1659",
+  "street": "Hörlestraße 70",
+  "zip": "60594",
+  "city": "Frankfurt am Main",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-85040",
+  "date": "2025-12-29T09:58:00Z",
+  "customer_id": "C-37499",
+  "first": "Hermine",
+  "last": "Wagenknecht",
+  "lines": [
+   [
+    1,
+    "Küchenwaage Libra",
+    24.9
+   ],
+   [
+    1,
+    "Messerset Kiri",
+    89.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Försterplatz 3",
+  "zip": "81667",
+  "city": "München",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-72458",
+  "date": "2025-11-07T18:53:00Z",
+  "customer_id": "C-15498",
+  "first": "Konrad",
+  "last": "Harloff",
+  "lines": [
+   [
+    1,
+    "Teekanne Yuki",
+    44.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Clarissa-Wähner-Weg 78",
+  "zip": "81369",
+  "city": "München",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-74294",
+  "date": "2026-08-12T13:51:00Z",
+  "customer_id": "C-33429",
+  "first": "Burghard",
+  "last": "Weinhold",
+  "lines": [
+   [
+    1,
+    "Salatschleuder Vento",
+    19.9
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "2669",
+  "street": "Bohlandergasse 26",
+  "zip": "70197",
+  "city": "Stuttgart",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-73252",
+  "date": "2024-11-22T19:53:00Z",
+  "customer_id": "C-29674",
+  "first": "Alma",
+  "last": "Radisch",
+  "lines": [
+   [
+    2,
+    "Küchenwaage Libra",
+    24.9
+   ],
+   [
+    1,
+    "Ersatzdichtung BlendPro",
+    9.9
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "8018",
+  "street": "Björn-Pechel-Gasse 104",
+  "zip": "50733",
+  "city": "Köln",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-87263",
+  "date": "2026-09-01T13:42:00Z",
+  "customer_id": "C-13368",
+  "first": "Pauline",
+  "last": "Tschentscher",
+  "lines": [
+   [
+    1,
+    "Brotbackautomat Kruste",
+    149.0
+   ],
+   [
+    1,
+    "Reiskocher Kome",
+    69.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Ottoallee 46",
+  "zip": "81667",
+  "city": "München",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-72968",
+  "date": "2026-05-03T17:11:00Z",
+  "customer_id": "C-26635",
+  "first": "Sigismund",
+  "last": "Karge",
+  "lines": [
+   [
+    1,
+    "Messerset Kiri",
+    89.0
+   ],
+   [
+    1,
+    "Handrührgerät Vita",
+    59.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Försterplatz 78",
+  "zip": "50733",
+  "city": "Köln",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-76710",
+  "date": "2025-03-03T08:44:00Z",
+  "customer_id": "C-32266",
+  "first": "Ali",
+  "last": "Dowerg",
+  "lines": [
+   [
+    1,
+    "Milchaufschäumer Nube",
+    39.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Jäntschplatz 108",
+  "zip": "28209",
+  "city": "Bremen",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-66464",
+  "date": "2024-12-01T19:29:00Z",
+  "customer_id": "C-17004",
+  "first": "Juri",
+  "last": "Schwital",
+  "lines": [
+   [
+    1,
+    "Vakuumierer Fresko",
+    89.9
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Hedy-Junk-Gasse 111",
+  "zip": "60594",
+  "city": "Frankfurt am Main",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-75202",
+  "date": "2026-01-13T08:32:00Z",
+  "customer_id": "C-38579",
+  "first": "Eileen",
+  "last": "Gumprich",
+  "lines": [
+   [
+    1,
+    "Toaster Duo",
+    49.9
+   ],
+   [
+    1,
+    "Vakuumierer Fresko",
+    89.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Peter-Michael-Wiek-Platz 5",
+  "zip": "21073",
+  "city": "Hamburg",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-80689",
+  "date": "2025-06-26T14:50:00Z",
+  "customer_id": "C-14176",
+  "first": "Sylvio",
+  "last": "Franke",
+  "lines": [
+   [
+    1,
+    "Kochlöffel-Set Holm",
+    14.9
+   ],
+   [
+    1,
+    "Toaster Duo",
+    49.9
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Adlerweg 6",
+  "zip": "10245",
+  "city": "Berlin",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-61864",
+  "date": "2026-08-19T15:14:00Z",
+  "customer_id": "C-29543",
+  "first": "Linh",
+  "last": "Nguyen",
+  "lines": [
+   [
+    1,
+    "Küchenwaage Libra",
+    24.9
+   ],
+   [
+    2,
+    "Brotbackautomat Kruste",
+    149.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Hufnerstraße 17",
+  "zip": "22305",
+  "city": "Hamburg",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-61344",
+  "date": "2024-06-05T14:49:00Z",
+  "customer_id": "C-33429",
+  "first": "Burghard",
+  "last": "Weinhold",
+  "lines": [
+   [
+    1,
+    "Toaster Duo",
+    49.9
+   ],
+   [
+    2,
+    "Gusseisentopf Ferro 24",
+    119.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Bohlandergasse 26",
+  "zip": "70197",
+  "city": "Stuttgart",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-89462",
+  "date": "2026-01-10T14:48:00Z",
+  "customer_id": "C-15408",
+  "first": "Bernard",
+  "last": "Siering",
+  "lines": [
+   [
+    1,
+    "Brotbackautomat Kruste",
+    149.0
+   ],
+   [
+    1,
+    "Teekanne Yuki",
+    44.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Wenke-Davids-Platz 108",
+  "zip": "70197",
+  "city": "Stuttgart",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-79982",
+  "date": "2025-10-23T13:56:00Z",
+  "customer_id": "C-32266",
+  "first": "Ali",
+  "last": "Dowerg",
+  "lines": [
+   [
+    1,
+    "Milchaufschäumer Nube",
+    39.0
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "3925",
+  "street": "Jäntschplatz 108",
+  "zip": "28209",
+  "city": "Bremen",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-79591",
+  "date": "2025-07-26T08:45:00Z",
+  "customer_id": "C-36349",
+  "first": "Heinz",
+  "last": "Reuter",
+  "lines": [
+   [
+    1,
+    "Wasserkocher Lumo",
+    39.9
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Isabel-Rudolph-Weg 90",
+  "zip": "81667",
+  "city": "München",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-72666",
+  "date": "2026-08-23T17:06:00Z",
+  "customer_id": "C-36349",
+  "first": "Heinz",
+  "last": "Reuter",
+  "lines": [
+   [
+    1,
+    "Kochlöffel-Set Holm",
+    14.9
+   ],
+   [
+    1,
+    "Vakuumierer Fresko",
+    89.9
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Isabel-Rudolph-Weg 90",
+  "zip": "81667",
+  "city": "München",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-71462",
+  "date": "2026-07-17T13:07:00Z",
+  "customer_id": "C-29674",
+  "first": "Alma",
+  "last": "Radisch",
+  "lines": [
+   [
+    1,
+    "Wasserkocher Lumo",
+    39.9
+   ],
+   [
+    1,
+    "Pfannenset Alto",
+    79.0
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "8018",
+  "street": "Björn-Pechel-Gasse 104",
+  "zip": "50733",
+  "city": "Köln",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-70763",
+  "date": "2026-04-29T12:49:00Z",
+  "customer_id": "C-17226",
+  "first": "Vincenzo",
+  "last": "Hering",
+  "lines": [
+   [
+    1,
+    "Teekanne Yuki",
+    44.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Thorsten-Rogner-Gasse 63",
+  "zip": "01309",
+  "city": "Dresden",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-70120",
+  "date": "2024-12-24T10:28:00Z",
+  "customer_id": "C-15169",
+  "first": "Bekir",
+  "last": "Dörschner",
+  "lines": [
+   [
+    1,
+    "Gusseisentopf Ferro 24",
+    119.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Erna-Freudenberger-Allee 57",
+  "zip": "04277",
+  "city": "Leipzig",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-62528",
+  "date": "2026-09-14T13:57:00Z",
+  "customer_id": "C-13965",
+  "first": "Xenia",
+  "last": "Kostolzin",
+  "lines": [
+   [
+    1,
+    "Ersatzdichtung BlendPro",
+    9.9
+   ],
+   [
+    1,
+    "Teekanne Yuki",
+    44.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Birgid-Hornig-Allee 32",
+  "zip": "28209",
+  "city": "Bremen",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-65925",
+  "date": "2025-09-17T17:03:00Z",
+  "customer_id": "C-33194",
+  "first": "Elli",
+  "last": "Klotz",
+  "lines": [
+   [
+    1,
+    "Salatschleuder Vento",
+    19.9
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Ida-Bohnbach-Gasse 81",
+  "zip": "22305",
+  "city": "Hamburg",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-74555",
+  "date": "2024-12-27T12:26:00Z",
+  "customer_id": "C-11657",
+  "first": "Antoinette",
+  "last": "Vollbrecht",
+  "lines": [
+   [
+    1,
+    "Salatschleuder Vento",
+    19.9
+   ],
+   [
+    1,
+    "Handrührgerät Vita",
+    59.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Gottlieb-Misicher-Straße 84",
+  "zip": "01309",
+  "city": "Dresden",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-74437",
+  "date": "2026-09-26T09:29:00Z",
+  "customer_id": "C-20819",
+  "first": "Trude",
+  "last": "Rogner",
+  "lines": [
+   [
+    2,
+    "Küchenwaage Libra",
+    24.9
+   ],
+   [
+    1,
+    "Pfannenset Alto",
+    79.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Joseph-Rädel-Weg 80",
+  "zip": "22763",
+  "city": "Hamburg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-81010",
+  "date": "2024-07-09T19:05:00Z",
+  "customer_id": "C-32291",
+  "first": "Friedlinde",
+  "last": "Tintzmann",
+  "lines": [
+   [
+    1,
+    "Milchaufschäumer Nube",
+    39.0
+   ],
+   [
+    1,
+    "Thermoskanne Polar",
+    27.5
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "6573",
+  "street": "Hartmannstraße 93",
+  "zip": "01309",
+  "city": "Dresden",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-74723",
+  "date": "2026-01-30T12:16:00Z",
+  "customer_id": "C-23861",
+  "first": "Hermann",
+  "last": "Beckmann",
+  "lines": [
+   [
+    1,
+    "Reiskocher Kome",
+    69.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Kühnertring 90",
+  "zip": "40479",
+  "city": "Düsseldorf",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-61745",
+  "date": "2025-10-04T10:45:00Z",
+  "customer_id": "C-11444",
+  "first": "Theresa",
+  "last": "Atzler",
+  "lines": [
+   [
+    1,
+    "Teekanne Yuki",
+    44.0
+   ],
+   [
+    2,
+    "Milchaufschäumer Nube",
+    39.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Hanny-Reising-Ring 1",
+  "zip": "30163",
+  "city": "Hannover",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-63246",
+  "date": "2024-10-02T19:33:00Z",
+  "customer_id": "C-12686",
+  "first": "Fredo",
+  "last": "Hentschel",
+  "lines": [
+   [
+    1,
+    "Espressokocher Moka 6",
+    34.9
+   ],
+   [
+    1,
+    "Wasserkocher Lumo",
+    39.9
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Weinholdstr. 54",
+  "zip": "22301",
+  "city": "Hamburg",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-74699",
+  "date": "2025-01-30T09:11:00Z",
+  "customer_id": "C-10812",
+  "first": "Siglinde",
+  "last": "Döring",
+  "lines": [
+   [
+    1,
+    "Brotbackautomat Kruste",
+    149.0
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "5065",
+  "street": "Schwitalstr. 23",
+  "zip": "12047",
+  "city": "Berlin",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-79951",
+  "date": "2024-05-14T10:13:00Z",
+  "customer_id": "C-30537",
+  "first": "Salvatore",
+  "last": "Mosemann",
+  "lines": [
+   [
+    1,
+    "Ersatzdichtung BlendPro",
+    9.9
+   ],
+   [
+    1,
+    "Küchenwaage Libra",
+    24.9
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Gundel-Söding-Allee 31",
+  "zip": "28209",
+  "city": "Bremen",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-86014",
+  "date": "2024-10-10T11:55:00Z",
+  "customer_id": "C-31753",
+  "first": "Birte",
+  "last": "Hein",
+  "lines": [
+   [
+    2,
+    "Brotbackautomat Kruste",
+    149.0
+   ],
+   [
+    1,
+    "Ersatzdichtung BlendPro",
+    9.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Ahmed-Boucsein-Allee 82",
+  "zip": "50733",
+  "city": "Köln",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-80146",
+  "date": "2026-05-23T12:55:00Z",
+  "customer_id": "C-39419",
+  "first": "Julia",
+  "last": "Krause",
+  "lines": [
+   [
+    2,
+    "Handrührgerät Vita",
+    59.0
+   ],
+   [
+    1,
+    "Toaster Duo",
+    49.9
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Mühlenkamp 8",
+  "zip": "22301",
+  "city": "Hamburg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-77828",
+  "date": "2026-11-13T13:31:00Z",
+  "customer_id": "C-32266",
+  "first": "Ali",
+  "last": "Dowerg",
+  "lines": [
+   [
+    2,
+    "Pfannenset Alto",
+    79.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Jäntschplatz 108",
+  "zip": "28209",
+  "city": "Bremen",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-84488",
+  "date": "2025-03-10T18:49:00Z",
+  "customer_id": "C-17004",
+  "first": "Juri",
+  "last": "Schwital",
+  "lines": [
+   [
+    1,
+    "Milchaufschäumer Nube",
+    39.0
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "5345",
+  "street": "Hedy-Junk-Gasse 111",
+  "zip": "60594",
+  "city": "Frankfurt am Main",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-63396",
+  "date": "2026-02-20T18:23:00Z",
+  "customer_id": "C-31753",
+  "first": "Birte",
+  "last": "Hein",
+  "lines": [
+   [
+    1,
+    "Espressokocher Moka 6",
+    34.9
+   ],
+   [
+    1,
+    "BlendPro 900 Standmixer",
+    129.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Ahmed-Boucsein-Allee 82",
+  "zip": "50733",
+  "city": "Köln",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-65972",
+  "date": "2025-05-30T10:19:00Z",
+  "customer_id": "C-31753",
+  "first": "Birte",
+  "last": "Hein",
+  "lines": [
+   [
+    2,
+    "Brotbackautomat Kruste",
+    149.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Ahmed-Boucsein-Allee 82",
+  "zip": "50733",
+  "city": "Köln",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-66536",
+  "date": "2026-06-22T14:39:00Z",
+  "customer_id": "C-17226",
+  "first": "Vincenzo",
+  "last": "Hering",
+  "lines": [
+   [
+    1,
+    "Messerset Kiri",
+    89.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Thorsten-Rogner-Gasse 63",
+  "zip": "01309",
+  "city": "Dresden",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-84683",
+  "date": "2025-07-29T11:02:00Z",
+  "customer_id": "C-29543",
+  "first": "Linh",
+  "last": "Nguyen",
+  "lines": [
+   [
+    1,
+    "Küchenwaage Libra",
+    24.9
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Hufnerstraße 17",
+  "zip": "22305",
+  "city": "Hamburg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-72059",
+  "date": "2026-04-10T18:47:00Z",
+  "customer_id": "C-15408",
+  "first": "Bernard",
+  "last": "Siering",
+  "lines": [
+   [
+    2,
+    "Pfannenset Alto",
+    79.0
+   ],
+   [
+    1,
+    "Salatschleuder Vento",
+    19.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Wenke-Davids-Platz 108",
+  "zip": "70197",
+  "city": "Stuttgart",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-86125",
+  "date": "2026-06-26T11:45:00Z",
+  "customer_id": "C-15169",
+  "first": "Bekir",
+  "last": "Dörschner",
+  "lines": [
+   [
+    1,
+    "Brotbackautomat Kruste",
+    149.0
+   ],
+   [
+    2,
+    "Reiskocher Kome",
+    69.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Erna-Freudenberger-Allee 57",
+  "zip": "04277",
+  "city": "Leipzig",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-62623",
+  "date": "2026-01-19T12:06:00Z",
+  "customer_id": "C-10638",
+  "first": "Vanessa",
+  "last": "Wiek",
+  "lines": [
+   [
+    2,
+    "Küchenwaage Libra",
+    24.9
+   ],
+   [
+    2,
+    "Wasserkocher Lumo",
+    39.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Dobesgasse 15",
+  "zip": "50937",
+  "city": "Köln",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-83816",
+  "date": "2026-11-16T13:11:00Z",
+  "customer_id": "C-29543",
+  "first": "Linh",
+  "last": "Nguyen",
+  "lines": [
+   [
+    1,
+    "Vakuumierer Fresko",
+    89.9
+   ],
+   [
+    1,
+    "Reiskocher Kome",
+    69.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Hufnerstraße 17",
+  "zip": "22305",
+  "city": "Hamburg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-86250",
+  "date": "2024-04-24T09:23:00Z",
+  "customer_id": "C-10775",
+  "first": "Auguste",
+  "last": "Wulff",
+  "lines": [
+   [
+    1,
+    "Auflaufform Terra",
+    32.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Dorina-Junitz-Straße 85",
+  "zip": "81667",
+  "city": "München",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-85510",
+  "date": "2025-09-28T12:33:00Z",
+  "customer_id": "C-11657",
+  "first": "Antoinette",
+  "last": "Vollbrecht",
+  "lines": [
+   [
+    1,
+    "Milchaufschäumer Nube",
+    39.0
+   ],
+   [
+    1,
+    "Pfannenset Alto",
+    79.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Gottlieb-Misicher-Straße 84",
+  "zip": "01309",
+  "city": "Dresden",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-62519",
+  "date": "2025-07-02T17:08:00Z",
+  "customer_id": "C-25267",
+  "first": "Luka",
+  "last": "Dörr",
+  "lines": [
+   [
+    1,
+    "Teekanne Yuki",
+    44.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Hans-Joachim-Grein Groth-Weg 54",
+  "zip": "50937",
+  "city": "Köln",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-63717",
+  "date": "2026-07-21T08:40:00Z",
+  "customer_id": "C-11657",
+  "first": "Antoinette",
+  "last": "Vollbrecht",
+  "lines": [
+   [
+    2,
+    "Glasbehälter-Set Clara",
+    34.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Gottlieb-Misicher-Straße 84",
+  "zip": "01309",
+  "city": "Dresden",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-68529",
+  "date": "2024-09-07T09:15:00Z",
+  "customer_id": "C-25629",
+  "first": "Tobias",
+  "last": "Etzold",
+  "lines": [
+   [
+    1,
+    "Gusseisentopf Ferro 24",
+    119.0
+   ],
+   [
+    2,
+    "Vakuumierer Fresko",
+    89.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Gnatzring 1",
+  "zip": "90443",
+  "city": "Nürnberg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-65657",
+  "date": "2025-06-09T09:11:00Z",
+  "customer_id": "C-14176",
+  "first": "Sylvio",
+  "last": "Franke",
+  "lines": [
+   [
+    1,
+    "Brotbackautomat Kruste",
+    149.0
+   ],
+   [
+    1,
+    "Messerset Kiri",
+    89.0
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "6862",
+  "street": "Adlerweg 6",
+  "zip": "10245",
+  "city": "Berlin",
+  "status": "Retoure"
+ },
+ {
+  "id": "A-82944",
+  "date": "2025-01-07T19:05:00Z",
+  "customer_id": "C-39399",
+  "first": "Dominik",
+  "last": "Dietz",
+  "lines": [
+   [
+    1,
+    "Milchaufschäumer Nube",
+    39.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Klappstraße 21",
+  "zip": "01309",
+  "city": "Dresden",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-85898",
+  "date": "2026-10-07T08:05:00Z",
+  "customer_id": "C-11657",
+  "first": "Antoinette",
+  "last": "Vollbrecht",
+  "lines": [
+   [
+    1,
+    "Auflaufform Terra",
+    32.0
+   ],
+   [
+    2,
+    "Milchaufschäumer Nube",
+    39.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Gottlieb-Misicher-Straße 84",
+  "zip": "01309",
+  "city": "Dresden",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-73046",
+  "date": "2025-07-06T17:38:00Z",
+  "customer_id": "C-12226",
+  "first": "Alice",
+  "last": "Kroker",
+  "lines": [
+   [
+    2,
+    "Teekanne Yuki",
+    44.0
+   ],
+   [
+    1,
+    "Reiskocher Kome",
+    69.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Fechnerring 87",
+  "zip": "22763",
+  "city": "Hamburg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-75264",
+  "date": "2026-04-21T07:07:00Z",
+  "customer_id": "C-14176",
+  "first": "Sylvio",
+  "last": "Franke",
+  "lines": [
+   [
+    1,
+    "Espressokocher Moka 6",
+    34.9
+   ],
+   [
+    1,
+    "Thermoskanne Polar",
+    27.5
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Adlerweg 6",
+  "zip": "10245",
+  "city": "Berlin",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-65014",
+  "date": "2026-05-16T11:54:00Z",
+  "customer_id": "C-32266",
+  "first": "Ali",
+  "last": "Dowerg",
+  "lines": [
+   [
+    1,
+    "Glasbehälter-Set Clara",
+    34.0
+   ],
+   [
+    1,
+    "Wasserkocher Lumo",
+    39.9
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "3925",
+  "street": "Jäntschplatz 108",
+  "zip": "28209",
+  "city": "Bremen",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-66432",
+  "date": "2024-11-21T17:49:00Z",
+  "customer_id": "C-17004",
+  "first": "Juri",
+  "last": "Schwital",
+  "lines": [
+   [
+    1,
+    "Espressokocher Moka 6",
+    34.9
+   ],
+   [
+    1,
+    "Küchenwaage Libra",
+    24.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Hedy-Junk-Gasse 111",
+  "zip": "60594",
+  "city": "Frankfurt am Main",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-89556",
+  "date": "2026-11-22T19:07:00Z",
+  "customer_id": "C-30537",
+  "first": "Salvatore",
+  "last": "Mosemann",
+  "lines": [
+   [
+    1,
+    "Toaster Duo",
+    49.9
+   ],
+   [
+    1,
+    "BlendPro 900 Standmixer",
+    129.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Gundel-Söding-Allee 31",
+  "zip": "28209",
+  "city": "Bremen",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-81336",
+  "date": "2026-04-13T17:12:00Z",
+  "customer_id": "C-17004",
+  "first": "Juri",
+  "last": "Schwital",
+  "lines": [
+   [
+    2,
+    "Toaster Duo",
+    49.9
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Hedy-Junk-Gasse 111",
+  "zip": "60594",
+  "city": "Frankfurt am Main",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-81034",
+  "date": "2024-06-22T18:37:00Z",
+  "customer_id": "C-11643",
+  "first": "Celal",
+  "last": "Hahn",
+  "lines": [
+   [
+    2,
+    "Schneidebrett Eiche",
+    29.0
+   ],
+   [
+    1,
+    "Handrührgerät Vita",
+    59.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Hahnweg 75",
+  "zip": "50937",
+  "city": "Köln",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-74404",
+  "date": "2025-06-29T18:55:00Z",
+  "customer_id": "C-33194",
+  "first": "Elli",
+  "last": "Klotz",
+  "lines": [
+   [
+    1,
+    "Schneidebrett Eiche",
+    29.0
+   ],
+   [
+    1,
+    "Salatschleuder Vento",
+    19.9
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Ida-Bohnbach-Gasse 81",
+  "zip": "22305",
+  "city": "Hamburg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-88205",
+  "date": "2025-03-11T14:38:00Z",
+  "customer_id": "C-30537",
+  "first": "Salvatore",
+  "last": "Mosemann",
+  "lines": [
+   [
+    1,
+    "Pfannenset Alto",
+    79.0
+   ],
+   [
+    1,
+    "Espressokocher Moka 6",
+    34.9
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "5451",
+  "street": "Gundel-Söding-Allee 31",
+  "zip": "28209",
+  "city": "Bremen",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-74732",
+  "date": "2025-05-25T13:53:00Z",
+  "customer_id": "C-23861",
+  "first": "Hermann",
+  "last": "Beckmann",
+  "lines": [
+   [
+    1,
+    "Espressokocher Moka 6",
+    34.9
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Kühnertring 90",
+  "zip": "40479",
+  "city": "Düsseldorf",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-68135",
+  "date": "2024-11-03T14:42:00Z",
+  "customer_id": "C-11444",
+  "first": "Theresa",
+  "last": "Atzler",
+  "lines": [
+   [
+    1,
+    "Messerset Kiri",
+    89.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Hanny-Reising-Ring 1",
+  "zip": "30163",
+  "city": "Hannover",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-76343",
+  "date": "2025-03-09T10:00:00Z",
+  "customer_id": "C-13368",
+  "first": "Pauline",
+  "last": "Tschentscher",
+  "lines": [
+   [
+    1,
+    "Schneidebrett Eiche",
+    29.0
+   ],
+   [
+    2,
+    "Auflaufform Terra",
+    32.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Ottoallee 46",
+  "zip": "81667",
+  "city": "München",
+  "status": "Storniert"
+ },
+ {
+  "id": "A-61594",
+  "date": "2025-05-18T15:28:00Z",
+  "customer_id": "C-12400",
+  "first": "Frederik",
+  "last": "Pechel",
+  "lines": [
+   [
+    2,
+    "Küchenwaage Libra",
+    24.9
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Conradiallee 69",
+  "zip": "90443",
+  "city": "Nürnberg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-63522",
+  "date": "2024-05-10T13:45:00Z",
+  "customer_id": "C-34544",
+  "first": "Reinhart",
+  "last": "Hettner",
+  "lines": [
+   [
+    1,
+    "Espressokocher Moka 6",
+    34.9
+   ],
+   [
+    2,
+    "Kochlöffel-Set Holm",
+    14.9
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "1659",
+  "street": "Hörlestraße 70",
+  "zip": "60594",
+  "city": "Frankfurt am Main",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-78409",
+  "date": "2025-10-22T15:07:00Z",
+  "customer_id": "C-20819",
+  "first": "Trude",
+  "last": "Rogner",
+  "lines": [
+   [
+    1,
+    "Milchaufschäumer Nube",
+    39.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Joseph-Rädel-Weg 80",
+  "zip": "22763",
+  "city": "Hamburg",
+  "status": "Versandt"
+ },
+ {
+  "id": "A-78017",
+  "date": "2025-11-02T12:47:00Z",
+  "customer_id": "C-25267",
+  "first": "Luka",
+  "last": "Dörr",
+  "lines": [
+   [
+    1,
+    "Vakuumierer Fresko",
+    89.9
+   ],
+   [
+    1,
+    "Wasserkocher Lumo",
+    39.9
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Hans-Joachim-Grein Groth-Weg 54",
+  "zip": "50937",
+  "city": "Köln",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-71980",
+  "date": "2024-05-10T07:01:00Z",
+  "customer_id": "C-18346",
+  "first": "Margita",
+  "last": "Bohnbach",
+  "lines": [
+   [
+    2,
+    "Gusseisentopf Ferro 24",
+    119.0
+   ]
+  ],
+  "method": "Kreditkarte",
+  "iban_last4": null,
+  "street": "Fernando-Sorgatz-Straße 6",
+  "zip": "90443",
+  "city": "Nürnberg",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-70913",
+  "date": "2026-10-09T12:50:00Z",
+  "customer_id": "C-39399",
+  "first": "Dominik",
+  "last": "Dietz",
+  "lines": [
+   [
+    1,
+    "Teekanne Yuki",
+    44.0
+   ],
+   [
+    1,
+    "Salatschleuder Vento",
+    19.9
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "5543",
+  "street": "Klappstraße 21",
+  "zip": "01309",
+  "city": "Dresden",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-80201",
+  "date": "2024-03-26T12:16:00Z",
+  "customer_id": "C-21235",
+  "first": "Volkmar",
+  "last": "Rädel",
+  "lines": [
+   [
+    2,
+    "Toaster Duo",
+    49.9
+   ],
+   [
+    1,
+    "Messerset Kiri",
+    89.0
+   ]
+  ],
+  "method": "Rechnung",
+  "iban_last4": null,
+  "street": "Röhrdanzallee 27",
+  "zip": "10585",
+  "city": "Berlin",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-63591",
+  "date": "2026-08-16T16:05:00Z",
+  "customer_id": "C-36349",
+  "first": "Heinz",
+  "last": "Reuter",
+  "lines": [
+   [
+    1,
+    "Toaster Duo",
+    49.9
+   ],
+   [
+    2,
+    "Küchenwaage Libra",
+    24.9
+   ]
+  ],
+  "method": "SEPA-Lastschrift",
+  "iban_last4": "2988",
+  "street": "Isabel-Rudolph-Weg 90",
+  "zip": "81667",
+  "city": "München",
+  "status": "Zugestellt"
+ },
+ {
+  "id": "A-61682",
+  "date": "2024-04-19T16:02:00Z",
+  "customer_id": "C-30537",
+  "first": "Salvatore",
+  "last": "Mosemann",
+  "lines": [
+   [
+    2,
+    "Glasbehälter-Set Clara",
+    34.0
+   ],
+   [
+    1,
+    "Teekanne Yuki",
+    44.0
+   ]
+  ],
+  "method": "PayPal",
+  "iban_last4": null,
+  "street": "Gundel-Söding-Allee 31",
+  "zip": "28209",
+  "city": "Bremen",
+  "status": "Retoure"
+ }
+]
