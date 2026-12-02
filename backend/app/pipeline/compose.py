@@ -1,7 +1,10 @@
 """Compose the Art. 15 package (PRD §9.6) from findings, spans, RoPA and templates."""
 
+import asyncio
 from collections import Counter
 
+from pydantic import BaseModel
+from sqlalchemy import text as sql
 from sqlmodel import select
 
 from app import models as m
@@ -44,20 +47,22 @@ def _facts(findings, lang) -> str:
     return ", ".join(f"{CATEGORY_LABEL[lang][c]}: {n}" for c, n in cc.most_common())
 
 
-async def summaries(findings, lang: str) -> dict[str, str]:
-    out = {}
-    for lg in dict.fromkeys([lang, "en"]):
-        try:
-            from pydantic import BaseModel
+class Paragraph(BaseModel):
+    paragraph: str
 
-            class P(BaseModel):
-                paragraph: str
-            r = await chat_json("summary", [{"role": "user", "content": SUMMARY_PROMPT.format(
-                language="German" if lg == "de" else "English", facts=_facts(findings, lg))}], P, max_tokens=400)
-            out[lg] = r.paragraph.strip()
-        except LLMError:
-            out[lg] = template_summary(findings, lg)
-    return out
+
+async def _summary(findings, lg: str) -> str:
+    try:
+        r = await chat_json("summary", [{"role": "user", "content": SUMMARY_PROMPT.format(
+            language="German" if lg == "de" else "English", facts=_facts(findings, lg))}], Paragraph, max_tokens=400)
+        return r.paragraph.strip()
+    except LLMError:
+        return template_summary(findings, lg)
+
+
+async def summaries(findings, lang: str) -> dict[str, str]:
+    langs = list(dict.fromkeys([lang, "en"]))
+    return dict(zip(langs, await asyncio.gather(*(_summary(findings, lg) for lg in langs)), strict=True))
 
 
 def template_summary(findings, lang: str) -> str:
@@ -132,24 +137,23 @@ def build_package(case: m.Case, run_id: str, summary: dict[str, str] | None = No
     pol = get_settings()["employee_names"]
     sp_dicts = {iid: [sp.model_dump() for sp in spans.get(iid, [])] for iid in order}
     sp_dicts = assign_replacements(sp_dicts, order, lang, pol)
-    with session() as db:  # persist recomputed labels + counts
-        for lst in sp_dicts.values():
-            for sp in lst:
-                row = db.get(m.Span, (run_id, sp["id"]))
-                if row and row.replacement != sp["replacement"]:
-                    row.replacement = sp["replacement"]
-                    db.add(row)
-        for f in included:
-            n = sum(1 for sp in sp_dicts[f.item_id] if sp["action"] == "redact")
-            if f.redaction_count != n:
-                f.redaction_count = n
-                db.add(f)
+    upd_spans = [{"r": sp["replacement"], "run": run_id, "id": sp["id"]} for lst in sp_dicts.values() for sp in lst]
+    upd_f = [{"n": sum(1 for sp in sp_dicts[f.item_id] if sp["action"] == "redact"), "run": run_id, "id": f.item_id}
+             for f in included]
+    with session() as db:  # persist recomputed labels + counts in two bulk statements
+        if upd_spans:
+            db.exec(sql("update spans set replacement = :r where run_id = :run and id = :id"), params=upd_spans)
+        if upd_f:
+            db.exec(sql("update findings set redaction_count = :n where run_id = :run and item_id = :id"), params=upd_f)
         db.commit()
-    prev = None
+    for f in included:
+        f.redaction_count = next(u["n"] for u in upd_f if u["id"] == f.item_id)
+    prev = judge = None
     with session() as db:
         row = db.get(m.PackageRow, case.id)
         if row and row.run_id == run_id:
             prev = (row.json_ or {}).get("_summary")
+            judge = (row.json_ or {}).get("_judge")
     summary = summary or prev or {lg: template_summary(findings, lg) for lg in (lang, "en")}
     sections: dict[str, list] = {}
     red_log = []
@@ -171,10 +175,10 @@ def build_package(case: m.Case, run_id: str, summary: dict[str, str] | None = No
         "data_copy": [{"category": c, "label": CATEGORY_LABEL[lang][c], "entries": sections[c]} for c in CATEGORY_ORDER if c in sections],
         "redaction_log": red_log,
     }
-    pkg["qa"] = run_checks(case, pkg, findings, sp_dicts, pol)
+    pkg["qa"] = run_checks(case, pkg, findings, sp_dicts, pol, judge)
     with session() as db:
         row = db.get(m.PackageRow, case.id) or m.PackageRow(case_id=case.id, run_id=run_id, generated_at=pkg["generated_at"])
-        row.run_id, row.json_, row.dirty, row.generated_at = run_id, {**pkg, "_summary": summary}, False, pkg["generated_at"]
+        row.run_id, row.json_, row.dirty, row.generated_at = run_id, {**pkg, "_summary": summary, "_judge": judge}, False, pkg["generated_at"]
         db.add(row)
         db.commit()
     return pkg

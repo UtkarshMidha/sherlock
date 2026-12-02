@@ -167,9 +167,9 @@ def strip_reasoning(text: str | None) -> str:
 
 
 async def chat_json(step: str, messages: list[dict], schema: type[T], *, model: str | None = None,
-                    max_tokens: int = 600) -> T:
+                    max_tokens: int = 600, extra: dict | None = None) -> T:
     model = model or agent_model()
-    params: dict[str, Any] = dict(model=model, messages=messages, temperature=0, max_tokens=max_tokens)
+    params: dict[str, Any] = dict(model=model, messages=messages, temperature=0, max_tokens=max_tokens, **(extra or {}))
     mode = settings.llm_json_mode
     if mode == "json_schema":
         params["response_format"] = {"type": "json_schema", "json_schema": {

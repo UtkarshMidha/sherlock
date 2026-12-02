@@ -30,7 +30,7 @@ dev = [
 
 [tool.ruff]
 line-length = 130
-lint.ignore = ["C408", "S110", "UP047", "C402", "SIM115", "S311", "BLE001", "RUF100"]
+lint.ignore = ["C408", "S110", "UP047", "C402", "SIM115", "S311", "BLE001", "RUF100", "SIM103"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

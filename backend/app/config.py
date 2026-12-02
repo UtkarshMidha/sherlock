@@ -28,7 +28,7 @@ class Settings(BaseSettings):
     llm_cache: str = "readwrite"
     llm_concurrency: int = 16
 
-    pipeline_mode: str = "stub"
+    pipeline_mode: str = "real"
     include_threshold: float = 0.5
     review_threshold: float = 0.8
     search_max_tool_calls: int = 8

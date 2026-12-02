@@ -34,6 +34,40 @@ class Proposals(BaseModel):
     spans: list[Proposal]
 
 
+def _stoplist() -> set[str]:
+    d = directory()
+    words = set()
+    for c in d.customers:
+        words |= {c["city"].lower(), c["district"].lower()}
+    for o in d.orders:
+        for _, p, _ in o["lines"]:
+            words.add(p.lower())
+            words |= {w.lower() for w in p.split() if len(w) > 3}
+    words |= {e["department"].lower() for e in d.employees}
+    words |= {d.company["name"].lower(), "kesselberg", "kesselberg home"}
+    return words
+
+
+STOP: set[str] | None = None
+
+
+def plausible(p: "Proposal") -> bool:
+    """The code disposes: reject LLM proposals that cannot be third-party personal data of their kind."""
+    global STOP
+    if STOP is None:
+        STOP = _stoplist()
+    t = p.text.strip()
+    if len(t) < 2 or t.lower() in STOP:
+        return False
+    if p.kind in ("other_identifier", "customer_id", "iban", "phone") and not any(ch.isdigit() for ch in t):
+        return False
+    if p.kind == "email" and "@" not in t:
+        return False
+    if p.kind in ("third_party_person", "employee") and (not t[0].isupper() or any(ch.isdigit() for ch in t)):
+        return False
+    return True
+
+
 def iban_ok(s: str) -> bool:
     s = s.replace(" ", "")
     num = "".join(str(int(c, 36)) for c in s[4:] + s[:4])
@@ -71,7 +105,7 @@ def protected_values(case: m.Case) -> list[str]:
     for cid in sp.get("crm_ids") or []:
         c = d.cust.get(cid)
         if c:
-            vals += [f"{c['street']}, {c['zip']} {c['city']} ({c['district']})"]
+            vals += [c["district"], f"{c['street']}, {c['zip']} {c['city']} ({c['district']})"]
     rp = case.request_profile or {}
     vals += [v for v in [rp.get("requester_name"), rp.get("postal_address")] if v]
     vals += rp.get("emails") or []
@@ -151,7 +185,8 @@ async def redact_item(case: m.Case, item: dict) -> tuple[list[dict], int]:
             {"role": "system", "content": PROMPT.format(protected=", ".join(protected_values(case)[:30]), staff=staff)},
             {"role": "user", "content": text[:6000]}], Proposals, max_tokens=600)
         for p in props.spans:
-            if p.kind == "subject_data":
+            if p.kind == "subject_data" or not plausible(p):
+                dropped += 1
                 continue
             locs = align(text, p.text.strip())
             dropped += not locs
