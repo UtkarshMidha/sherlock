@@ -10,6 +10,7 @@ import time
 from datetime import UTC, datetime
 
 from app.config import BACKEND_DIR, settings
+from app.sources.directory import directory
 from eval.metrics import aggregate, score_subject
 
 RESULTS = BACKEND_DIR / "eval" / "results"
@@ -86,6 +87,8 @@ async def eval_system(system: str, subjects: list[dict], concurrency: int) -> di
                         print(f"  ! {system} {subj['subject_id']} attempt {attempt}: {type(e).__name__}: {str(e)[:120]}")
                         pred, wall, cost = {"included": [], "spans": {}, "status": "error"}, 0.0, 0.0
             sc = score_subject(subj, LABELS["spans"], pred)
+            img_gold = {g["item_id"] for g in subj["gold_items"] if directory().items[g["item_id"]]["metadata"].get("image")}
+            sc["img_total"], sc["img_found"] = len(img_gold), len(img_gold & set(pred["included"]))
             (out_dir / f"{subj['subject_id']}.json").write_text(json.dumps({**pred, "score": sc, "wall_s": wall, "cost_usd": cost},
                                                                           ensure_ascii=False, indent=1))
             print(f"  {system:18} {subj['subject_id']}  tp={sc['tp']} fp={sc['fp']} fn={sc['fn']} wrong={sc['wrong_person']} "
@@ -102,16 +105,18 @@ async def eval_system(system: str, subjects: list[dict], concurrency: int) -> di
     if system == "keyword_presidio":
         from eval.baselines import keyword_presidio as kp
         d = {"label": kp.LABEL, "model": None, "provider": None, "notes": "What a DPO does by hand today"}
-    return {"id": system, "label": d["label"], "model": d.get("model"), "provider": d.get("provider"), **agg, "notes": d.get("notes")}
+    return {"id": system, "label": d["label"], "model": d.get("model"), "provider": d.get("provider"), **agg, "notes": d.get("notes"),
+            "image_items_found": sum(x["img_found"] for x in scores), "image_items_total": sum(x["img_total"] for x in scores)}
 
 
 def write_md(res: dict) -> str:
-    rows = ["| System | Item recall | Item precision | Different-person items | Redaction recall | Redaction F1 | Leaks | Over-redactions | Median s/request | $ / request |",
-            "|---|---|---|---|---|---|---|---|---|---|"]
+    rows = ["| System | Item recall | Item precision | Different-person items | Redaction recall | Redaction F1 | Leaks | Over-redactions | Median s/request | $ / request | Image records |",
+            "|---|---|---|---|---|---|---|---|---|---|---|"]
     for s in res["systems"]:
         rows.append(f"| {s['label']} | {s['item_recall']:.3f} | {s['item_precision']:.3f} | {s['wrong_person_items']} | "
                     f"{s['redaction_recall']:.3f} | {s['redaction_f1']:.3f} | {s['leaks']} | {s['over_redactions']} | "
-                    f"{s['latency_p50_s']:.1f} | {s['cost_per_request_usd']:.4f} |")
+                    f"{s['latency_p50_s']:.1f} | {s['cost_per_request_usd']:.4f} | "
+                    + (f"{s['image_items_found']}/{s['image_items_total']} |" if s.get("image_items_total") else "n/a |"))
     ds = res["dataset"]
     return (f"# Sherlock benchmark (measured {res['generated_at']})\n\n"
             f"Dataset: {ds['subjects']} synthetic requesters, {ds['items']} records, {ds['gold_items']} gold items, "

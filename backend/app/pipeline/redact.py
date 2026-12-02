@@ -15,7 +15,9 @@ PROMPT = """List all personal data in the record that belongs to anyone OTHER th
 Requester identifiers (never list these): {protected}
 Company staff directory (name -> department): {staff}
 Kinds: third_party_person (a person's name, also first names only), employee, email, phone, iban, address, customer_id, other_identifier.
-Do not list company or department mailboxes, product names, cities alone or dates.
+Every other named person counts: neighbours, relatives, couriers and external technicians (the person's name only, never a business name), and names in
+signatures, including abbreviated forms like "K. Becker". Do not list company or department mailboxes, product names,
+cities alone or dates.
 Copy each value exactly as written in the record. Return {{"spans": [{{"text": "...", "kind": "..."}}]}} (empty list if none)."""
 
 COMPANY_DOMAINS = ("kesselberg-home.example", "paketdienst.example")
@@ -194,7 +196,25 @@ async def redact_item(case: m.Case, item: dict) -> tuple[list[dict], int]:
                 cands.append({"start": s, "end": e, "kind": p.kind, "origin": "llm"})
     except LLMError:
         dropped = -1  # LLM unavailable: deterministic spans only
+    own = [v.casefold() for v in protected_values(case) if len(v) >= 4]
+    keep = []
+    for c in cands:  # the code disposes: never black out a fragment of the requester's own data ("22767 Hamburg")
+        t = text[c["start"]:c["end"]].casefold()
+        if not (c["origin"] == "llm" and any(t in v for v in own)):
+            keep.append(c)
+    cands = keep + abbreviations(text, keep)
     return finalize(item["item_id"], text, subject, cands), dropped
+
+
+def abbreviations(text: str, cands: list[dict]) -> list[dict]:
+    """A redacted "Klaus Becker" also hides "K. Becker" (signatures, delivery notes) in the same record."""
+    out = []
+    for c in cands:
+        parts = text[c["start"]:c["end"]].split()
+        if c["kind"] == "third_party_person" and len(parts) == 2 and parts[0][:1].isupper():
+            for mt in re.finditer(rf"(?<!\w){re.escape(parts[0][0])}\. ?{re.escape(parts[1])}(?!\w)", text):
+                out.append({"start": mt.start(), "end": mt.end(), "kind": c["kind"], "origin": c["origin"]})
+    return out
 
 
 def ensure_spans(case: m.Case, run_id: str, item_id: str) -> None:

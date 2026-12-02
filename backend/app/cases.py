@@ -73,7 +73,7 @@ def summary(c: m.Case) -> s.CaseSummary:
     raw = c.raw_email or {}
     return s.CaseSummary(
         id=c.id, status=c.status, requester_name=p.get("requester_name") or sender_name(raw.get("from", "")) or sender_email(raw.get("from", "")),
-        requester_email=sender_email(raw.get("from", "")), request_types=p.get("request_types") or ["access"],
+        requester_email=sender_email(raw.get("from", "")) if "@" in raw.get("from", "") else raw.get("from", ""), request_types=p.get("request_types") or ["access"],
         language=p.get("language") or "de", received_at=c.received_at, due_at=c.due_at, days_left=days_left(c.due_at),
         identity_verified=c.identity_verified, latest_run_id=c.latest_run_id,
         stats=s.CaseStats(**c.stats) if c.stats else None)
@@ -83,7 +83,15 @@ def detail(c: m.Case) -> s.CaseDetail:
     return s.CaseDetail(**summary(c).model_dump(), raw_email=s.RawEmail(**c.raw_email),
                         identity_hint=c.identity_hint,
                         request_profile=s.RequestProfile(**c.request_profile) if c.request_profile else None,
-                        subject_profile=s.SubjectProfile(**c.subject_profile) if c.subject_profile else None)
+                        subject_profile=s.SubjectProfile(**c.subject_profile) if c.subject_profile else None,
+                        source_image_url="/api/demo/letter-image" if is_letter(c) else None)
+
+
+LETTER_FROM = "Briefpost (gescannt)"
+
+
+def is_letter(c: m.Case) -> bool:
+    return (c.raw_email.get("from") or c.raw_email.get("from_") or "") == LETTER_FROM
 
 
 async def seed_inbox() -> None:

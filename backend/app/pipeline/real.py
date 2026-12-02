@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import text as sql
 
 from app import models as m
+from app.cases import is_letter
 from app.config import settings
 from app.db import engine, session
 from app.llm.client import LLMError, chat_json, chat_tools, embed
@@ -22,6 +23,7 @@ from app.pipeline.resolve import resolve
 from app.pipeline.search import expand_threads, sweep
 from app.schemas import Category, RequestProfile, SubjectProfile
 from app.sources.directory import directory
+from app.vision import image_redaction, transcribe
 
 # ---- search agent -------------------------------------------------------------
 AGENT_PROMPT = """You are the search agent of a GDPR access-request system. Find records about {name} that the identifier sweep missed:
@@ -254,6 +256,20 @@ async def classify_item(sp: SubjectProfile, facts: dict, iid: str, why: str, age
         elif not any(re.search(rf"(?<!\w){re.escape(x)}(?!\w)", low) for x in districts):
             included, c.relation = False, "unrelated"
             c.rationale = "No anchor: the record does not mention the requester's place. " + c.rationale
+    if included and sp.confusables:  # same-name customer: their address/email/id/orders and none of ours -> not ours
+        low = it["text"].casefold()
+        mine = [i.value.casefold() for i in sp.identifiers if i.kind != "name" and len(i.value) >= 4]
+        for cf in sp.confusables:
+            o = d.cust.get(cf.crm_id)
+            if not o:
+                continue
+            theirs = [o["street"], o["email"], o["id"], f"{o['zip']} {o['city']}"] + \
+                [x["id"] for x in d.orders if x["customer_id"] == o["id"]]
+            hit = next((v for v in theirs if v.casefold() in low), None)
+            if hit and not any(v in low for v in mine):
+                included, c.relation = False, "other_person"
+                c.rationale = f"Contains {hit} of the same-name customer {o['id']} and none of the requester's identifiers. " + c.rationale
+                break
     review_t = get_settings().get("review_threshold", settings.review_threshold)
     pa = c.processing_activity_id if c.processing_activity_id in d.activities else None
     return {"item_id": iid, "relation": c.relation, "confidence": round(c.confidence, 3), "included": included,
@@ -282,6 +298,11 @@ async def run_real(ctx: Ctx) -> None:
     d = directory()
     case = ctx.case
     async with ctx.step("intake") as h:
+        if is_letter(case):  # postal request: Nemotron 3.5 Super VL read the scan at intake (cached), show it in the trace
+            t0 = time.perf_counter()
+            text = await transcribe("letter_S05.png", step="intake_letter")
+            await ctx.tool("intake", "read_letter", {"image": "letter_S05.png"}, len(text.splitlines()),
+                           int((time.perf_counter() - t0) * 1000))
         if not case.request_profile:
             prof = await extract_profile(case.raw_email)
             case = ctx.case = await asyncio.to_thread(update_case, case.id, request_profile=prof.model_dump())
@@ -358,6 +379,17 @@ async def run_real(ctx: Ctx) -> None:
         ctx.m.redactions = sum(1 for s in spans if s["action"] == "redact")
         for f in findings:
             f["redaction_count"] = sum(1 for s in by_item.get(f["item_id"], []) if s["action"] == "redact")
+        imgs = [f for f in findings if f["included"] and d.items[f["item_id"]]["metadata"].get("image")]
+        for f in imgs:  # Nemotron 3.5 Super VL places the redactions on the image itself
+            it, t0 = d.items[f["item_id"]], time.perf_counter()
+            try:
+                boxes, missing = await image_redaction(it, by_item.get(f["item_id"], []))
+            except Exception as e:  # never ship an unredacted image silently
+                boxes, missing = [], [f"vision error: {type(e).__name__}"]
+            await ctx.tool("redact", "read_image", {"item_id": f["item_id"]}, len(boxes), int((time.perf_counter() - t0) * 1000))
+            if missing:
+                f["needs_review"] = True
+                await ctx.emit("log", level="warn", message=f"{f['item_id']}: could not place {len(missing)} redaction(s) on the image; flagged for review")
         await asyncio.to_thread(save_results, ctx, findings, spans)
         if dropped:
             await ctx.emit("log", level="info", message=f"{dropped} LLM span proposals could not be aligned and were dropped")

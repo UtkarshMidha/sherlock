@@ -33,7 +33,8 @@ def predict(crm_id: str) -> dict:
     c = d.cust[crm_id]
     name, email = d.full_name(c), c["email"]
     own = {name.lower(), email.lower(), c["phone"], crm_id}
-    inc = [iid for iid, it in d.items.items() if name.lower() in it["text"].lower() or email.lower() in it["text"].lower()]
+    inc = [iid for iid, it in d.items.items() if not it["metadata"].get("image")  # keyword search can't read images
+           and (name.lower() in it["text"].lower() or email.lower() in it["text"].lower())]
     spans = {}
     an = analyzer()
     for iid in inc:

@@ -36,7 +36,8 @@ async def extract_profile(raw: dict) -> RequestProfile:
         {"role": "system", "content": PROMPT.format(company=directory().company["name"])},
         {"role": "user", "content": msg}], RequestProfile, max_tokens=600)
     email = sender_email(raw["from"])
-    if email and email not in [e.lower() for e in p.emails]:
+    p.emails = [e for e in p.emails if "@" in e]  # a postal request has no sender address
+    if email and "@" in email and email not in [e.lower() for e in p.emails]:
         p.emails.insert(0, email)
     if not p.requester_name:
         p.requester_name = sender_name(raw["from"])

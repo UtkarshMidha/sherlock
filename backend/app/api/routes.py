@@ -6,7 +6,7 @@ import json
 import httpx
 from dateutil.parser import isoparse
 from fastapi import APIRouter, BackgroundTasks, Request
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import JSONResponse, Response, StreamingResponse
 from sqlmodel import select
 
 from app import cases as cs
@@ -20,6 +20,9 @@ from app.pipeline.compose import build_package, get_settings
 from app.pipeline.orchestrator import start_run
 from app.pipeline.policy import redacted_text
 from app.sources.directory import directory
+from app.vision import image_path, image_redaction, redact_png, transcribe
+
+LETTER_IMAGE = "letter_S05.png"
 
 router = APIRouter(prefix="/api")
 RESULTS = BACKEND_DIR / "eval" / "results"
@@ -208,7 +211,7 @@ def findings(case_id: str, run_id: str | None = None) -> list[s.Finding]:
     return sorted(out, key=lambda f: (not f.included, f.timestamp))
 
 
-def item_detail(item_id: str, run_id: str | None) -> s.ItemDetail:
+def item_detail(item_id: str, run_id: str | None, case_id: str | None = None) -> s.ItemDetail:
     it = directory().items.get(item_id)
     if not it:
         raise ApiError(404, "not_found", f"item {item_id} not found")
@@ -218,14 +221,31 @@ def item_detail(item_id: str, run_id: str | None) -> s.ItemDetail:
             spans = db.exec(select(m.Span).where(m.Span.run_id == run_id, m.Span.item_id == item_id)).all()
             f = db.get(m.Finding, (run_id, item_id))
     sp = sorted([s.Span(**x.model_dump(exclude={"run_id", "case_id"})) for x in spans], key=lambda x: x.start)
+    img = f"/api/cases/{case_id}/items/{item_id}/image" if it["metadata"].get("image") and case_id else None
     return s.ItemDetail(item_id=item_id, source=it["source"], title=it["title"], timestamp=it["timestamp"], text=it["text"],
                         metadata=it["metadata"], spans=sp, redacted_text=redacted_text(it["text"], [x.model_dump() for x in sp]),
-                        finding=finding_out(f) if f else None)
+                        finding=finding_out(f) if f else None, image_url=img, redacted_image_url=img and img + "?redacted=1")
 
 
 @router.get("/cases/{case_id}/items/{item_id}", response_model=s.ItemDetail)
 def item(case_id: str, item_id: str) -> s.ItemDetail:
-    return item_detail(item_id, get_case(case_id).latest_run_id)
+    return item_detail(item_id, get_case(case_id).latest_run_id, case_id)
+
+
+@router.get("/cases/{case_id}/items/{item_id}/image")
+async def item_image(case_id: str, item_id: str, redacted: bool = False) -> Response:
+    """Image records (Nemotron 3.5 Super VL). redacted=1: boxes for the current redact spans, so reviewer edits apply."""
+    it = directory().items.get(item_id)
+    if not it or not it["metadata"].get("image"):
+        raise ApiError(404, "not_found", f"no image for {item_id}")
+    name = it["metadata"]["image"]
+    if not redacted:
+        return Response(image_path(name).read_bytes(), media_type="image/png")
+    rid = get_case(case_id).latest_run_id
+    with session() as db:
+        sps = [x.model_dump() for x in db.exec(select(m.Span).where(m.Span.run_id == rid, m.Span.item_id == item_id)).all()] if rid else []
+    boxes, _ = await image_redaction(it, sps)
+    return Response(redact_png(name, boxes), media_type="image/png", headers={"Cache-Control": "no-store"})
 
 
 def mark_dirty(case_id: str) -> None:
@@ -392,7 +412,7 @@ def export_run(run_id: str):
     pkg = package_for(c.id) if r.status == "completed" else None
     return {"version": 1, "exported_at": now_iso(), "health": health(), "cases": list_cases(), "case": cs.detail(c),
             "run": run_out(r), "events": evs, "findings": [finding_out(f) for f in fs],
-            "items": [item_detail(f.item_id, run_id) for f in fs], "package": pkg, "audit": audit_list(c.id),
+            "items": [item_detail(f.item_id, run_id, c.id) for f in fs], "package": pkg, "audit": audit_list(c.id),
             "benchmark": load_benchmark()}
 
 
@@ -406,6 +426,21 @@ async def simulate(req: s.SimulateRequest | None = None) -> s.CaseDetail:
     c = await cs.create_case(s.CreateCaseRequest(**{"from": r["from"], "to": r["to"], "subject": r["subject"], "body": r["body"]}),
                              subject_id=sid)
     return cs.detail(c)
+
+
+@router.post("/demo/simulate-letter", response_model=s.CaseDetail)
+async def simulate_letter() -> s.CaseDetail:
+    """A request that arrives by post: Nemotron 3.5 Super VL reads the scanned letter, then the normal intake runs."""
+    body = await transcribe(LETTER_IMAGE, step="intake_letter")
+    co = directory().company
+    c = await cs.create_case(s.CreateCaseRequest(**{"from": cs.LETTER_FROM, "to": co["dpo_email"],
+                                                    "subject": "Brief per Post (gescannt)", "body": body}), subject_id="S05")
+    return cs.detail(c)
+
+
+@router.get("/demo/letter-image")
+def letter_image() -> Response:
+    return Response(image_path(LETTER_IMAGE).read_bytes(), media_type="image/png")
 
 
 @router.post("/demo/reset")

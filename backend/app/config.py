@@ -16,7 +16,8 @@ class Settings(BaseSettings):
     model_agent: str = "nvidia/Nemotron-3_5-Lightning"
     model_embed: str = "Qwen/Qwen3-Embedding-8B"
     model_judge: str = "openai/gpt-oss-120b"
-    pricing_json: str = '{"nvidia/Nemotron-3_5-Lightning":[0.06,0.24],"openai/gpt-oss-120b":[0.15,0.60],"Qwen/Qwen3-Embedding-8B":[0.01,0]}'
+    model_vision: str = "nvidia/Nemotron-3.5-Super-VL"
+    pricing_json: str = '{"nvidia/Nemotron-3_5-Lightning":[0.06,0.24],"openai/gpt-oss-120b":[0.15,0.60],"Qwen/Qwen3-Embedding-8B":[0.01,0],"nvidia/Nemotron-3.5-Super-VL":[0.10,0.40]}'
     provider_label: str = "Nebius Token Factory"
     endpoint_label: str = "serverless"
     data_residency_label: str = "Global (serverless)"
@@ -52,7 +53,7 @@ class Settings(BaseSettings):
 
     @cached_property
     def pricing(self) -> dict[str, list[float]]:
-        p = json.loads(self.pricing_json)
+        p = {**json.loads(Settings.model_fields["pricing_json"].default), **json.loads(self.pricing_json)}
         if self.baseline_model and self.baseline_price_in is not None:
             p[self.baseline_model] = [self.baseline_price_in, self.baseline_price_out or 0.0]
         return p

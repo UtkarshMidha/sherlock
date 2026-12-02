@@ -68,3 +68,10 @@ def test_company_mailboxes_never_redacted():
     from app.pipeline.redact import plausible
     assert not plausible(P(text="logistik@kesselberg-home.example", kind="email"))
     assert plausible(P(text="k.becker@example.net", kind="email"))
+
+
+def test_abbreviated_third_party_names_redacted():
+    from app.pipeline.redact import abbreviations
+    t = "Nachbar: Klaus Becker\nUnterschrift: K. Becker"
+    out = abbreviations(t, [{"start": 9, "end": 21, "kind": "third_party_person", "origin": "llm"}])
+    assert [t[o["start"]:o["end"]] for o in out] == ["K. Becker"]

@@ -115,6 +115,7 @@ class CaseDetail(CaseSummary):
     identity_hint: str | None
     request_profile: RequestProfile | None
     subject_profile: SubjectProfile | None
+    source_image_url: str | None = None  # additive: scanned postal request read by Nemotron VL
 
 
 class RunMetrics(M):
@@ -184,6 +185,8 @@ class ItemDetail(M):
     spans: list[Span]
     redacted_text: str
     finding: Finding | None
+    image_url: str | None = None  # additive (Nemotron VL): original image of an image record
+    redacted_image_url: str | None = None  # additive: the image as sent to the requester (third parties blacked out)
 
 
 class LetterContent(M):
@@ -308,6 +311,8 @@ class BenchmarkSystem(M):
     latency_p50_s: float
     cost_per_request_usd: float
     notes: str | None
+    image_items_found: int | None = None  # additive: gold records that exist only as images
+    image_items_total: int | None = None
 
 
 class BenchmarkDataset(M):

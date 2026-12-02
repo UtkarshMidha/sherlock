@@ -1,0 +1,73 @@
+{
+ "spans": {
+  "img_order_A-80114_receipt": [
+   {
+    "start": 150,
+    "end": 162,
+    "text": "Klaus Becker",
+    "kind": "third_party_person",
+    "owner": "P-X-0007"
+   },
+   {
+    "start": 163,
+    "end": 192,
+    "text": "Beispielweg 14, 22767 Hamburg",
+    "kind": "address",
+    "owner": "P-X-0007"
+   },
+   {
+    "start": 207,
+    "end": 216,
+    "text": "K. Becker",
+    "kind": "third_party_person",
+    "owner": "P-X-0007"
+   }
+  ],
+  "img_ticket_A-77812_photo": [
+   {
+    "start": 154,
+    "end": 164,
+    "text": "Tim Krause",
+    "kind": "third_party_person",
+    "owner": "P-X-0901"
+   }
+  ],
+  "img_chat_screenshot_0042": [
+   {
+    "start": 15,
+    "end": 27,
+    "text": "Lea Hoffmann",
+    "kind": "employee",
+    "owner": "E-Lea Hoffmann"
+   },
+   {
+    "start": 127,
+    "end": 138,
+    "text": "Jonas Weber",
+    "kind": "employee",
+    "owner": "E-Jonas Weber"
+   }
+  ]
+ },
+ "gold": {
+  "S01": [
+   {
+    "item_id": "img_order_A-80114_receipt",
+    "relation": "subject"
+   },
+   {
+    "item_id": "img_ticket_A-77812_photo",
+    "relation": "subject"
+   },
+   {
+    "item_id": "img_chat_screenshot_0042",
+    "relation": "mentions_subject"
+   }
+  ]
+ },
+ "confusable": {
+  "S01": [
+   "img_order_A-81676_receipt"
+  ]
+ }
+}
