@@ -25,19 +25,19 @@ thinking toggle: `chat_template_kwargs.enable_thinking=false` accepted; with thi
 embed dims: 4096
 latency (thinking off): chat ~0.3-0.5 s, embeddings ~0.6 s, gpt-oss ~0.5 s
 
-## Measured results (quote these exactly; source: backend/eval/results/latest.json, 2026-12-02T10:43:50Z)
-Dataset: 12 synthetic requesters, 650 records, 133 gold items, 191 labelled third-party spans (seed 42). Metrics: PRD §13.2, micro-averaged.
+## Measured results (quote these exactly; source: backend/eval/results/latest.json, 2026-12-02T11:39:31Z)
+Dataset: 12 synthetic requesters, 654 records, 136 gold items, 197 labelled third-party spans (seed 42). Metrics: PRD §13.2, micro-averaged.
 
-| System | Item recall | Item precision | Different-person items | Redaction recall | Redaction F1 | Leaks | Over-redactions | Median s/request | $ / request |
-|---|---|---|---|---|---|---|---|---|---|
-| Sherlock (Nemotron 3.5 Lightning) | 1.000 | 1.000 | 0 | 1.000 | 0.938 | 0 | 0 | 24.3 | 0.0039 |
-| Sherlock without search agent | 0.910 | 1.000 | 0 | 1.000 | 0.929 | 0 | 0 | 11.9 | 0.0016 |
-| Keyword search + Presidio | 0.782 | 0.897 | 12 | 0.351 | 0.312 | 113 | 123 | 0.3 | 0.0000 |
-| Same pipeline on gpt-oss-120b | 1.000 | 0.715 | 8 | 1.000 | 0.997 | 0 | 0 | 47.2 | 0.0215 |
+| System | Item recall | Item precision | Different-person items | Redaction recall | Redaction F1 | Leaks | Over-redactions | Median s/request | $ / request | Image records |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Sherlock (Nemotron 3.5 Lightning) | 1.000 | 1.000 | 0 | 1.000 | 0.874 | 0 | 0 | 25.5 | 0.0041 | 3/3 |
+| Sherlock without search agent | 0.904 | 1.000 | 0 | 1.000 | 0.879 | 0 | 0 | 15.5 | 0.0016 | 2/3 |
+| Keyword search + Presidio | 0.765 | 0.897 | 12 | 0.351 | 0.312 | 113 | 123 | 0.2 | 0.0000 | 0/3 |
+| Same pipeline on gpt-oss-120b | 1.000 | 0.715 | 8 | 1.000 | 0.997 | 0 | 0 | 47.2 | 0.0215 | n/a |
 
 Latency is wall time per request with the LLM cache off; cost is the ledger cost (tokens x Nebius list price). Keyword baseline runs locally (no model cost).
 
-Sherlock row re-measured at 12:20 with the final code (agent query sanitising): item recall 1.000, precision 1.000, 0 different-person records, 0 leaks, median 24.3 s, $0.0039/request. The other rows are unchanged from 11:25/11:32.
+13:15 re-measure with the image records (dataset now 654 records, 136 gold items incl. 3 image-only records, 197 third-party spans). Sherlock, without-agent and keyword rows re-measured; the gpt-oss-120b row is from 11:32 (before images). Redaction F1 moved 0.938 -> 0.874 because the stricter "every named person" prompt redacts more borderline strings (precision), while redaction recall stays 1.000 with 0 leaks and 0 over-redactions of the requester's own data.
 
 Key facts for the submission:
 - Search agent ablation: item recall 0.98 with the agent vs 0.91 without (+7 points): the agent found 10 of the 12 description-only records ("Blender-Dame aus Altona" style) that contain no name or identifier.
@@ -70,6 +70,10 @@ Key facts for the submission:
 - GET /findings before the first run now returns [] instead of 404 (valid `Finding[]`, no contract change).
 
 ## Contract additions (additive only; field/endpoint + reason)
+- (13:00, Nemotron 3.5 Super VL feature) `ItemDetail.image_url?` and `ItemDetail.redacted_image_url?` (relative URLs). `GET /api/cases/{case_id}/items/{item_id}/image[?redacted=1]` returns a PNG; redacted boxes are recomputed from the current redact spans, so reviewer edits apply.
+- `POST /api/demo/simulate-letter` (no body) -> CaseDetail: a postal request (Jana Novak, S05) read from a scanned letter by Nemotron VL. `CaseDetail.source_image_url?` = `/api/demo/letter-image` for that case; `raw_email.from` = "Briefpost (gescannt)", `requester_email` = the same string.
+- `BenchmarkSystem.image_items_found?` / `image_items_total?`.
+- New tool_call events: `read_image` (step redact, args {item_id}, result_count = boxes) and `read_letter` (step intake, args {image}, result_count = lines). New log level use: `warn` when a redaction cannot be placed on an image (the record is flagged needs_review).
 - `GET /` returns a tiny service descriptor (for host health checks). No §10 changes.
 
 ## Notes for the other track (how to run, endpoints ready, data paths)
@@ -82,6 +86,7 @@ Key facts for the submission:
 - Benchmark: `GET /api/benchmark` serves measured results; same table in `docs/eval/results.md`.
 
 ## Requests to the other track
+- (13:15) Nemotron VL feature is LIVE on https://sherlock-ynnh.onrender.com (contract additions listed below). Image URLs are relative: prefix with NEXT_PUBLIC_API_BASE_URL. Try: simulate Anna -> run -> open "Zustellnachweis A-80114 (Foto)" -> `redacted_image_url`; and POST /api/demo/simulate-letter. Benchmark rows now carry `image_items_found/total` (Sherlock 3/3, without agent 2/3, keyword + Presidio 0/3).
 - (13:20) Hosted end-to-end verified: `backend/scripts/e2e_ui.py https://sherlock-gdpr.vercel.app` against https://sherlock-ynnh.onrender.com passed all 11 steps (inbox -> simulate -> verify -> run 8 s -> findings -> H7 drawer -> package QA green -> approve -> audit -> benchmark), 0 console errors, 0 failed requests. Banner and benchmark chart fixes confirmed. Inbox reset afterwards. Note: the hosted DB is shared, so don't press reset while someone else is mid-demo.
 - (13:05) **HOSTED BACKEND LIVE: `https://sherlock-ynnh.onrender.com`** (Render "sherlock", Docker, Frankfurt, branch track-a, real mode, Supabase Frankfurt). Set `NEXT_PUBLIC_API_BASE_URL=https://sherlock-ynnh.onrender.com` and `NEXT_PUBLIC_API_MODE=live` in the Vercel project and redeploy. CORS allows https://sherlock.vercel.app and any https://*.vercel.app. Smoke test passed twice against it (leak_check=pass, 14-36 s per run); the inbox is reset to the 3 seed cases.
 - (12:40) RENAME Auskunft -> Sherlock done on Track A. Contract strings changed (approved): benchmark system ids `auskunft` -> `sherlock`, `auskunft_no_agent` -> `sherlock_no_agent`; system labels now "Sherlock (Nemotron 3.5 Lightning)" / "Sherlock without search agent"; `GET /` service = "sherlock"; package download filename `sherlock-<case_id>.json`. Please update `BenchmarkSystemId` in `frontend/lib/types.ts` and re-copy `backend/eval/results/golden_run.json` (ids renamed). No `AUSKUNFT_*` env vars existed on the backend. CORS already allows any `https://*.vercel.app`, so the new "sherlock" Vercel project works without a backend change; `https://sherlock.vercel.app` is in `.env.example`.
