@@ -84,6 +84,11 @@ def update_case(case_id: str, **kw) -> m.Case:
 
 
 def start_run(case: m.Case, options: dict | None = None) -> str:
+    run_id, _ = launch(case, options)
+    return run_id
+
+
+def launch(case: m.Case, options: dict | None = None) -> tuple[str, asyncio.Task]:
     run_id = new_id("run")
     mode = (options or {}).get("pipeline_mode") or settings.pipeline_mode
     with session() as db:
@@ -94,7 +99,7 @@ def start_run(case: m.Case, options: dict | None = None) -> str:
     t = asyncio.create_task(execute(case, run_id, mode, options or {}))
     _tasks.add(t)
     t.add_done_callback(_tasks.discard)
-    return run_id
+    return run_id, t
 
 
 async def execute(case: m.Case, run_id: str, mode: str, options: dict) -> None:

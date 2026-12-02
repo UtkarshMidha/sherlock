@@ -24,6 +24,8 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "de-core-news-md",
+    "presidio-analyzer>=2.2.362",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
@@ -34,3 +36,6 @@ lint.ignore = ["C408", "S110", "UP047", "C402", "SIM115", "S311", "BLE001", "RUF
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.uv.sources]
+de-core-news-md = { url = "https://github.com/explosion/spacy-models/releases/download/de_core_news_md-3.8.0/de_core_news_md-3.8.0-py3-none-any.whl" }

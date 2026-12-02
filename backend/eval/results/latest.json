@@ -1,0 +1,30 @@
+{
+ "generated_at": "2026-12-02T09:43:18Z",
+ "measured": true,
+ "dataset": {
+  "subjects": 12,
+  "items": 650,
+  "gold_items": 133,
+  "gold_third_party_spans": 191
+ },
+ "systems": [
+  {
+   "id": "keyword_presidio",
+   "label": "Keyword search + Presidio",
+   "model": null,
+   "provider": null,
+   "item_recall": 0.782,
+   "item_precision": 0.8966,
+   "item_f1": 0.8353,
+   "wrong_person_items": 12,
+   "redaction_recall": 0.3506,
+   "redaction_precision": 0.2811,
+   "redaction_f1": 0.312,
+   "leaks": 113,
+   "over_redactions": 123,
+   "latency_p50_s": 0.3,
+   "cost_per_request_usd": 0.0,
+   "notes": "What a DPO does by hand today"
+  }
+ ]
+}
