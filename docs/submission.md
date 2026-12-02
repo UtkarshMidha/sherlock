@@ -3,8 +3,8 @@
 > Working draft. Every number marked **TODO** is filled in from Track A's measured eval (`backend/eval/results/latest.md`). Do not submit a TODO. Numbers marked *(verify)* come from desk research and must be checked against the source before they go on a slide.
 
 **Links**
-- Live product: https://sherlock.vercel.app (live backend URL: TODO)
-- Replay fallback (works with the backend off): https://sherlock.vercel.app, Settings → Replay
+- Live product: https://sherlock-sepia-tau.vercel.app (live backend URL: TODO)
+- Replay fallback (works with the backend off): https://sherlock-sepia-tau.vercel.app, Settings → Replay
 - Pitch slides: TODO
 - Repo: https://github.com/NishankKS/NishankKS-Auskunft
 - Eval table: `docs/eval/results.md`

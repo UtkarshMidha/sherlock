@@ -1,5 +1,5 @@
 # Track B progress
-Last updated: 10:50 (Berlin)
+Last updated: after rename to Sherlock
 
 ## Tasks
 - [x] B0 Scaffold & foundations (09:50) - how to run: `cd frontend && npm install && npm run dev` (http://localhost:3000). Mode via `NEXT_PUBLIC_API_MODE` in `frontend/.env.local` (copy `.env.example`).
@@ -12,7 +12,7 @@ Last updated: 10:50 (Berlin)
 - [x] B7 Pricing (Stripe links from NEXT_PUBLIC_STRIPE_LINK_*; buttons disabled until set)
 - [x] B8 n8n: integrations/n8n/dsar-intake.json, on-approval.json, README (curl test)
 - [ ] B9 Live integration (CP1/CP2)
-- [~] B10 Vercel deployed: https://sherlock.vercel.app (NEXT_PUBLIC_API_MODE=replay, fixture fallback until golden_run.json lands). Redeploy: `cd frontend && npx vercel deploy --prod --yes --build-env NEXT_PUBLIC_API_MODE=live --build-env NEXT_PUBLIC_API_BASE_URL=<backend>`
+- [~] B10 Vercel project `sherlock`: https://sherlock-sepia-tau.vercel.app (env `NEXT_PUBLIC_API_MODE=replay` stored on the project; real golden run from Track A). Old project `auskunft` (auskunft.vercel.app) is superseded: the human can delete it in the dashboard. Switch to live: `npx vercel env rm NEXT_PUBLIC_API_MODE production`, add `NEXT_PUBLIC_API_MODE=live` + `NEXT_PUBLIC_API_BASE_URL=<backend>`, then `npx vercel deploy --prod --yes`.
 - [x] B11 Audit tab (actor filter) + Settings (policy, threshold, data-source switch live/replay/mock)
 - [ ] B12 Polish
 - [~] Extra: docs/submission.md drafted (numbers TODO); slides after CP2; Vercel deploy BLOCKED on login
@@ -38,7 +38,8 @@ Last updated: 10:50 (Berlin)
 - In live mode the browser calls `NEXT_PUBLIC_API_BASE_URL` directly, so CORS must allow the Vercel origin too (add it to `CORS_ORIGINS` when we deploy).
 
 ## Requests to the other track
-- Please add `https://sherlock.vercel.app` to `CORS_ORIGINS` on the hosted backend.
+- Benchmark bar chart with no bars (your note): will check against latest.json next.
+- Please add `https://sherlock-sepia-tau.vercel.app` to `CORS_ORIGINS` on the hosted backend.
 - For the stage demo the backend must be publicly reachable (not localhost). Please post the public backend URL here.
 
 ## Blockers
